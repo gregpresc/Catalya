@@ -6,20 +6,20 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Catalya" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Suivi Catalya</title>
+  <meta name="theme-color" content="#0b1120" />
+  <title>Catalya</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #162033;
+      --bg: #0b1120;
+      --card: #151f32;
+      --card-soft: #1e2b45;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.18);
-      --accent: #38bdf8;
-      --accent-2: #34d399;
-      --danger: #f87171;
-      --warning: #fbbf24;
+      --border: rgba(148, 163, 184, 0.16);
+      --blue: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
     }
 
     * {
@@ -31,269 +31,328 @@
       margin: 0;
       padding: env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 28px);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
 
-    .app {
-      max-width: 540px;
+    .wrap {
+      max-width: 500px;
       margin: 0 auto;
     }
 
-    .header {
+    .top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 14px 4px 12px;
+      padding: 12px 2px 10px;
     }
 
-    .title-wrap h1 {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .status-row {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 7px;
-      margin-top: 4px;
-      font-size: 0.82rem;
-      color: var(--muted);
+      gap: 8px;
+      font-size: 1.25rem;
+      font-weight: 800;
     }
 
     .dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: var(--warning);
-      flex: 0 0 auto;
+      background: var(--amber);
     }
 
-    .dot.online {
-      background: var(--accent-2);
+    .dot.ok {
+      background: var(--green);
       box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
     }
 
-    .dot.error {
-      background: var(--danger);
+    .dot.err {
+      background: var(--red);
     }
 
-    .btn {
-      border: 1px solid var(--border);
+    .pill-btn {
       background: var(--card);
-      color: var(--text);
-      padding: 9px 13px;
-      border-radius: 12px;
-      font-size: 0.9rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .btn:active {
-      transform: scale(0.98);
+    .hero {
+      background: linear-gradient(135deg, #172540 0%, #111b2e 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #062033;
-      border-color: transparent;
+    .hero-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      font-weight: 700;
     }
 
-    .btn-success {
-      background: var(--accent-2);
-      color: #05251a;
-      border-color: transparent;
+    .hero-main {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
     }
 
-    .btn-danger {
-      background: rgba(248, 113, 113, 0.14);
-      color: #fecaca;
-      border-color: rgba(248, 113, 113, 0.35);
-      padding: 6px 10px;
-      font-size: 0.8rem;
+    .hero-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mini-box {
+      background: rgba(11, 17, 32, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .mini-box strong {
+      display: block;
+      font-size: 1.1rem;
+    }
+
+    .mini-box span {
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px;
+      border-radius: 20px;
+      padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
     }
 
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 1rem;
+    .card-title {
+      font-size: 0.95rem;
       font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .stats {
+    .ml-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .stat {
-      background: var(--card-2);
+    .ml-btn {
+      background: var(--card-soft);
+      color: var(--text);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 11px;
-      text-align: center;
-    }
-
-    .stat .val {
-      font-size: 1.15rem;
+      padding: 14px 4px;
+      font-size: 0.95rem;
       font-weight: 800;
-      color: var(--accent);
-    }
-
-    .stat .lbl {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .tab {
-      padding: 11px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.92rem;
       cursor: pointer;
+      line-height: 1.15;
     }
 
-    .tab.active {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field label {
+    .ml-btn span {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.7rem;
+      font-weight: 500;
       color: var(--muted);
-      margin-bottom: 6px;
     }
 
-    .field input,
-    .field select {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
+    .ml-btn:active {
+      background: var(--blue);
+      color: #062033;
+      transform: scale(0.96);
+    }
+
+    .custom-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .custom-row input {
+      width: 95px;
+      background: var(--card-soft);
       border: 1px solid var(--border);
-      background: var(--card-2);
+      border-radius: 12px;
       color: var(--text);
       font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px;
     }
 
-    .quick-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .chip {
-      padding: 7px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
+    .big-btn {
+      flex: 1;
+      background: var(--blue);
+      color: #062033;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 12px 14px;
       cursor: pointer;
     }
 
-    .timer-display {
-      text-align: center;
-      font-size: 2rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      padding: 10px 0 14px;
-      color: var(--accent-2);
+    .big-btn:active {
+      transform: scale(0.98);
     }
 
-    .timer-actions {
+    .tetee-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .side-btn {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .item {
+    .side-btn.active {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .chrono-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--card-2);
+      background: var(--card-soft);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px;
+      padding: 10px 12px;
     }
 
-    .item-main {
-      min-width: 0;
+    .chrono-time {
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--green);
     }
 
-    .item-title {
-      font-weight: 700;
-      font-size: 0.96rem;
+    .small-action {
+      background: var(--green);
+      color: #05251a;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .item-sub {
-      font-size: 0.8rem;
+    .small-ghost {
+      background: transparent;
       color: var(--muted);
-      margin-top: 3px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .history {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+    }
+
+    .row-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .row-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .del-btn {
+      background: rgba(248, 113, 113, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .empty {
       text-align: center;
       color: var(--muted);
-      padding: 18px 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      padding: 16px 8px;
     }
 
-    .family-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      font-size: 0.85rem;
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom) + 18px);
+      transform: translateX(-50%) translateY(20px);
+      background: var(--green);
+      color: #05251a;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
     }
 
-    .modal-backdrop {
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 6, 23, 0.8);
       display: none;
       align-items: center;
       justify-content: center;
@@ -301,135 +360,121 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open {
+    .modal-bg.open {
       display: flex;
     }
 
-    .modal {
+    .modal-box {
       width: 100%;
-      max-width: 440px;
+      max-width: 390px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px;
     }
 
-    .modal-actions {
+    .modal-box input {
+      width: 100%;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 11px 12px;
+      font-size: 1rem;
+      margin: 10px 0 14px;
+    }
+
+    .modal-btns {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 14px;
-    }
-
-    .hidden {
-      display: none;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="header">
-      <div class="title-wrap">
-        <h1>Suivi Catalya</h1>
-        <div class="status-row">
-          <span id="statusDot" class="dot"></span>
-          <span id="statusText">Initialisation...</span>
-        </div>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <span id="dot" class="dot"></span>
+        <span>Catalya</span>
       </div>
-      <button id="openFamilyBtn" class="btn" type="button">Famille</button>
+      <button id="famBtn" class="pill-btn" type="button">Code : <strong id="famLabel">catalya-famille</strong></button>
     </div>
 
-    <div class="family-banner">
-      <div>Code famille : <strong id="familyCodeLabel">catalya-famille</strong></div>
-      <button id="editFamilyInlineBtn" class="btn" style="padding: 6px 10px; font-size: 0.8rem;" type="button">Changer</button>
+    <div class="hero">
+      <div class="hero-label">Dernier repas</div>
+      <div id="lastMealMain" class="hero-main">Aucun repas</div>
+      <div id="lastMealSub" class="hero-sub">Touchez un bouton ci-dessous pour enregistrer</div>
+      <div class="mini-stats">
+        <div class="mini-box">
+          <strong id="todayMl">0 ml</strong>
+          <span>Biberons aujourd'hui</span>
+        </div>
+        <div class="mini-box">
+          <strong id="todayCount">0 repas</strong>
+          <span>Total aujourd'hui</span>
+        </div>
+      </div>
     </div>
 
     <div class="card">
-      <h2>Aujourd'hui</h2>
-      <div class="stats">
-        <div class="stat">
-          <div id="statBiberons" class="val">0 ml</div>
-          <div class="lbl">Biberons</div>
-        </div>
-        <div class="stat">
-          <div id="statTetees" class="val">0</div>
-          <div class="lbl">Tétées</div>
-        </div>
-        <div class="stat">
-          <div id="statTotal" class="val">0</div>
-          <div class="lbl">Repas total</div>
-        </div>
+      <div class="card-title">
+        <span>Biberon rapide</span>
+        <span style="font-size: 0.78rem; color: var(--muted); font-weight: 500;">1 clic = enregistré</span>
       </div>
-    </div>
-
-    <div class="tabs">
-      <button id="tabBiberon" class="tab active" type="button">+ Biberon</button>
-      <button id="tabTetee" class="tab" type="button">+ Tétée</button>
-    </div>
-
-    <div id="panelBiberon" class="card">
-      <h2>Ajouter un biberon</h2>
-      <div class="quick-row">
-        <button class="chip" type="button" data-ml="60">60 ml</button>
-        <button class="chip" type="button" data-ml="90">90 ml</button>
-        <button class="chip" type="button" data-ml="120">120 ml</button>
-        <button class="chip" type="button" data-ml="150">150 ml</button>
-        <button class="chip" type="button" data-ml="180">180 ml</button>
+      <div class="ml-grid">
+        <button class="ml-btn" type="button" data-quick-ml="60">60<span>ml</span></button>
+        <button class="ml-btn" type="button" data-quick-ml="90">90<span>ml</span></button>
+        <button class="ml-btn" type="button" data-quick-ml="120">120<span>ml</span></button>
+        <button class="ml-btn" type="button" data-quick-ml="150">150<span>ml</span></button>
+        <button class="ml-btn" type="button" data-quick-ml="180">180<span>ml</span></button>
       </div>
-      <div class="field">
-        <label for="mlInput">Quantité (ml)</label>
-        <input id="mlInput" type="number" min="10" max="500" step="5" value="120" />
+      <div class="custom-row">
+        <input id="customMl" type="number" min="10" max="500" step="5" value="100" aria-label="Quantité en ml" />
+        <button id="addCustomMl" class="big-btn" type="button">+ Ajouter cette quantité</button>
       </div>
-      <div class="field">
-        <label for="biberonNote">Note (optionnel)</label>
-        <input id="biberonNote" type="text" placeholder="Ex. bien bu, lait infantile..." />
-      </div>
-      <button id="saveBiberonBtn" class="btn btn-primary" style="width: 100%;" type="button">Enregistrer le biberon</button>
-    </div>
-
-    <div id="panelTetee" class="card hidden">
-      <h2>Ajouter une tétée</h2>
-      <div class="field">
-        <label for="sideSelect">Côté</label>
-        <select id="sideSelect">
-          <option value="Gauche">Gauche</option>
-          <option value="Droite">Droite</option>
-          <option value="Les deux">Les deux</option>
-        </select>
-      </div>
-      <div id="timerDisplay" class="timer-display">00:00</div>
-      <div class="timer-actions">
-        <button id="toggleTimerBtn" class="btn btn-success" type="button">Démarrer</button>
-        <button id="resetTimerBtn" class="btn" type="button">Réinitialiser</button>
-      </div>
-      <div class="field">
-        <label for="teteeMinutesInput">Durée (minutes)</label>
-        <input id="teteeMinutesInput" type="number" min="1" max="180" value="10" />
-      </div>
-      <button id="saveTeteeBtn" class="btn btn-primary" style="width: 100%;" type="button">Enregistrer la tétée</button>
     </div>
 
     <div class="card">
-      <h2>Historique récent</h2>
-      <div id="feedList" class="list">
-        <div class="empty">Chargement des repas...</div>
+      <div class="card-title">
+        <span>Tétée</span>
+        <span style="font-size: 0.78rem; color: var(--muted); font-weight: 500;">Choisir le côté</span>
+      </div>
+      <div class="tetee-row">
+        <button id="sideGauche" class="side-btn active" type="button">Gauche</button>
+        <button id="sideDroite" class="side-btn" type="button">Droite</button>
+      </div>
+      <div class="chrono-bar">
+        <div id="chronoDisplay" class="chrono-time">00:00</div>
+        <div style="display: flex; gap: 6px;">
+          <button id="chronoToggle" class="small-ghost" type="button">Start</button>
+          <button id="chronoSave" class="small-action" type="button">Enregistrer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Historique</span>
+      </div>
+      <div id="historyList" class="history">
+        <div class="empty">Chargement...</div>
       </div>
     </div>
   </div>
 
-  <div id="familyModal" class="modal-backdrop">
-    <div class="modal">
-      <h2 style="margin-top: 0;">Synchronisation famille</h2>
-      <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0;">
-        Saisissez exactement le même code famille sur votre iPhone et celui de votre femme pour voir les mêmes repas en temps réel.
-      </p>
-      <div class="field">
-        <label for="familyInput">Code famille</label>
-        <input id="familyInput" type="text" autocapitalize="none" autocorrect="off" placeholder="ex: catalya2026" />
+  <div id="toast" class="toast">Enregistré</div>
+
+  <div id="famModal" class="modal-bg">
+    <div class="modal-box">
+      <div style="font-weight: 800; font-size: 1.05rem;">Code famille partagé</div>
+      <div style="color: var(--muted); font-size: 0.84rem; margin-top: 4px;">
+        Mettez le même code sur les deux téléphones.
       </div>
-      <div class="modal-actions">
-        <button id="closeFamilyBtn" class="btn" type="button">Annuler</button>
-        <button id="saveFamilyBtn" class="btn btn-primary" type="button">Enregistrer</button>
+      <input id="famInput" type="text" autocapitalize="none" autocorrect="off" placeholder="ex: catalya2026" />
+      <div class="modal-btns">
+        <button id="famCancel" class="small-ghost" type="button">Annuler</button>
+        <button id="famSave" class="small-action" type="button">Valider</button>
       </div>
     </div>
   </div>
@@ -459,368 +504,295 @@
       measurementId: "G-0DQMJF21WP"
     };
 
-    const STORAGE_FAMILY_KEY = "catalya_family_code_v1";
-    const STORAGE_CACHE_PREFIX = "catalya_cache_v1_";
+    const FAM_KEY = "catalya_family_code_v1";
+    const CACHE_PREFIX = "catalya_simple_cache_";
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    let familyCode = sanitizeFamilyCode(localStorage.getItem(STORAGE_FAMILY_KEY) || "catalya-famille");
-    localStorage.setItem(STORAGE_FAMILY_KEY, familyCode);
+    let familyCode = cleanCode(localStorage.getItem(FAM_KEY) || "catalya-famille");
+    localStorage.setItem(FAM_KEY, familyCode);
 
-    let unsubscribeFeed = null;
-    let currentEntries = [];
-    let timerSeconds = 0;
-    let timerInterval = null;
+    let items = [];
+    let unsub = null;
+    let selectedSide = "Gauche";
+    let secs = 0;
+    let intervalId = null;
 
-    const statusDot = document.getElementById("statusDot");
-    const statusText = document.getElementById("statusText");
-    const familyCodeLabel = document.getElementById("familyCodeLabel");
-    const familyInput = document.getElementById("familyInput");
-    const familyModal = document.getElementById("familyModal");
-    const feedList = document.getElementById("feedList");
+    const dot = document.getElementById("dot");
+    const famLabel = document.getElementById("famLabel");
+    const famModal = document.getElementById("famModal");
+    const famInput = document.getElementById("famInput");
+    const historyList = document.getElementById("historyList");
+    const toast = document.getElementById("toast");
 
-    function sanitizeFamilyCode(raw) {
-      const cleaned = String(raw || "")
+    function cleanCode(v) {
+      const c = String(v || "")
         .trim()
         .toLowerCase()
         .replace(/[^a-z0-9_-]/g, "-")
         .replace(/-+/g, "-")
         .replace(/^-|-$/g, "");
-      return cleaned || "catalya-famille";
+      return c || "catalya-famille";
     }
 
-    function setStatus(mode, text) {
-      statusDot.className = "dot";
-      if (mode === "online") statusDot.classList.add("online");
-      if (mode === "error") statusDot.classList.add("error");
-      statusText.textContent = text;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 1500);
     }
 
-    function getCacheKey(code) {
-      return `${STORAGE_CACHE_PREFIX}${code}`;
+    function setDot(state) {
+      dot.className = "dot";
+      if (state === "ok") dot.classList.add("ok");
+      if (state === "err") dot.classList.add("err");
     }
 
     function readCache(code) {
       try {
-        const raw = localStorage.getItem(getCacheKey(code));
-        return raw ? JSON.parse(raw) : [];
+        return JSON.parse(localStorage.getItem(CACHE_PREFIX + code) || "[]");
       } catch {
         return [];
       }
     }
 
-    function writeCache(code, entries) {
+    function writeCache(code, list) {
       try {
-        localStorage.setItem(getCacheKey(code), JSON.stringify(entries));
-      } catch {
-        // Ignore storage quota errors
-      }
+        localStorage.setItem(CACHE_PREFIX + code, JSON.stringify(list));
+      } catch {}
     }
 
-    function formatTime(dateObj) {
-      if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) return "";
-      return dateObj.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    function formatElapsed(ms) {
+      const diffMins = Math.max(0, Math.floor((Date.now() - ms) / 60000));
+      if (diffMins < 1) return "À l'instant";
+      if (diffMins < 60) return `Il y a ${diffMins} min`;
+      const h = Math.floor(diffMins / 60);
+      const m = diffMins % 60;
+      return m ? `Il y a ${h}h${String(m).padStart(2, "0")}` : `Il y a ${h}h`;
     }
 
-    function isToday(dateObj) {
-      if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) return false;
+    function formatClock(ms) {
+      const d = new Date(ms);
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function isSameDay(a, b) {
+      return a.getDate() === b.getDate() && a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear();
+    }
+
+    function renderAll(list) {
+      items = list;
       const now = new Date();
-      return (
-        dateObj.getDate() === now.getDate() &&
-        dateObj.getMonth() === now.getMonth() &&
-        dateObj.getFullYear() === now.getFullYear()
-      );
-    }
+      let todayMl = 0;
+      let todayCount = 0;
 
-    function renderStats(entries) {
-      let mlToday = 0;
-      let teteesToday = 0;
-      let totalToday = 0;
-
-      for (const item of entries) {
-        const dt = item.createdAtDate;
-        if (!isToday(dt)) continue;
-        totalToday += 1;
-        if (item.type === "biberon") {
-          mlToday += Number(item.ml || 0);
-        } else if (item.type === "tetee") {
-          teteesToday += 1;
+      for (const it of list) {
+        const d = new Date(it.ms || Date.now());
+        if (isSameDay(d, now)) {
+          todayCount += 1;
+          if (it.type === "biberon") todayMl += Number(it.ml || 0);
         }
       }
 
-      document.getElementById("statBiberons").textContent = `${mlToday} ml`;
-      document.getElementById("statTetees").textContent = `${teteesToday}`;
-      document.getElementById("statTotal").textContent = `${totalToday}`;
-    }
+      document.getElementById("todayMl").textContent = `${todayMl} ml`;
+      document.getElementById("todayCount").textContent = `${todayCount} repas`;
 
-    function renderEntries(entries) {
-      currentEntries = entries;
-      renderStats(entries);
+      const lastMain = document.getElementById("lastMealMain");
+      const lastSub = document.getElementById("lastMealSub");
 
-      if (!entries.length) {
-        feedList.innerHTML = `<div class="empty">Aucun repas enregistré pour le code <strong>${familyCode}</strong>.</div>`;
+      if (!list.length) {
+        lastMain.textContent = "Aucun repas";
+        lastSub.textContent = "Touchez un bouton ci-dessous pour enregistrer";
+        historyList.innerHTML = `<div class="empty">Aucun repas enregistré</div>`;
         return;
       }
 
-      feedList.innerHTML = entries
-        .map((item) => {
-          const timeStr = formatTime(item.createdAtDate);
-          const dayPrefix = isToday(item.createdAtDate)
-            ? `Aujourd'hui ${timeStr}`
-            : item.createdAtDate
-            ? `${item.createdAtDate.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" })} ${timeStr}`
-            : "En cours";
+      const first = list[0];
+      const firstMs = first.ms || Date.now();
+      lastMain.textContent = formatElapsed(firstMs);
+      lastSub.textContent =
+        first.type === "biberon"
+          ? `Biberon ${first.ml} ml • ${formatClock(firstMs)}`
+          : `Tétée ${first.side} (${first.minutes} min) • ${formatClock(firstMs)}`;
 
-          if (item.type === "biberon") {
-            const notePart = item.note ? ` • ${escapeHtml(item.note)}` : "";
-            return `
-              <div class="item">
-                <div class="item-main">
-                  <div class="item-title">Biberon — ${Number(item.ml || 0)} ml</div>
-                  <div class="item-sub">${dayPrefix}${notePart}</div>
-                </div>
-                <button class="btn btn-danger" type="button" data-delete-id="${item.id}">Suppr.</button>
-              </div>
-            `;
-          }
-
+      historyList.innerHTML = list
+        .map((it) => {
+          const ms = it.ms || Date.now();
+          const title =
+            it.type === "biberon"
+              ? `Biberon ${it.ml} ml`
+              : `Tétée ${it.side} • ${it.minutes} min`;
           return `
-            <div class="item">
-              <div class="item-main">
-                <div class="item-title">Tétée (${escapeHtml(item.side || "Gauche")}) — ${Number(item.minutes || 0)} min</div>
-                <div class="item-sub">${dayPrefix}</div>
+            <div class="row-item">
+              <div>
+                <div class="row-title">${title}</div>
+                <div class="row-meta">${formatClock(ms)} • ${formatElapsed(ms)}</div>
               </div>
-              <button class="btn btn-danger" type="button" data-delete-id="${item.id}">Suppr.</button>
+              <button class="del-btn" type="button" data-del="${it.id}" aria-label="Supprimer">×</button>
             </div>
           `;
         })
         .join("");
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function subscribeToFamily(code) {
-      if (unsubscribeFeed) {
-        unsubscribeFeed();
-        unsubscribeFeed = null;
+    function connectFamily(code) {
+      if (unsub) {
+        unsub();
+        unsub = null;
       }
+      famLabel.textContent = code;
+      renderAll(readCache(code));
+      setDot("wait");
 
-      familyCodeLabel.textContent = code;
-      const cached = readCache(code).map((entry) => ({
-        ...entry,
-        createdAtDate: entry.createdAtMs ? new Date(entry.createdAtMs) : new Date()
-      }));
-      renderEntries(cached);
-      setStatus("connecting", `Connexion à "${code}"...`);
-
-      const colRef = collection(db, "familles", code, "repas");
-      const q = query(colRef, orderBy("createdAt", "desc"), limit(50));
-
-      unsubscribeFeed = onSnapshot(
+      const q = query(collection(db, "familles", code, "repas"), orderBy("createdAt", "desc"), limit(40));
+      unsub = onSnapshot(
         q,
-        (snapshot) => {
-          const list = snapshot.docs.map((docSnap) => {
-            const data = docSnap.data();
-            const tsDate = data.createdAt && typeof data.createdAt.toDate === "function"
-              ? data.createdAt.toDate()
-              : new Date(data.createdAtMs || Date.now());
+        (snap) => {
+          const list = snap.docs.map((d) => {
+            const data = d.data();
+            const ms =
+              data.createdAt && typeof data.createdAt.toDate === "function"
+                ? data.createdAt.toDate().getTime()
+                : Number(data.ms || Date.now());
             return {
-              id: docSnap.id,
+              id: d.id,
               type: data.type || "biberon",
-              ml: data.ml || 0,
-              note: data.note || "",
+              ml: Number(data.ml || 0),
               side: data.side || "Gauche",
-              minutes: data.minutes || 0,
-              createdAtDate: tsDate,
-              createdAtMs: tsDate.getTime()
+              minutes: Number(data.minutes || 0),
+              ms
             };
           });
-
           writeCache(code, list);
-          renderEntries(list);
-          setStatus("online", `En ligne • ${code}`);
+          renderAll(list);
+          setDot("ok");
         },
-        (err) => {
-          console.error("Firestore snapshot error:", err);
-          setStatus("error", `Erreur synchro (${err.code || "Firestore"})`);
-        }
+        () => setDot("err")
       );
     }
 
-    async function addFeeding(payload) {
-      const nowMs = Date.now();
-      const optimisticItem = {
-        id: `local_${nowMs}`,
-        ...payload,
-        createdAtMs: nowMs,
-        createdAtDate: new Date(nowMs)
-      };
-      const updated = [optimisticItem, ...currentEntries];
-      writeCache(familyCode, updated);
-      renderEntries(updated);
+    async function saveMeal(payload, labelToast) {
+      const ms = Date.now();
+      const tempId = "tmp_" + ms;
+      const optimistic = [{ id: tempId, ...payload, ms }, ...items];
+      writeCache(familyCode, optimistic);
+      renderAll(optimistic);
+      showToast(labelToast);
 
       try {
-        const colRef = collection(db, "familles", familyCode, "repas");
-        await addDoc(colRef, {
+        await addDoc(collection(db, "familles", familyCode, "repas"), {
           ...payload,
-          createdAtMs: nowMs,
+          ms,
           createdAt: serverTimestamp()
         });
-        setStatus("online", `En ligne • ${familyCode}`);
-      } catch (err) {
-        console.error("Firestore addDoc error:", err);
-        setStatus("error", `Échec envoi (${err.code || "vérifiez règles"})`);
+        setDot("ok");
+      } catch {
+        setDot("err");
       }
     }
 
-    feedList.addEventListener("click", async (e) => {
-      const btn = e.target.closest("[data-delete-id]");
+    document.querySelectorAll("[data-quick-ml]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ml = Number(btn.getAttribute("data-quick-ml"));
+        saveMeal({ type: "biberon", ml }, `Biberon ${ml} ml ajouté`);
+      });
+    });
+
+    document.getElementById("addCustomMl").addEventListener("click", () => {
+      const ml = Number(document.getElementById("customMl").value);
+      if (!ml || ml <= 0) return;
+      saveMeal({ type: "biberon", ml }, `Biberon ${ml} ml ajouté`);
+    });
+
+    const sideGauche = document.getElementById("sideGauche");
+    const sideDroite = document.getElementById("sideDroite");
+
+    sideGauche.addEventListener("click", () => {
+      selectedSide = "Gauche";
+      sideGauche.classList.add("active");
+      sideDroite.classList.remove("active");
+    });
+
+    sideDroite.addEventListener("click", () => {
+      selectedSide = "Droite";
+      sideDroite.classList.add("active");
+      sideGauche.classList.remove("active");
+    });
+
+    const chronoDisplay = document.getElementById("chronoDisplay");
+    const chronoToggle = document.getElementById("chronoToggle");
+
+    function paintChrono() {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      chronoDisplay.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    chronoToggle.addEventListener("click", () => {
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+        chronoToggle.textContent = "Start";
+      } else {
+        intervalId = setInterval(() => {
+          secs += 1;
+          paintChrono();
+        }, 1000);
+        chronoToggle.textContent = "Pause";
+      }
+    });
+
+    document.getElementById("chronoSave").addEventListener("click", () => {
+      const minutes = Math.max(1, Math.round(secs / 60) || 1);
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+        chronoToggle.textContent = "Start";
+      }
+      secs = 0;
+      paintChrono();
+      saveMeal({ type: "tetee", side: selectedSide, minutes }, `Tétée ${selectedSide} (${minutes} min)`);
+    });
+
+    historyList.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-del]");
       if (!btn) return;
-      const id = btn.getAttribute("data-delete-id");
-      if (!id) return;
-
-      const filtered = currentEntries.filter((item) => item.id !== id);
-      writeCache(familyCode, filtered);
-      renderEntries(filtered);
-
-      if (!id.startsWith("local_")) {
+      const id = btn.getAttribute("data-del");
+      const next = items.filter((it) => it.id !== id);
+      writeCache(familyCode, next);
+      renderAll(next);
+      if (!id.startsWith("tmp_")) {
         try {
           await deleteDoc(doc(db, "familles", familyCode, "repas", id));
-        } catch (err) {
-          console.error("Firestore deleteDoc error:", err);
-          setStatus("error", "Erreur suppression en ligne");
+        } catch {
+          setDot("err");
         }
       }
     });
 
-    // Tabs
-    const tabBiberon = document.getElementById("tabBiberon");
-    const tabTetee = document.getElementById("tabTetee");
-    const panelBiberon = document.getElementById("panelBiberon");
-    const panelTetee = document.getElementById("panelTetee");
-
-    tabBiberon.addEventListener("click", () => {
-      tabBiberon.classList.add("active");
-      tabTetee.classList.remove("active");
-      panelBiberon.classList.remove("hidden");
-      panelTetee.classList.add("hidden");
+    document.getElementById("famBtn").addEventListener("click", () => {
+      famInput.value = familyCode;
+      famModal.classList.add("open");
     });
 
-    tabTetee.addEventListener("click", () => {
-      tabTetee.classList.add("active");
-      tabBiberon.classList.remove("active");
-      panelTetee.classList.remove("hidden");
-      panelBiberon.classList.add("hidden");
+    document.getElementById("famCancel").addEventListener("click", () => {
+      famModal.classList.remove("open");
     });
 
-    // Quick ml chips
-    document.querySelectorAll(".chip[data-ml]").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.getElementById("mlInput").value = chip.getAttribute("data-ml");
-      });
+    document.getElementById("famSave").addEventListener("click", () => {
+      familyCode = cleanCode(famInput.value);
+      localStorage.setItem(FAM_KEY, familyCode);
+      famModal.classList.remove("open");
+      connectFamily(familyCode);
     });
 
-    // Save biberon
-    document.getElementById("saveBiberonBtn").addEventListener("click", async () => {
-      const mlInput = document.getElementById("mlInput");
-      const noteInput = document.getElementById("biberonNote");
-      const ml = Number(mlInput.value);
-      if (!ml || ml <= 0) return;
+    setInterval(() => {
+      if (items.length) renderAll(items);
+    }, 30000);
 
-      await addFeeding({
-        type: "biberon",
-        ml,
-        note: noteInput.value.trim()
-      });
-      noteInput.value = "";
-    });
-
-    // Timer & save tetee
-    const timerDisplay = document.getElementById("timerDisplay");
-    const toggleTimerBtn = document.getElementById("toggleTimerBtn");
-    const teteeMinutesInput = document.getElementById("teteeMinutesInput");
-
-    function updateTimerDisplay() {
-      const mins = Math.floor(timerSeconds / 60);
-      const secs = timerSeconds % 60;
-      timerDisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-    }
-
-    toggleTimerBtn.addEventListener("click", () => {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        toggleTimerBtn.textContent = "Reprendre";
-        const computedMins = Math.max(1, Math.round(timerSeconds / 60));
-        teteeMinutesInput.value = computedMins;
-      } else {
-        toggleTimerBtn.textContent = "Pause";
-        timerInterval = setInterval(() => {
-          timerSeconds += 1;
-          updateTimerDisplay();
-        }, 1000);
-      }
-    });
-
-    document.getElementById("resetTimerBtn").addEventListener("click", () => {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      timerSeconds = 0;
-      toggleTimerBtn.textContent = "Démarrer";
-      updateTimerDisplay();
-    });
-
-    document.getElementById("saveTeteeBtn").addEventListener("click", async () => {
-      const side = document.getElementById("sideSelect").value;
-      const minutes = Math.max(1, Number(teteeMinutesInput.value) || 1);
-
-      await addFeeding({
-        type: "tetee",
-        side,
-        minutes
-      });
-
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      timerSeconds = 0;
-      toggleTimerBtn.textContent = "Démarrer";
-      updateTimerDisplay();
-    });
-
-    // Family modal
-    function openFamilyModal() {
-      familyInput.value = familyCode;
-      familyModal.classList.add("open");
-    }
-
-    function closeFamilyModal() {
-      familyModal.classList.remove("open");
-    }
-
-    document.getElementById("openFamilyBtn").addEventListener("click", openFamilyModal);
-    document.getElementById("editFamilyInlineBtn").addEventListener("click", openFamilyModal);
-    document.getElementById("closeFamilyBtn").addEventListener("click", closeFamilyModal);
-
-    document.getElementById("saveFamilyBtn").addEventListener("click", () => {
-      const nextCode = sanitizeFamilyCode(familyInput.value);
-      familyCode = nextCode;
-      localStorage.setItem(STORAGE_FAMILY_KEY, nextCode);
-      closeFamilyModal();
-      subscribeToFamily(nextCode);
-    });
-
-    subscribeToFamily(familyCode);
+    connectFamily(familyCode);
   </script>
 </body>
 </html>
