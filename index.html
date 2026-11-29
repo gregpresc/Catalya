@@ -4,17 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Catalya" />
   <meta name="theme-color" content="#180f20" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+  <link id="faviconIcon" rel="icon" type="image/png" href="" />
   <title>Catalya</title>
   <style>
     :root {
       --bg-base: #180f20;
       --bg-top: #261634;
-      --surface: rgba(39, 24, 53, 0.88);
-      --surface-2: rgba(56, 35, 76, 0.78);
-      --surface-closed: rgba(29, 17, 40, 0.74);
+      --surface: rgba(39, 24, 53, 0.9);
+      --surface-2: rgba(56, 35, 76, 0.82);
+      --surface-closed: rgba(29, 17, 40, 0.76);
       --border: rgba(244, 182, 208, 0.16);
       --border-strong: rgba(244, 134, 182, 0.45);
       --ink: #fdf6fa;
@@ -34,6 +37,7 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
     }
 
     html {
@@ -43,7 +47,7 @@
 
     body {
       margin: 0;
-      padding: calc(env(safe-area-inset-top) + 12px) 15px calc(env(safe-area-inset-bottom) + 94px);
+      padding: calc(env(safe-area-inset-top) + 12px) 15px calc(env(safe-area-inset-bottom) + 92px);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-base);
       background-image:
@@ -133,6 +137,39 @@
 
     .hidden {
       display: none !important;
+    }
+
+    .install-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(242, 138, 178, 0.2) 0%, rgba(217, 155, 244, 0.16) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 11px 13px;
+      margin-bottom: 13px;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      color: var(--rose-light);
+    }
+
+    .install-banner strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .install-close {
+      background: rgba(16, 9, 24, 0.45);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      font-weight: 800;
+      cursor: pointer;
+      flex: 0 0 auto;
     }
 
     .hero {
@@ -254,12 +291,23 @@
       color: var(--ink-soft);
     }
 
+    /* Barre Heure + Note rapide en rose */
+    .quick-meta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 11px 13px;
+      margin-bottom: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
     .offset-bar {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 11px;
     }
 
     .offset-label {
@@ -284,6 +332,45 @@
       background: color-mix(in srgb, var(--accent) 26%, transparent);
       border-color: var(--accent);
       color: var(--ink);
+    }
+
+    .pink-note-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pink-note-input {
+      flex: 1;
+      background: rgba(242, 138, 178, 0.14);
+      border: 1px solid rgba(242, 138, 178, 0.36);
+      border-radius: 13px;
+      color: var(--rose-light);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 11px;
+      outline: none;
+    }
+
+    .pink-note-input::placeholder {
+      color: rgba(251, 211, 228, 0.58);
+    }
+
+    .pink-note-input:focus {
+      border-color: var(--accent);
+      background: rgba(242, 138, 178, 0.2);
+    }
+
+    .pink-note-badge {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(242, 138, 178, 0.18);
+      border: 1px solid rgba(242, 138, 178, 0.36);
+      color: #ff9ec7;
+      font-size: 0.74rem;
+      font-weight: 700;
     }
 
     .diaper-grid {
@@ -714,7 +801,25 @@
       margin-top: 6px;
     }
 
-    /* Studio / Paramètres */
+    .icon-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .icon-preview-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      flex: 0 0 auto;
+    }
+
     .preset-themes {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -844,7 +949,7 @@
       right: 0;
       bottom: 0;
       padding: 8px 16px calc(env(safe-area-inset-bottom) + 8px);
-      background: color-mix(in srgb, var(--bg-base) 88%, transparent);
+      background: color-mix(in srgb, var(--bg-base) 90%, transparent);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
@@ -957,6 +1062,14 @@
       </button>
     </div>
 
+    <div id="installBanner" class="install-banner hidden">
+      <div>
+        <strong>Installer comme vraie application</strong>
+        Touchez <b>Partager</b> en bas de Safari puis <b>Sur l'écran d'accueil</b> pour retirer la barre du site.
+      </div>
+      <button id="closeInstallBanner" class="install-close" type="button" aria-label="Fermer">×</button>
+    </div>
+
     <!-- PAGE JOURNAL -->
     <div id="pageRepas">
       <div class="hero">
@@ -992,12 +1105,23 @@
         </div>
       </div>
 
-      <div id="offsetCard" class="offset-bar">
-        <span class="offset-label">Heure :</span>
-        <button class="offset-btn active" type="button" data-offset="0">Maintenant</button>
-        <button class="offset-btn" type="button" data-offset="-15">-15 min</button>
-        <button class="offset-btn" type="button" data-offset="-30">-30 min</button>
-        <button class="offset-btn" type="button" data-offset="-60">-1h</button>
+      <div class="quick-meta-box">
+        <div class="offset-bar">
+          <span class="offset-label">Heure :</span>
+          <button class="offset-btn active" type="button" data-offset="0">Maintenant</button>
+          <button class="offset-btn" type="button" data-offset="-15">-15 min</button>
+          <button class="offset-btn" type="button" data-offset="-30">-30 min</button>
+          <button class="offset-btn" type="button" data-offset="-60">-1h</button>
+        </div>
+        <div class="pink-note-row">
+          <input
+            id="quickNoteInput"
+            class="pink-note-input"
+            type="text"
+            maxlength="80"
+            placeholder="♥ Note rapide en rose (optionnel : ex. bien bu, régurgitation...)"
+          />
+        </div>
       </div>
 
       <div id="cardCouches" class="card">
@@ -1116,6 +1240,20 @@
     <div id="pageStudio" class="hidden">
       <div class="card">
         <div class="card-title">
+          <span>Icône de l'application</span>
+          <span class="card-hint">Écran d'accueil</span>
+        </div>
+        <div class="icon-preview-box">
+          <img id="iconPreviewImg" class="icon-preview-img" alt="Icône Catalya" />
+          <div style="font-size: 0.8rem; color: var(--ink-soft); line-height: 1.38;">
+            <strong style="color: var(--ink); display: block; margin-bottom: 3px;">Icône personnalisée prête</strong>
+            Dans Safari : touchez <b>Partager</b> puis <b>Sur l'écran d'accueil</b> pour installer l'application sans barre d'adresse.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
           <span>Thèmes rapides</span>
           <span class="card-hint">1 clic</span>
         </div>
@@ -1203,7 +1341,7 @@
           </label>
           <label class="toggle-row">
             <span>Bouton « Refaire le dernier biberon »</span>
-            <input id="optShowRepeat" type="button" class="hidden" /><input id="optShowRepeatChk" type="checkbox" />
+            <input id="optShowRepeatChk" type="checkbox" />
           </label>
           <label class="toggle-row">
             <span>Cartes plus compactes</span>
@@ -1300,6 +1438,11 @@
       </div>
 
       <div class="field-group">
+        <label for="editNoteInput">Note en rose (optionnel)</label>
+        <input id="editNoteInput" type="text" maxlength="80" placeholder="ex: bien bu, régurgitation..." />
+      </div>
+
+      <div class="field-group">
         <label for="editTimeInput">Heure</label>
         <input id="editTimeInput" type="time" />
       </div>
@@ -1359,6 +1502,7 @@
     const COLLAPSED_DAYS_KEY = "catalya_collapsed_days_v1";
     const TIMER_STATE_KEY = "catalya_tetee_timer_v1";
     const STUDIO_KEY = "catalya_studio_v1";
+    const INSTALL_BANNER_DISMISSED_KEY = "catalya_install_dismissed_v1";
     const DEFAULT_PRESETS = [60, 90, 120, 150, 180];
 
     const THEMES = {
@@ -1439,6 +1583,7 @@
     const presetGrid = document.getElementById("presetGrid");
     const customMl = document.getElementById("customMl");
     const repeatLastBottleBtn = document.getElementById("repeatLastBottleBtn");
+    const quickNoteInput = document.getElementById("quickNoteInput");
     const historyList = document.getElementById("historyList");
     const toast = document.getElementById("toast");
 
@@ -1486,10 +1631,25 @@
     const editSideSelect = document.getElementById("editSideSelect");
     const editMinutesInput = document.getElementById("editMinutesInput");
     const editDiaperSelect = document.getElementById("editDiaperSelect");
+    const editNoteInput = document.getElementById("editNoteInput");
     const editTimeInput = document.getElementById("editTimeInput");
 
     const editWeightModal = document.getElementById("editWeightModal");
     const editWeightInput = document.getElementById("editWeightInput");
+
+    function haptic(ms = 14) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(ms);
+      } catch {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function cleanCode(v) {
       const c = String(v || "")
@@ -1508,6 +1668,90 @@
       const g = parseInt(clean.slice(2, 4), 16);
       const b = parseInt(clean.slice(4, 6), 16);
       return `${r}, ${g}, ${b}`;
+    }
+
+    // Génère l'icône haute définition (512x512) avec la première lettre et des cœurs
+    function buildAppIconDataUrl(name, bgHex, accentHex, accent2Hex) {
+      const initial = (String(name || "C").trim().charAt(0) || "C").toUpperCase();
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 512, 512);
+      grad.addColorStop(0, "#2f1940");
+      grad.addColorStop(0.55, bgHex || "#180f20");
+      grad.addColorStop(1, "#120919");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Halo doux central
+      const radial = ctx.createRadialGradient(256, 245, 24, 256, 256, 230);
+      radial.addColorStop(0, "rgba(242, 138, 178, 0.34)");
+      radial.addColorStop(1, "rgba(242, 138, 178, 0)");
+      ctx.fillStyle = radial;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Anneau fin rose doré
+      ctx.strokeStyle = "rgba(251, 211, 228, 0.28)";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(256, 256, 206, 0, Math.PI * 2);
+      ctx.stroke();
+
+      function drawHeart(cx, cy, size, color, alpha = 1) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + size * 0.32);
+        ctx.bezierCurveTo(cx - size * 0.72, cy - size * 0.34, cx - size * 0.34, cy - size * 0.86, cx, cy - size * 0.36);
+        ctx.bezierCurveTo(cx + size * 0.34, cy - size * 0.86, cx + size * 0.72, cy - size * 0.34, cx, cy + size * 0.32);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Cœurs décoratifs
+      drawHeart(256, 108, 44, accentHex || "#f28ab2", 0.95);
+      drawHeart(145, 165, 24, accent2Hex || "#d99bf4", 0.75);
+      drawHeart(372, 172, 22, "#fbd3e4", 0.72);
+      drawHeart(154, 355, 20, "#fbd3e4", 0.65);
+      drawHeart(364, 348, 26, accentHex || "#f28ab2", 0.8);
+
+      // Grande initiale au centre
+      const letterGrad = ctx.createLinearGradient(170, 160, 340, 380);
+      letterGrad.addColorStop(0, "#fff5fa");
+      letterGrad.addColorStop(0.5, "#fbd3e4");
+      letterGrad.addColorStop(1, accentHex || "#f28ab2");
+
+      ctx.fillStyle = letterGrad;
+      ctx.font = '800 245px -apple-system, BlinkMacSystemFont, "SF Pro Rounded", Georgia, serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(initial, 256, 274);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function refreshGeneratedIcon() {
+      const dataUrl = buildAppIconDataUrl(studio.babyName, studio.bgBase, studio.accent, studio.accent2);
+      const appleIcon = document.getElementById("appleTouchIcon");
+      const favIcon = document.getElementById("faviconIcon");
+      const prevImg = document.getElementById("iconPreviewImg");
+      if (appleIcon) appleIcon.href = dataUrl;
+      if (favIcon) favIcon.href = dataUrl;
+      if (prevImg) prevImg.src = dataUrl;
+    }
+
+    function checkStandaloneBanner() {
+      const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+      const dismissed = localStorage.getItem(INSTALL_BANNER_DISMISSED_KEY) === "1";
+      const banner = document.getElementById("installBanner");
+      if (!isStandalone && !dismissed && banner) {
+        banner.classList.remove("hidden");
+      }
     }
 
     function loadStudio() {
@@ -1547,9 +1791,9 @@
       const rgbSurface = hexToRgb(studio.surfaceHex || "#271835");
       root.style.setProperty("--bg-base", studio.bgBase);
       root.style.setProperty("--bg-top", studio.bgTop || studio.bgBase);
-      root.style.setProperty("--surface", `rgba(${rgbSurface}, 0.88)`);
-      root.style.setProperty("--surface-2", `rgba(${rgbSurface}, 0.65)`);
-      root.style.setProperty("--surface-closed", `rgba(${rgbSurface}, 0.52)`);
+      root.style.setProperty("--surface", `rgba(${rgbSurface}, 0.9)`);
+      root.style.setProperty("--surface-2", `rgba(${rgbSurface}, 0.72)`);
+      root.style.setProperty("--surface-closed", `rgba(${rgbSurface}, 0.54)`);
       root.style.setProperty("--accent", studio.accent);
       root.style.setProperty("--accent-2", studio.accent2);
       root.style.setProperty("--card-pad", studio.compact ? "12px" : "16px");
@@ -1561,6 +1805,8 @@
       const safeName = String(studio.babyName || "Catalya").trim() || "Catalya";
       brandTitleText.textContent = safeName;
       document.title = safeName;
+      const appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+      if (appleTitle) appleTitle.setAttribute("content", safeName);
 
       document.getElementById("cardCouches").classList.toggle("hidden", !studio.showDiapers);
       document.getElementById("cardBiberon").classList.toggle("hidden", !studio.showBottle);
@@ -1581,6 +1827,7 @@
       optShowRepeatChk.checked = Boolean(studio.showRepeat);
       optCompact.checked = Boolean(studio.compact);
 
+      refreshGeneratedIcon();
       ageText.textContent = formatAge(new Date());
       if (meals.length) renderMeals(meals);
     }
@@ -1925,7 +2172,8 @@
       const first = meals[0];
       const firstMs = Number(first.ms || Date.now());
       lastMain.textContent = formatElapsed(firstMs);
-      lastSub.textContent = `${formatEntryTitle(first)} • ${formatClock(firstMs)}`;
+      const notePreview = first.note ? ` • ♥ ${first.note}` : "";
+      lastSub.textContent = `${formatEntryTitle(first)} • ${formatClock(firstMs)}${notePreview}`;
 
       const sortedGroups = [...groupsMap.values()].sort((a, b) => (a.key < b.key ? 1 : -1));
 
@@ -1940,11 +2188,15 @@
 
           const rowsHtml = grp.entries
             .map((it) => {
+              const noteTag = it.note
+                ? `<div><span class="pink-note-badge">♥ ${escapeHtml(it.note)}</span></div>`
+                : "";
               return `
                 <div class="row-item">
                   <div class="row-main">
                     <div class="row-title">${formatEntryTitle(it)}</div>
                     <div class="row-meta">${formatClock(it.ms)} • ${formatElapsed(it.ms)}</div>
+                    ${noteTag}
                   </div>
                   <div class="row-actions">
                     <button class="edit-btn" type="button" data-edit-meal="${it.id}">Modifier</button>
@@ -2189,6 +2441,7 @@
               side: data.side || "Gauche",
               minutes: Number(data.minutes || 0),
               kind: data.kind || "Pipi",
+              note: String(data.note || ""),
               ms
             };
           });
@@ -2227,16 +2480,21 @@
     }
 
     async function saveMeal(payload, labelToast) {
+      haptic(18);
       const ms = Date.now() + offsetMinutes * 60000;
+      const noteText = String(quickNoteInput.value || "").trim();
+      const entryData = noteText ? { ...payload, note: noteText } : { ...payload, note: "" };
+      quickNoteInput.value = "";
+
       const tempId = "tmp_" + ms;
-      const optimistic = [{ id: tempId, ...payload, ms }, ...meals];
+      const optimistic = [{ id: tempId, ...entryData, ms }, ...meals];
       writeJson(CACHE_MEALS_PREFIX + familyCode, optimistic);
       renderMeals(optimistic);
       showToast(labelToast);
 
       try {
         await addDoc(collection(db, "familles", familyCode, "repas"), {
-          ...payload,
+          ...entryData,
           ms,
           createdAt: serverTimestamp()
         });
@@ -2247,8 +2505,14 @@
       }
     }
 
+    document.getElementById("closeInstallBanner").addEventListener("click", () => {
+      localStorage.setItem(INSTALL_BANNER_DISMISSED_KEY, "1");
+      document.getElementById("installBanner").classList.add("hidden");
+    });
+
     document.querySelectorAll("[data-offset]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        haptic(10);
         offsetMinutes = Number(btn.getAttribute("data-offset")) || 0;
         document.querySelectorAll("[data-offset]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
@@ -2282,18 +2546,21 @@
     });
 
     sideGauche.addEventListener("click", () => {
+      haptic(10);
       timerState.side = "Gauche";
       saveTimerState();
       paintChrono();
     });
 
     sideDroite.addEventListener("click", () => {
+      haptic(10);
       timerState.side = "Droite";
       saveTimerState();
       paintChrono();
     });
 
     chronoToggle.addEventListener("click", () => {
+      haptic(16);
       if (timerState.running) {
         const added = timerState.startedAt ? Math.max(0, Date.now() - timerState.startedAt) : 0;
         timerState.accumulatedMs = Number(timerState.accumulatedMs || 0) + added;
@@ -2308,6 +2575,7 @@
     });
 
     chronoReset.addEventListener("click", () => {
+      haptic(12);
       timerState = { running: false, startedAt: null, accumulatedMs: 0, side: timerState.side };
       saveTimerState();
       paintChrono();
@@ -2359,6 +2627,7 @@
         if (!target) return;
         editingMealId = id;
         editTimeInput.value = formatTimeInputValue(target.ms);
+        editNoteInput.value = target.note || "";
 
         editMlGroup.classList.add("hidden");
         editTeteeGroup.classList.add("hidden");
@@ -2381,6 +2650,7 @@
 
       const delBtn = e.target.closest("[data-del-meal]");
       if (!delBtn) return;
+      haptic(20);
       const id = delBtn.getAttribute("data-del-meal");
       const next = meals.filter((it) => it.id !== id);
       writeJson(CACHE_MEALS_PREFIX + familyCode, next);
@@ -2405,7 +2675,10 @@
       if (!target) return;
 
       const updatedMs = applyTimeToMs(target.ms, editTimeInput.value);
-      const patch = { ms: updatedMs };
+      const patch = {
+        ms: updatedMs,
+        note: String(editNoteInput.value || "").trim()
+      };
 
       if (target.type === "tetee") {
         patch.side = editSideSelect.value;
@@ -2444,6 +2717,7 @@
         return;
       }
 
+      haptic(18);
       const ms = Date.now();
       const tempId = "tmp_w_" + ms;
       const optimistic = [{ id: tempId, kg, ms }, ...weights];
@@ -2479,6 +2753,7 @@
 
       const delBtn = e.target.closest("[data-del-weight]");
       if (!delBtn) return;
+      haptic(20);
       const id = delBtn.getAttribute("data-del-weight");
       const next = weights.filter((w) => w.id !== id);
       writeJson(CACHE_WEIGHTS_PREFIX + familyCode, next);
@@ -2526,6 +2801,7 @@
 
     document.querySelectorAll("[data-theme]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        haptic(12);
         const t = THEMES[btn.getAttribute("data-theme")];
         if (!t) return;
         studio = { ...studio, ...t };
@@ -2602,6 +2878,7 @@
     });
 
     function showPage(name) {
+      haptic(10);
       dockJournalBtn.classList.toggle("active", name === "journal");
       dockPoidsBtn.classList.toggle("active", name === "poids");
       dockStudioBtn.classList.toggle("active", name === "studio");
@@ -2657,6 +2934,7 @@
       if (weights.length) renderWeights(weights);
     }, 30000);
 
+    checkStandaloneBanner();
     renderPresets();
     paintChrono();
     applyStudioVisuals();
