@@ -12,21 +12,23 @@
     :root {
       --bg-base: #180f20;
       --bg-top: #261634;
-      --surface: rgba(39, 24, 53, 0.86);
+      --surface: rgba(39, 24, 53, 0.88);
       --surface-2: rgba(56, 35, 76, 0.78);
-      --surface-closed: rgba(30, 18, 41, 0.72);
+      --surface-closed: rgba(29, 17, 40, 0.74);
       --border: rgba(244, 182, 208, 0.16);
-      --border-strong: rgba(244, 134, 182, 0.42);
+      --border-strong: rgba(244, 134, 182, 0.45);
       --ink: #fdf6fa;
       --ink-soft: #cbb4c8;
-      --rose: #f28ab2;
+      --accent: #f28ab2;
+      --accent-2: #d99bf4;
+      --accent-ink: #220b1d;
       --rose-light: #fbd3e4;
-      --peach-pill: #f5c3b8;
-      --lilac-pill: #dfd0f7;
-      --blue-pill: #dce8fa;
       --mint: #6ee7b7;
       --amber: #fcd34d;
       --danger: #fb7185;
+      --radius-card: 26px;
+      --radius-btn: 16px;
+      --card-pad: 16px;
     }
 
     * {
@@ -41,12 +43,12 @@
 
     body {
       margin: 0;
-      padding: calc(env(safe-area-inset-top) + 12px) 15px calc(env(safe-area-inset-bottom) + 92px);
+      padding: calc(env(safe-area-inset-top) + 12px) 15px calc(env(safe-area-inset-bottom) + 94px);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 18% 0%, rgba(242, 138, 178, 0.22) 0%, transparent 46%),
-        radial-gradient(circle at 86% 6%, rgba(196, 165, 245, 0.18) 0%, transparent 44%),
+        radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--accent) 24%, transparent) 0%, transparent 46%),
+        radial-gradient(circle at 86% 6%, color-mix(in srgb, var(--accent-2) 20%, transparent) 0%, transparent 44%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 40%, var(--bg-base) 100%);
       background-attachment: fixed;
       color: var(--ink);
@@ -83,10 +85,10 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #fbd3e4 0%, #f28ab2 100%);
-      color: #261022;
+      background: linear-gradient(135deg, var(--rose-light) 0%, var(--accent) 100%);
+      color: var(--accent-ink);
       font-size: 0.95rem;
-      box-shadow: 0 4px 14px rgba(242, 138, 178, 0.35);
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent);
     }
 
     .age-line {
@@ -109,8 +111,6 @@
       font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       white-space: nowrap;
     }
 
@@ -136,14 +136,12 @@
     }
 
     .hero {
-      background: linear-gradient(145deg, rgba(58, 35, 78, 0.92) 0%, rgba(36, 21, 50, 0.92) 100%);
+      background: linear-gradient(145deg, var(--surface-2) 0%, var(--surface) 100%);
       border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 16px;
+      border-radius: var(--radius-card);
+      padding: var(--card-pad);
       margin-bottom: 13px;
-      box-shadow: 0 12px 28px rgba(8, 4, 14, 0.36);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 28px rgba(8, 4, 14, 0.34);
     }
 
     .hero-top {
@@ -172,6 +170,35 @@
       margin-top: 3px;
     }
 
+    .goal-wrap {
+      margin-top: 12px;
+    }
+
+    .goal-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .goal-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(12, 6, 18, 0.45);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .goal-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
     .mini-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -180,9 +207,9 @@
     }
 
     .mini-box {
-      background: rgba(24, 15, 32, 0.62);
+      background: rgba(16, 9, 24, 0.42);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: var(--radius-btn);
       padding: 10px 8px;
       text-align: center;
     }
@@ -204,12 +231,10 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 16px;
+      border-radius: var(--radius-card);
+      padding: var(--card-pad);
       margin-bottom: 13px;
-      box-shadow: 0 10px 24px rgba(8, 4, 14, 0.28);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 24px rgba(8, 4, 14, 0.26);
     }
 
     .card-title {
@@ -229,7 +254,38 @@
       color: var(--ink-soft);
     }
 
-    /* Couches style pastel doux comme sur la photo */
+    .offset-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 11px;
+    }
+
+    .offset-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-right: 2px;
+    }
+
+    .offset-btn {
+      background: var(--surface-2);
+      color: var(--ink-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .offset-btn.active {
+      background: color-mix(in srgb, var(--accent) 26%, transparent);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
     .diaper-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -238,7 +294,7 @@
 
     .diaper-btn {
       border: none;
-      border-radius: 18px;
+      border-radius: var(--radius-btn);
       padding: 13px 6px;
       font-size: 0.9rem;
       font-weight: 800;
@@ -268,7 +324,6 @@
       background: linear-gradient(135deg, #efe4fc 0%, #dbc6f7 100%);
     }
 
-    /* Biberon */
     .ml-grid {
       display: flex;
       flex-wrap: wrap;
@@ -285,7 +340,7 @@
       background: var(--surface-2);
       color: var(--ink);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius-btn);
       padding: 11px 14px;
       font-size: 0.94rem;
       font-weight: 800;
@@ -294,14 +349,14 @@
     }
 
     .ml-btn:active {
-      background: var(--rose);
-      color: #220b1d;
+      background: var(--accent);
+      color: var(--accent-ink);
       transform: scale(0.95);
     }
 
     .remove-preset {
       margin-left: -6px;
-      background: #231331;
+      background: var(--surface);
       color: var(--ink-soft);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -319,13 +374,14 @@
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .custom-row input {
-      width: 88px;
+      width: 84px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: var(--radius-btn);
       color: var(--ink);
       font-size: 0.98rem;
       font-weight: 800;
@@ -335,15 +391,16 @@
 
     .grad-btn {
       flex: 1;
-      background: linear-gradient(135deg, #f59ec0 0%, #d99bf4 100%);
-      color: #220b1d;
+      min-width: 110px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-ink);
       border: none;
-      border-radius: 15px;
+      border-radius: var(--radius-btn);
       font-size: 0.9rem;
       font-weight: 800;
       padding: 12px 14px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(242, 138, 178, 0.22);
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 25%, transparent);
     }
 
     .grad-btn:active {
@@ -354,7 +411,7 @@
       background: var(--surface-2);
       color: var(--rose-light);
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: var(--radius-btn);
       font-size: 0.82rem;
       font-weight: 700;
       padding: 12px 12px;
@@ -362,7 +419,19 @@
       white-space: nowrap;
     }
 
-    /* Tétée avec chrono persistant */
+    .repeat-last-btn {
+      margin-top: 9px;
+      width: 100%;
+      background: rgba(16, 9, 24, 0.36);
+      color: var(--rose-light);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .tetee-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -374,7 +443,7 @@
       background: var(--surface-2);
       color: var(--ink-soft);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius-btn);
       padding: 12px 10px;
       font-size: 0.93rem;
       font-weight: 800;
@@ -382,8 +451,8 @@
     }
 
     .side-btn.active {
-      background: rgba(242, 138, 178, 0.24);
-      border-color: var(--rose);
+      background: color-mix(in srgb, var(--accent) 25%, transparent);
+      border-color: var(--accent);
       color: var(--ink);
     }
 
@@ -394,13 +463,13 @@
       gap: 10px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: var(--radius-btn);
       padding: 10px 13px;
     }
 
     .chrono-bar.running {
-      border-color: var(--rose);
-      box-shadow: 0 0 18px rgba(242, 138, 178, 0.18);
+      border-color: var(--accent);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 22%, transparent);
     }
 
     .chrono-info {
@@ -421,8 +490,8 @@
     }
 
     .mini-grad {
-      background: linear-gradient(135deg, #f59ec0 0%, #d99bf4 100%);
-      color: #220b1d;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-ink);
       border: none;
       border-radius: 12px;
       padding: 9px 13px;
@@ -432,7 +501,7 @@
     }
 
     .mini-ghost {
-      background: rgba(24, 15, 32, 0.55);
+      background: rgba(16, 9, 24, 0.45);
       color: var(--ink);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -442,10 +511,9 @@
       cursor: pointer;
     }
 
-    /* Historique par jour + clôture + réduire */
     .day-group {
       margin-bottom: 12px;
-      background: rgba(24, 15, 32, 0.45);
+      background: rgba(16, 9, 24, 0.35);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 10px 12px 12px;
@@ -502,7 +570,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      background: rgba(242, 138, 178, 0.16);
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
       color: var(--rose-light);
       border-radius: 999px;
       padding: 2px 8px;
@@ -584,9 +652,9 @@
     }
 
     .edit-btn {
-      background: rgba(242, 138, 178, 0.18);
+      background: color-mix(in srgb, var(--accent) 20%, transparent);
       color: var(--rose-light);
-      border: 1px solid rgba(242, 138, 178, 0.34);
+      border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
       border-radius: 11px;
       padding: 6px 10px;
       font-size: 0.76rem;
@@ -606,7 +674,6 @@
       cursor: pointer;
     }
 
-    /* Poids & courbe */
     .weight-form {
       display: flex;
       gap: 8px;
@@ -617,7 +684,7 @@
       width: 122px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: var(--radius-btn);
       color: var(--ink);
       font-size: 1.05rem;
       font-weight: 800;
@@ -626,7 +693,7 @@
     }
 
     .chart-box {
-      background: rgba(24, 15, 32, 0.55);
+      background: rgba(16, 9, 24, 0.42);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 12px;
@@ -647,6 +714,123 @@
       margin-top: 6px;
     }
 
+    /* Studio / Paramètres */
+    .preset-themes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .theme-card-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 12px;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .theme-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .color-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .color-item input[type="color"] {
+      width: 34px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 13px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .field-input,
+    .modal-box input,
+    .modal-box select,
+    textarea.json-box {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--ink);
+      padding: 10px 12px;
+      font-size: 0.94rem;
+    }
+
+    textarea.json-box {
+      min-height: 92px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+    }
+
     .empty {
       text-align: center;
       color: var(--ink-soft);
@@ -654,14 +838,13 @@
       padding: 16px 8px;
     }
 
-    /* Barre de navigation fixe en bas style application iOS */
     .bottom-dock {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       padding: 8px 16px calc(env(safe-area-inset-bottom) + 8px);
-      background: rgba(24, 15, 32, 0.88);
+      background: color-mix(in srgb, var(--bg-base) 88%, transparent);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
@@ -672,33 +855,32 @@
       max-width: 500px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
 
     .dock-btn {
       background: transparent;
       border: none;
       border-radius: 16px;
-      padding: 7px 6px;
+      padding: 7px 4px;
       color: var(--ink-soft);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 0.74rem;
+      font-size: 0.71rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .dock-btn .dock-ico {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       line-height: 1;
     }
 
     .dock-btn.active {
-      background: rgba(242, 138, 178, 0.18);
+      background: color-mix(in srgb, var(--accent) 20%, transparent);
       color: var(--rose-light);
     }
 
@@ -707,8 +889,8 @@
       left: 50%;
       bottom: calc(env(safe-area-inset-bottom) + 74px);
       transform: translateX(-50%) translateY(20px);
-      background: linear-gradient(135deg, #f59ec0 0%, #d99bf4 100%);
-      color: #220b1d;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-ink);
       font-weight: 800;
       font-size: 0.86rem;
       padding: 9px 16px;
@@ -717,7 +899,6 @@
       pointer-events: none;
       transition: all 0.2s ease;
       z-index: 60;
-      box-shadow: 0 8px 22px rgba(242, 138, 178, 0.3);
     }
 
     .toast.show {
@@ -745,34 +926,11 @@
     .modal-box {
       width: 100%;
       max-width: 390px;
-      background: #241432;
+      background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 24px;
       padding: 18px;
       color: var(--ink);
-    }
-
-    .field-group {
-      margin-bottom: 12px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--ink-soft);
-      margin-bottom: 5px;
-      font-weight: 700;
-    }
-
-    .modal-box input,
-    .modal-box select {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      color: var(--ink);
-      padding: 10px 12px;
-      font-size: 0.96rem;
     }
 
     .modal-btns {
@@ -789,7 +947,7 @@
       <div>
         <div class="brand-name">
           <span class="heart-badge">♥</span>
-          <span>Catalya</span>
+          <span id="brandTitleText">Catalya</span>
         </div>
         <div id="ageText" class="age-line">Calcul de l'âge...</div>
       </div>
@@ -799,6 +957,7 @@
       </button>
     </div>
 
+    <!-- PAGE JOURNAL -->
     <div id="pageRepas">
       <div class="hero">
         <div class="hero-top">
@@ -806,6 +965,17 @@
           <span id="lastMealMain" class="hero-main">Rien noté</span>
         </div>
         <div id="lastMealSub" class="hero-sub">Touchez un bouton ci-dessous pour enregistrer</div>
+
+        <div id="goalWrap" class="goal-wrap">
+          <div class="goal-head">
+            <span>Objectif biberons aujourd'hui</span>
+            <span id="goalText">0 / 600 ml</span>
+          </div>
+          <div class="goal-track">
+            <div id="goalFill" class="goal-fill"></div>
+          </div>
+        </div>
+
         <div class="mini-stats">
           <div class="mini-box">
             <strong id="todayMl">0 ml</strong>
@@ -822,7 +992,15 @@
         </div>
       </div>
 
-      <div class="card">
+      <div id="offsetCard" class="offset-bar">
+        <span class="offset-label">Heure :</span>
+        <button class="offset-btn active" type="button" data-offset="0">Maintenant</button>
+        <button class="offset-btn" type="button" data-offset="-15">-15 min</button>
+        <button class="offset-btn" type="button" data-offset="-30">-30 min</button>
+        <button class="offset-btn" type="button" data-offset="-60">-1h</button>
+      </div>
+
+      <div id="cardCouches" class="card">
         <div class="card-title">
           <span>Couches</span>
           <span class="card-hint">1 clic = enregistré</span>
@@ -834,7 +1012,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div id="cardBiberon" class="card">
         <div class="card-title">
           <span>Biberon</span>
           <span class="card-hint">1 clic = enregistré</span>
@@ -845,9 +1023,12 @@
           <button id="addCustomMl" class="grad-btn" type="button">+ Ajouter</button>
           <button id="savePresetBtn" class="ghost-pill" type="button">Sauver</button>
         </div>
+        <button id="repeatLastBottleBtn" class="repeat-last-btn hidden" type="button">
+          ↻ Refaire le dernier biberon
+        </button>
       </div>
 
-      <div class="card">
+      <div id="cardTetee" class="card">
         <div class="card-title">
           <span>Tétée</span>
           <span id="lastSideHint" class="card-hint">Côté</span>
@@ -872,7 +1053,7 @@
       <div class="card">
         <div class="card-title">
           <span>Journal par jour</span>
-          <span class="card-hint">Journées passées clôturées</span>
+          <button id="collapseAllPastBtn" class="collapse-btn" type="button">Plier passés</button>
         </div>
         <div id="historyList">
           <div class="empty">Chargement...</div>
@@ -880,6 +1061,7 @@
       </div>
     </div>
 
+    <!-- PAGE POIDS -->
     <div id="pagePoids" class="hidden">
       <div class="hero">
         <div class="hero-top">
@@ -929,6 +1111,119 @@
         </div>
       </div>
     </div>
+
+    <!-- PAGE PARAMÈTRES & STUDIO -->
+    <div id="pageStudio" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>Thèmes rapides</span>
+          <span class="card-hint">1 clic</span>
+        </div>
+        <div class="preset-themes">
+          <button class="theme-card-btn" type="button" data-theme="velours">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #261634, #f28ab2);"></span>
+            <span>Prune velours</span>
+          </button>
+          <button class="theme-card-btn" type="button" data-theme="rose_doux">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #3b1929, #fb7185);"></span>
+            <span>Rose framboise</span>
+          </button>
+          <button class="theme-card-btn" type="button" data-theme="lilas_nuit">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #1b1730, #c4b5fd);"></span>
+            <span>Lilas nuit</span>
+          </button>
+          <button class="theme-card-btn" type="button" data-theme="peche_sombre">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #2c181d, #fda4af);"></span>
+            <span>Pêche sombre</span>
+          </button>
+        </div>
+
+        <div class="card-title" style="margin-top: 14px;">
+          <span>Couleurs sur-mesure</span>
+          <span class="card-hint">Sauvé auto</span>
+        </div>
+        <div class="color-grid">
+          <div class="color-item">
+            <span>Fond</span>
+            <input id="cfgBgBase" type="color" />
+          </div>
+          <div class="color-item">
+            <span>Cartes</span>
+            <input id="cfgSurface" type="color" />
+          </div>
+          <div class="color-item">
+            <span>Accent 1</span>
+            <input id="cfgAccent" type="color" />
+          </div>
+          <div class="color-item">
+            <span>Accent 2</span>
+            <input id="cfgAccent2" type="color" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Infos bébé & objectifs</span>
+          <span class="card-hint">Partagé famille</span>
+        </div>
+        <div class="field-group">
+          <label for="cfgName">Prénom affiché</label>
+          <input id="cfgName" class="field-input" type="text" maxlength="30" />
+        </div>
+        <div class="field-group">
+          <label for="cfgBirth">Date et heure de naissance</label>
+          <input id="cfgBirth" class="field-input" type="datetime-local" />
+        </div>
+        <div class="field-group">
+          <label for="cfgGoalMl">Objectif biberons par jour (ml, 0 = masqué)</label>
+          <input id="cfgGoalMl" class="field-input" type="number" min="0" max="2000" step="20" />
+        </div>
+        <button id="saveBabySettingsBtn" class="grad-btn" style="width: 100%;" type="button">
+          Enregistrer ces réglages
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Affichage & options</span>
+        </div>
+        <div class="toggle-list">
+          <label class="toggle-row">
+            <span>Afficher la carte Couches (Pipi / Caca)</span>
+            <input id="optShowDiapers" type="checkbox" />
+          </label>
+          <label class="toggle-row">
+            <span>Afficher la carte Biberon</span>
+            <input id="optShowBottle" type="checkbox" />
+          </label>
+          <label class="toggle-row">
+            <span>Afficher la carte Tétée & chrono</span>
+            <input id="optShowTetee" type="checkbox" />
+          </label>
+          <label class="toggle-row">
+            <span>Bouton « Refaire le dernier biberon »</span>
+            <input id="optShowRepeat" type="button" class="hidden" /><input id="optShowRepeatChk" type="checkbox" />
+          </label>
+          <label class="toggle-row">
+            <span>Cartes plus compactes</span>
+            <input id="optCompact" type="checkbox" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Sauvegarde JSON</span>
+          <span class="card-hint">Copier / Restaurer</span>
+        </div>
+        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+          <button id="exportJsonBtn" class="mini-ghost" style="flex: 1;" type="button">Exporter</button>
+          <button id="importJsonBtn" class="mini-grad" style="flex: 1;" type="button">Importer</button>
+        </div>
+        <textarea id="jsonBox" class="json-box" placeholder="Les données JSON apparaîtront ici ou collez un export à restaurer..."></textarea>
+      </div>
+    </div>
   </div>
 
   <nav class="bottom-dock" aria-label="Navigation">
@@ -941,9 +1236,13 @@
         <span class="dock-ico">📈</span>
         <span>Poids</span>
       </button>
+      <button id="dockStudioBtn" class="dock-btn" type="button">
+        <span class="dock-ico">🎛️</span>
+        <span>Réglages</span>
+      </button>
       <button id="dockCodeBtn" class="dock-btn" type="button">
-        <span class="dock-ico">⚙️</span>
-        <span>Code famille</span>
+        <span class="dock-ico">👨‍👩‍👧</span>
+        <span>Famille</span>
       </button>
     </div>
   </nav>
@@ -954,7 +1253,7 @@
     <div class="modal-box">
       <div style="font-weight: 800; font-size: 1.05rem;">Code famille partagé</div>
       <div style="color: var(--ink-soft); font-size: 0.84rem; margin-top: 4px;">
-        Mettez le même code sur les deux téléphones.
+        Mettez le même code sur les téléphones de la famille.
       </div>
       <div class="field-group" style="margin-top: 10px;">
         <input id="famInput" type="text" autocapitalize="none" autocorrect="off" placeholder="ex: catalya2026" />
@@ -1035,6 +1334,7 @@
       updateDoc,
       deleteDoc,
       doc,
+      setDoc,
       query,
       orderBy,
       limit,
@@ -1058,7 +1358,55 @@
     const PRESETS_KEY = "catalya_ml_presets_v1";
     const COLLAPSED_DAYS_KEY = "catalya_collapsed_days_v1";
     const TIMER_STATE_KEY = "catalya_tetee_timer_v1";
+    const STUDIO_KEY = "catalya_studio_v1";
     const DEFAULT_PRESETS = [60, 90, 120, 150, 180];
+
+    const THEMES = {
+      velours: {
+        bgBase: "#180f20",
+        bgTop: "#261634",
+        surfaceHex: "#271835",
+        accent: "#f28ab2",
+        accent2: "#d99bf4"
+      },
+      rose_doux: {
+        bgBase: "#1f0d16",
+        bgTop: "#361425",
+        surfaceHex: "#311422",
+        accent: "#fb7185",
+        accent2: "#f9a8d4"
+      },
+      lilas_nuit: {
+        bgBase: "#141124",
+        bgTop: "#221c3d",
+        surfaceHex: "#211b3b",
+        accent: "#c4b5fd",
+        accent2: "#f0abfc"
+      },
+      peche_sombre: {
+        bgBase: "#1f1215",
+        bgTop: "#361e24",
+        surfaceHex: "#301b20",
+        accent: "#fda4af",
+        accent2: "#fdba74"
+      }
+    };
+
+    const DEFAULT_STUDIO = {
+      babyName: "Catalya",
+      birthIso: "2025-11-20T09:13",
+      goalMl: 600,
+      bgBase: "#180f20",
+      bgTop: "#261634",
+      surfaceHex: "#271835",
+      accent: "#f28ab2",
+      accent2: "#d99bf4",
+      showDiapers: true,
+      showBottle: true,
+      showTetee: true,
+      showRepeat: true,
+      compact: false
+    };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -1066,36 +1414,41 @@
     let familyCode = cleanCode(localStorage.getItem(FAM_KEY) || "catalya-famille");
     localStorage.setItem(FAM_KEY, familyCode);
 
+    let studio = loadStudio();
     let presets = loadPresets();
     let collapsedDays = loadCollapsedDays();
     let meals = [];
     let weights = [];
     let unsubMeals = null;
     let unsubWeights = null;
+    let unsubConfig = null;
     let mealsConnected = false;
     let weightsConnected = false;
+    let offsetMinutes = 0;
 
     let editingMealId = null;
     let editingWeightId = null;
-
-    // État persistant du chronomètre (survit aux fermetures/changements de page)
     let timerState = loadTimerState();
 
     const dot = document.getElementById("dot");
+    const brandTitleText = document.getElementById("brandTitleText");
     const ageText = document.getElementById("ageText");
     const famLabel = document.getElementById("famLabel");
     const famModal = document.getElementById("famModal");
     const famInput = document.getElementById("famInput");
     const presetGrid = document.getElementById("presetGrid");
     const customMl = document.getElementById("customMl");
+    const repeatLastBottleBtn = document.getElementById("repeatLastBottleBtn");
     const historyList = document.getElementById("historyList");
     const toast = document.getElementById("toast");
 
     const dockJournalBtn = document.getElementById("dockJournalBtn");
     const dockPoidsBtn = document.getElementById("dockPoidsBtn");
+    const dockStudioBtn = document.getElementById("dockStudioBtn");
     const dockCodeBtn = document.getElementById("dockCodeBtn");
     const pageRepas = document.getElementById("pageRepas");
     const pagePoids = document.getElementById("pagePoids");
+    const pageStudio = document.getElementById("pageStudio");
 
     const sideGauche = document.getElementById("sideGauche");
     const sideDroite = document.getElementById("sideDroite");
@@ -1109,6 +1462,21 @@
     const weightList = document.getElementById("weightList");
     const chartContainer = document.getElementById("chartContainer");
     const chartRangeLabel = document.getElementById("chartRangeLabel");
+
+    const cfgBgBase = document.getElementById("cfgBgBase");
+    const cfgSurface = document.getElementById("cfgSurface");
+    const cfgAccent = document.getElementById("cfgAccent");
+    const cfgAccent2 = document.getElementById("cfgAccent2");
+    const cfgName = document.getElementById("cfgName");
+    const cfgBirth = document.getElementById("cfgBirth");
+    const cfgGoalMl = document.getElementById("cfgGoalMl");
+
+    const optShowDiapers = document.getElementById("optShowDiapers");
+    const optShowBottle = document.getElementById("optShowBottle");
+    const optShowTetee = document.getElementById("optShowTetee");
+    const optShowRepeatChk = document.getElementById("optShowRepeatChk");
+    const optCompact = document.getElementById("optCompact");
+    const jsonBox = document.getElementById("jsonBox");
 
     const editMealModal = document.getElementById("editMealModal");
     const editMlGroup = document.getElementById("editMlGroup");
@@ -1133,6 +1501,90 @@
       return c || "catalya-famille";
     }
 
+    function hexToRgb(hex) {
+      const clean = String(hex || "#271835").replace("#", "");
+      if (clean.length !== 6) return "39, 24, 53";
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return `${r}, ${g}, ${b}`;
+    }
+
+    function loadStudio() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STUDIO_KEY) || "null");
+        if (raw && typeof raw === "object") {
+          return { ...DEFAULT_STUDIO, ...raw };
+        }
+      } catch {}
+      return { ...DEFAULT_STUDIO };
+    }
+
+    function saveStudioLocal() {
+      try {
+        localStorage.setItem(STUDIO_KEY, JSON.stringify(studio));
+      } catch {}
+    }
+
+    async function syncStudioRemote() {
+      try {
+        await setDoc(
+          doc(db, "familles", familyCode, "config", "app"),
+          {
+            babyName: studio.babyName,
+            birthIso: studio.birthIso,
+            goalMl: Number(studio.goalMl || 0),
+            presets,
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+      } catch {}
+    }
+
+    function applyStudioVisuals() {
+      const root = document.documentElement;
+      const rgbSurface = hexToRgb(studio.surfaceHex || "#271835");
+      root.style.setProperty("--bg-base", studio.bgBase);
+      root.style.setProperty("--bg-top", studio.bgTop || studio.bgBase);
+      root.style.setProperty("--surface", `rgba(${rgbSurface}, 0.88)`);
+      root.style.setProperty("--surface-2", `rgba(${rgbSurface}, 0.65)`);
+      root.style.setProperty("--surface-closed", `rgba(${rgbSurface}, 0.52)`);
+      root.style.setProperty("--accent", studio.accent);
+      root.style.setProperty("--accent-2", studio.accent2);
+      root.style.setProperty("--card-pad", studio.compact ? "12px" : "16px");
+      root.style.setProperty("--radius-card", studio.compact ? "20px" : "26px");
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", studio.bgBase);
+
+      const safeName = String(studio.babyName || "Catalya").trim() || "Catalya";
+      brandTitleText.textContent = safeName;
+      document.title = safeName;
+
+      document.getElementById("cardCouches").classList.toggle("hidden", !studio.showDiapers);
+      document.getElementById("cardBiberon").classList.toggle("hidden", !studio.showBottle);
+      document.getElementById("cardTetee").classList.toggle("hidden", !studio.showTetee);
+      repeatLastBottleBtn.classList.toggle("hidden", !studio.showRepeat || !meals.some((m) => m.type === "biberon"));
+
+      cfgBgBase.value = studio.bgBase;
+      cfgSurface.value = studio.surfaceHex;
+      cfgAccent.value = studio.accent;
+      cfgAccent2.value = studio.accent2;
+      cfgName.value = safeName;
+      cfgBirth.value = studio.birthIso || "2025-11-20T09:13";
+      cfgGoalMl.value = Number(studio.goalMl ?? 600);
+
+      optShowDiapers.checked = Boolean(studio.showDiapers);
+      optShowBottle.checked = Boolean(studio.showBottle);
+      optShowTetee.checked = Boolean(studio.showTetee);
+      optShowRepeatChk.checked = Boolean(studio.showRepeat);
+      optCompact.checked = Boolean(studio.compact);
+
+      ageText.textContent = formatAge(new Date());
+      if (meals.length) renderMeals(meals);
+    }
+
     function loadPresets() {
       try {
         const raw = JSON.parse(localStorage.getItem(PRESETS_KEY) || "null");
@@ -1143,13 +1595,14 @@
       return [...DEFAULT_PRESETS];
     }
 
-    function savePresetsList(list) {
+    function savePresetsList(list, pushRemote = true) {
       presets = [...new Set(list.map(Number).filter((n) => n > 0 && n <= 600))].sort((a, b) => a - b);
       if (!presets.length) presets = [90, 120];
       try {
         localStorage.setItem(PRESETS_KEY, JSON.stringify(presets));
       } catch {}
       renderPresets();
+      if (pushRemote) syncStudioRemote();
     }
 
     function loadCollapsedDays() {
@@ -1228,17 +1681,16 @@
       }
     }
 
-    function getLatestBirthDate(now) {
-      const year = now.getFullYear();
-      let candidate = new Date(year, 10, 20, 9, 13, 0, 0);
-      if (candidate.getTime() > now.getTime()) {
-        candidate = new Date(year - 1, 10, 20, 9, 13, 0, 0);
+    function getBirthDate() {
+      const parsed = new Date(studio.birthIso || "2025-11-20T09:13");
+      if (Number.isNaN(parsed.getTime())) {
+        return new Date("2025-11-20T09:13");
       }
-      return candidate;
+      return parsed;
     }
 
     function formatAge(now) {
-      const birth = getLatestBirthDate(now);
+      const birth = getBirthDate();
       const diffMs = Math.max(0, now.getTime() - birth.getTime());
       const totalSecs = Math.floor(diffMs / 1000);
       const totalMins = Math.floor(totalSecs / 60);
@@ -1248,10 +1700,13 @@
       const remM = totalMins % 60;
       const remS = totalSecs % 60;
 
+      const birthLabel = birth.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+      const birthTime = `${birth.getHours()}h${String(birth.getMinutes()).padStart(2, "0")}`;
+
       if (totalDays < 1) {
-        return `Âge : ${remH}h ${remM}m ${remS}s • née le 20 nov. à 9h13`;
+        return `Âge : ${remH}h ${remM}m ${remS}s • née le ${birthLabel} à ${birthTime}`;
       }
-      return `Âge : ${totalDays} j ${remH}h ${remM}m ${remS}s • née le 20 nov. à 9h13`;
+      return `Âge : ${totalDays} j ${remH}h ${remM}m ${remS}s • née le ${birthLabel} à ${birthTime}`;
     }
 
     function showToast(msg) {
@@ -1388,6 +1843,30 @@
       return [...list].sort((a, b) => Number(b.ms || 0) - Number(a.ms || 0));
     }
 
+    function updateGoalBar(todayMl) {
+      const goalWrap = document.getElementById("goalWrap");
+      const goalVal = Number(studio.goalMl || 0);
+      if (!goalVal || goalVal <= 0) {
+        goalWrap.classList.add("hidden");
+        return;
+      }
+      goalWrap.classList.remove("hidden");
+      const pct = Math.min(100, Math.round((todayMl / goalVal) * 100));
+      document.getElementById("goalText").textContent = `${todayMl} / ${goalVal} ml (${pct}%)`;
+      document.getElementById("goalFill").style.width = `${pct}%`;
+    }
+
+    function updateRepeatBottleBtn() {
+      const lastBottle = meals.find((m) => m.type === "biberon");
+      if (!studio.showRepeat || !lastBottle) {
+        repeatLastBottleBtn.classList.add("hidden");
+        return;
+      }
+      repeatLastBottleBtn.classList.remove("hidden");
+      repeatLastBottleBtn.textContent = `↻ Refaire le dernier biberon (${lastBottle.ml} ml)`;
+      repeatLastBottleBtn.dataset.lastMl = String(lastBottle.ml);
+    }
+
     function renderMeals(list) {
       meals = sortMealsDesc(list);
       const now = new Date();
@@ -1425,6 +1904,8 @@
       document.getElementById("todayMl").textContent = `${todayMl} ml`;
       document.getElementById("todayCount").textContent = `${todayMealsCount} repas`;
       document.getElementById("todayDiapers").textContent = `${todayDiapersCount}`;
+      updateGoalBar(todayMl);
+      updateRepeatBottleBtn();
 
       const lastTetee = meals.find((it) => it.type === "tetee");
       document.getElementById("lastSideHint").textContent = lastTetee
@@ -1627,7 +2108,7 @@
               : `${c.gainGrams >= 0 ? "+" : ""}${c.gainGrams}g`;
           const gainColor = c.gainGrams !== null && c.gainGrams < 0 ? "#fb7185" : "#6ee7b7";
           return `
-            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#f28ab2" stroke="#180f20" stroke-width="2" />
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="${studio.accent}" stroke="${studio.bgBase}" stroke-width="2" />
             <text x="${c.x.toFixed(1)}" y="${Math.max(12, c.y - 12).toFixed(1)}" text-anchor="middle" fill="#fdf6fa" font-size="10" font-weight="800">${c.kg.toFixed(2)}</text>
             ${gainLabel ? `<text x="${c.x.toFixed(1)}" y="${Math.max(22, c.y - 22).toFixed(1)}" text-anchor="middle" fill="${gainColor}" font-size="9.5" font-weight="800">${gainLabel}</text>` : ""}
           `;
@@ -1641,13 +2122,13 @@
         <svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Courbe de poids">
           <defs>
             <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f28ab2" stop-opacity="0.38" />
-              <stop offset="100%" stop-color="#d99bf4" stop-opacity="0.0" />
+              <stop offset="0%" stop-color="${studio.accent}" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="${studio.accent2}" stop-opacity="0.0" />
             </linearGradient>
           </defs>
           <line x1="${leftPad}" y1="${topPad + plotH}" x2="${width - rightPad}" y2="${topPad + plotH}" stroke="rgba(244,182,208,0.22)" stroke-width="1" />
           <path d="${areaPath}" fill="url(#weightAreaGrad)" />
-          <path d="${linePath}" fill="none" stroke="#f28ab2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="${linePath}" fill="none" stroke="${studio.accent}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
           ${dotsSvg}
         </svg>
         <div class="chart-legend">
@@ -1666,6 +2147,10 @@
         unsubWeights();
         unsubWeights = null;
       }
+      if (unsubConfig) {
+        unsubConfig();
+        unsubConfig = null;
+      }
       mealsConnected = false;
       weightsConnected = false;
       dot.className = "dot";
@@ -1673,6 +2158,22 @@
 
       renderMeals(readJson(CACHE_MEALS_PREFIX + code));
       renderWeights(readJson(CACHE_WEIGHTS_PREFIX + code));
+
+      unsubConfig = onSnapshot(doc(db, "familles", code, "config", "app"), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data() || {};
+        studio = {
+          ...studio,
+          babyName: d.babyName || studio.babyName,
+          birthIso: d.birthIso || studio.birthIso,
+          goalMl: d.goalMl !== undefined ? Number(d.goalMl) : studio.goalMl
+        };
+        saveStudioLocal();
+        if (Array.isArray(d.presets) && d.presets.length) {
+          savePresetsList(d.presets, false);
+        }
+        applyStudioVisuals();
+      });
 
       const qMeals = query(collection(db, "familles", code, "repas"), orderBy("createdAt", "desc"), limit(150));
       unsubMeals = onSnapshot(
@@ -1726,7 +2227,7 @@
     }
 
     async function saveMeal(payload, labelToast) {
-      const ms = Date.now();
+      const ms = Date.now() + offsetMinutes * 60000;
       const tempId = "tmp_" + ms;
       const optimistic = [{ id: tempId, ...payload, ms }, ...meals];
       writeJson(CACHE_MEALS_PREFIX + familyCode, optimistic);
@@ -1746,6 +2247,14 @@
       }
     }
 
+    document.querySelectorAll("[data-offset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        offsetMinutes = Number(btn.getAttribute("data-offset")) || 0;
+        document.querySelectorAll("[data-offset]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
     document.querySelectorAll("[data-diaper]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const kind = btn.getAttribute("data-diaper");
@@ -1764,6 +2273,12 @@
       if (!ml || ml <= 0) return;
       savePresetsList([...presets, ml]);
       showToast(`${ml} ml sauvé`);
+    });
+
+    repeatLastBottleBtn.addEventListener("click", () => {
+      const ml = Number(repeatLastBottleBtn.dataset.lastMl || 0);
+      if (!ml || ml <= 0) return;
+      saveMeal({ type: "biberon", ml }, `Biberon ${ml} ml refait`);
     });
 
     sideGauche.addEventListener("click", () => {
@@ -1808,6 +2323,19 @@
       paintChrono();
 
       saveMeal({ type: "tetee", side, minutes }, `Tétée ${side} (${minutes} min)`);
+    });
+
+    document.getElementById("collapseAllPastBtn").addEventListener("click", () => {
+      const todayKey = getDayKey(new Date());
+      const pastKeys = [...new Set(meals.map((m) => getDayKey(new Date(Number(m.ms || Date.now())))).filter((k) => k < todayKey))];
+      const allCollapsed = pastKeys.length > 0 && pastKeys.every((k) => collapsedDays.includes(k));
+      if (allCollapsed) {
+        collapsedDays = collapsedDays.filter((k) => !pastKeys.includes(k));
+      } else {
+        collapsedDays = [...new Set([...collapsedDays, ...pastKeys])];
+      }
+      saveCollapsedDays();
+      renderMeals(meals);
     });
 
     historyList.addEventListener("click", async (e) => {
@@ -1996,24 +2524,101 @@
       }
     });
 
+    document.querySelectorAll("[data-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = THEMES[btn.getAttribute("data-theme")];
+        if (!t) return;
+        studio = { ...studio, ...t };
+        saveStudioLocal();
+        applyStudioVisuals();
+        showToast("Thème appliqué");
+      });
+    });
+
+    [cfgBgBase, cfgSurface, cfgAccent, cfgAccent2].forEach((inp) => {
+      inp.addEventListener("input", () => {
+        studio.bgBase = cfgBgBase.value;
+        studio.bgTop = cfgBgBase.value;
+        studio.surfaceHex = cfgSurface.value;
+        studio.accent = cfgAccent.value;
+        studio.accent2 = cfgAccent2.value;
+        saveStudioLocal();
+        applyStudioVisuals();
+      });
+    });
+
+    document.getElementById("saveBabySettingsBtn").addEventListener("click", () => {
+      studio.babyName = String(cfgName.value || "Catalya").trim() || "Catalya";
+      studio.birthIso = cfgBirth.value || "2025-11-20T09:13";
+      studio.goalMl = Math.max(0, Number(cfgGoalMl.value) || 0);
+      saveStudioLocal();
+      applyStudioVisuals();
+      syncStudioRemote();
+      showToast("Réglages enregistrés");
+    });
+
+    [
+      [optShowDiapers, "showDiapers"],
+      [optShowBottle, "showBottle"],
+      [optShowTetee, "showTetee"],
+      [optShowRepeatChk, "showRepeat"],
+      [optCompact, "compact"]
+    ].forEach(([chk, key]) => {
+      chk.addEventListener("change", () => {
+        studio[key] = chk.checked;
+        saveStudioLocal();
+        applyStudioVisuals();
+      });
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      jsonBox.value = JSON.stringify({ studio, presets, meals, weights }, null, 2);
+      showToast("Export prêt");
+    });
+
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(jsonBox.value || "{}");
+        if (parsed.studio) {
+          studio = { ...DEFAULT_STUDIO, ...parsed.studio };
+          saveStudioLocal();
+          applyStudioVisuals();
+        }
+        if (Array.isArray(parsed.presets)) {
+          savePresetsList(parsed.presets, false);
+        }
+        if (Array.isArray(parsed.meals)) {
+          writeJson(CACHE_MEALS_PREFIX + familyCode, parsed.meals);
+          renderMeals(parsed.meals);
+        }
+        if (Array.isArray(parsed.weights)) {
+          writeJson(CACHE_WEIGHTS_PREFIX + familyCode, parsed.weights);
+          renderWeights(parsed.weights);
+        }
+        showToast("Données importées");
+      } catch {
+        showToast("JSON invalide");
+      }
+    });
+
     function showPage(name) {
-      if (name === "poids") {
-        dockPoidsBtn.classList.add("active");
-        dockJournalBtn.classList.remove("active");
-        pagePoids.classList.remove("hidden");
-        pageRepas.classList.add("hidden");
-        if (weights.length >= 2) renderChart(enrichWeightsWithGain(weights));
-      } else {
-        dockJournalBtn.classList.add("active");
-        dockPoidsBtn.classList.remove("active");
-        pageRepas.classList.remove("hidden");
-        pagePoids.classList.add("hidden");
+      dockJournalBtn.classList.toggle("active", name === "journal");
+      dockPoidsBtn.classList.toggle("active", name === "poids");
+      dockStudioBtn.classList.toggle("active", name === "studio");
+
+      pageRepas.classList.toggle("hidden", name !== "journal");
+      pagePoids.classList.toggle("hidden", name !== "poids");
+      pageStudio.classList.toggle("hidden", name !== "studio");
+
+      if (name === "poids" && weights.length >= 2) {
+        renderChart(enrichWeightsWithGain(weights));
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     dockJournalBtn.addEventListener("click", () => showPage("journal"));
     dockPoidsBtn.addEventListener("click", () => showPage("poids"));
+    dockStudioBtn.addEventListener("click", () => showPage("studio"));
 
     function openFamModal() {
       famInput.value = familyCode;
@@ -2034,13 +2639,11 @@
       connectAll(familyCode);
     });
 
-    // Mise à jour chaque seconde : âge + chronomètre persistant
     setInterval(() => {
       ageText.textContent = formatAge(new Date());
       paintChrono();
     }, 1000);
 
-    // Recalcul immédiat quand on revient sur Safari après l'avoir quitté
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) {
         ageText.textContent = formatAge(new Date());
@@ -2056,7 +2659,7 @@
 
     renderPresets();
     paintChrono();
-    ageText.textContent = formatAge(new Date());
+    applyStudioVisuals();
     connectAll(familyCode);
   </script>
 </body>
