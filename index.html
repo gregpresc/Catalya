@@ -6,27 +6,27 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Catalya" />
-  <meta name="theme-color" content="#f7dfd8" />
+  <meta name="theme-color" content="#180f20" />
   <title>Catalya</title>
   <style>
     :root {
-      --bg-base: #f7dfd8;
-      --bg-top: #fcebe6;
-      --surface: rgba(255, 250, 248, 0.88);
-      --surface-2: rgba(252, 232, 226, 0.85);
-      --surface-closed: rgba(246, 224, 218, 0.72);
-      --border: rgba(224, 138, 132, 0.28);
-      --border-strong: rgba(219, 106, 108, 0.48);
-      --ink: #3a1d24;
-      --ink-soft: #7c525b;
-      --coral: #e47478;
-      --coral-dark: #c9565c;
-      --rose-pill: #f6c4be;
-      --peach-pill: #fbd4c2;
-      --lilac-pill: #ead8f8;
-      --mint: #2f9e66;
-      --amber: #d98218;
-      --danger: #d64550;
+      --bg-base: #180f20;
+      --bg-top: #261634;
+      --surface: rgba(39, 24, 53, 0.86);
+      --surface-2: rgba(56, 35, 76, 0.78);
+      --surface-closed: rgba(30, 18, 41, 0.72);
+      --border: rgba(244, 182, 208, 0.16);
+      --border-strong: rgba(244, 134, 182, 0.42);
+      --ink: #fdf6fa;
+      --ink-soft: #cbb4c8;
+      --rose: #f28ab2;
+      --rose-light: #fbd3e4;
+      --peach-pill: #f5c3b8;
+      --lilac-pill: #dfd0f7;
+      --blue-pill: #dce8fa;
+      --mint: #6ee7b7;
+      --amber: #fcd34d;
+      --danger: #fb7185;
     }
 
     * {
@@ -41,13 +41,13 @@
 
     body {
       margin: 0;
-      padding: calc(env(safe-area-inset-top) + 12px) 15px calc(env(safe-area-inset-bottom) + 38px);
+      padding: calc(env(safe-area-inset-top) + 12px) 15px calc(env(safe-area-inset-bottom) + 92px);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(244, 152, 148, 0.35) 0%, transparent 48%),
-        radial-gradient(circle at 90% 6%, rgba(235, 198, 247, 0.28) 0%, transparent 45%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 42%, var(--bg-base) 100%);
+        radial-gradient(circle at 18% 0%, rgba(242, 138, 178, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 86% 6%, rgba(196, 165, 245, 0.18) 0%, transparent 44%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 40%, var(--bg-base) 100%);
       background-attachment: fixed;
       color: var(--ink);
       min-height: 100vh;
@@ -63,29 +63,36 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      padding: 6px 2px 14px;
+      padding: 4px 2px 14px;
     }
 
     .brand-name {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 1.55rem;
+      gap: 9px;
+      font-size: 1.65rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--ink);
     }
 
     .heart-badge {
-      color: var(--coral-dark);
-      font-size: 1.2rem;
-      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbd3e4 0%, #f28ab2 100%);
+      color: #261022;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 14px rgba(242, 138, 178, 0.35);
     }
 
     .age-line {
-      margin-top: 4px;
-      font-size: 0.81rem;
-      font-weight: 700;
+      margin-top: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
       color: var(--ink-soft);
       font-variant-numeric: tabular-nums;
     }
@@ -96,13 +103,14 @@
       gap: 7px;
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--ink);
+      color: var(--ink-soft);
       border-radius: 999px;
-      padding: 8px 13px;
-      font-size: 0.78rem;
+      padding: 7px 12px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(140, 65, 72, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       white-space: nowrap;
     }
 
@@ -116,36 +124,11 @@
 
     .dot.ok {
       background: var(--mint);
+      box-shadow: 0 0 8px rgba(110, 231, 183, 0.7);
     }
 
     .dot.err {
       background: var(--danger);
-    }
-
-    .nav-pages {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .page-tab {
-      background: var(--surface);
-      color: var(--ink-soft);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 14px;
-      font-size: 0.94rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .page-tab.active {
-      background: linear-gradient(135deg, #f18c8e 0%, #e67686 100%);
-      border-color: var(--coral-dark);
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(214, 96, 108, 0.28);
     }
 
     .hidden {
@@ -153,33 +136,39 @@
     }
 
     .hero {
-      background: linear-gradient(145deg, rgba(255, 252, 250, 0.94) 0%, rgba(252, 219, 214, 0.9) 100%);
-      border: 1px solid var(--border-strong);
+      background: linear-gradient(145deg, rgba(58, 35, 78, 0.92) 0%, rgba(36, 21, 50, 0.92) 100%);
+      border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 28px rgba(156, 78, 84, 0.12);
+      padding: 16px;
+      margin-bottom: 13px;
+      box-shadow: 0 12px 28px rgba(8, 4, 14, 0.36);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .hero-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--coral-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-soft);
     }
 
     .hero-main {
-      font-size: 1.55rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-top: 4px;
+      letter-spacing: -0.01em;
       color: var(--ink);
     }
 
     .hero-sub {
-      font-size: 0.88rem;
-      color: var(--ink-soft);
+      font-size: 0.82rem;
+      color: var(--rose-light);
       margin-top: 3px;
     }
 
@@ -187,14 +176,15 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 15px;
+      margin-top: 13px;
     }
 
     .mini-box {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(24, 15, 32, 0.62);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 10px 10px;
+      padding: 10px 8px;
+      text-align: center;
     }
 
     .mini-box strong {
@@ -205,17 +195,21 @@
     }
 
     .mini-box span {
-      font-size: 0.72rem;
+      display: block;
+      font-size: 0.7rem;
       color: var(--ink-soft);
+      margin-top: 2px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 17px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 24px rgba(156, 78, 84, 0.09);
+      padding: 16px;
+      margin-bottom: 13px;
+      box-shadow: 0 10px 24px rgba(8, 4, 14, 0.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
     .card-title {
@@ -223,18 +217,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
-      margin: 0 0 13px;
+      margin: 0 0 12px;
       color: var(--ink);
     }
 
     .card-hint {
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-weight: 600;
       color: var(--ink-soft);
     }
 
+    /* Couches style pastel doux comme sur la photo */
     .diaper-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -242,27 +237,43 @@
     }
 
     .diaper-btn {
-      background: var(--surface-2);
-      color: var(--ink);
-      border: 1px solid var(--border);
+      border: none;
       border-radius: 18px;
-      padding: 13px 8px;
+      padding: 13px 6px;
       font-size: 0.9rem;
       font-weight: 800;
+      color: #241328;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      transition: transform 0.12s ease;
     }
 
     .diaper-btn:active {
-      background: var(--rose-pill);
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
+    .diaper-btn.pipi {
+      background: linear-gradient(135deg, #eef4ff 0%, #d4e3fc 100%);
+    }
+
+    .diaper-btn.caca {
+      background: linear-gradient(135deg, #fad6cc 0%, #eeb5a8 100%);
+    }
+
+    .diaper-btn.both {
+      background: linear-gradient(135deg, #efe4fc 0%, #dbc6f7 100%);
+    }
+
+    /* Biberon */
     .ml-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
-      margin-bottom: 13px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .ml-chip-wrap {
@@ -274,29 +285,29 @@
       background: var(--surface-2);
       color: var(--ink);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 15px;
-      font-size: 0.96rem;
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 0.94rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.12s ease, background 0.15s ease;
     }
 
     .ml-btn:active {
-      background: var(--coral);
-      color: #ffffff;
+      background: var(--rose);
+      color: #220b1d;
       transform: scale(0.95);
     }
 
     .remove-preset {
       margin-left: -6px;
-      background: #fff0ec;
+      background: #231331;
       color: var(--ink-soft);
       border: 1px solid var(--border);
       border-radius: 999px;
-      width: 21px;
-      height: 21px;
-      font-size: 0.76rem;
+      width: 20px;
+      height: 20px;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -311,28 +322,28 @@
     }
 
     .custom-row input {
-      width: 90px;
+      width: 88px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 15px;
       color: var(--ink);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       text-align: center;
-      padding: 12px 8px;
+      padding: 11px 8px;
     }
 
     .grad-btn {
       flex: 1;
-      background: linear-gradient(135deg, #f18c8e 0%, #e36b7c 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, #f59ec0 0%, #d99bf4 100%);
+      color: #220b1d;
       border: none;
-      border-radius: 16px;
-      font-size: 0.92rem;
+      border-radius: 15px;
+      font-size: 0.9rem;
       font-weight: 800;
-      padding: 13px 14px;
+      padding: 12px 14px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(214, 96, 108, 0.25);
+      box-shadow: 0 6px 16px rgba(242, 138, 178, 0.22);
     }
 
     .grad-btn:active {
@@ -341,20 +352,21 @@
 
     .ghost-pill {
       background: var(--surface-2);
-      color: var(--ink);
+      color: var(--rose-light);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      font-size: 0.84rem;
+      border-radius: 15px;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 13px 12px;
+      padding: 12px 12px;
       cursor: pointer;
       white-space: nowrap;
     }
 
+    /* Tétée avec chrono persistant */
     .tetee-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
       margin-bottom: 10px;
     }
 
@@ -362,16 +374,16 @@
       background: var(--surface-2);
       color: var(--ink-soft);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 13px 10px;
-      font-size: 0.95rem;
+      border-radius: 16px;
+      padding: 12px 10px;
+      font-size: 0.93rem;
       font-weight: 800;
       cursor: pointer;
     }
 
     .side-btn.active {
-      background: var(--rose-pill);
-      border-color: var(--coral-dark);
+      background: rgba(242, 138, 178, 0.24);
+      border-color: var(--rose);
       color: var(--ink);
     }
 
@@ -386,16 +398,31 @@
       padding: 10px 13px;
     }
 
+    .chrono-bar.running {
+      border-color: var(--rose);
+      box-shadow: 0 0 18px rgba(242, 138, 178, 0.18);
+    }
+
+    .chrono-info {
+      display: flex;
+      flex-direction: column;
+    }
+
     .chrono-time {
-      font-size: 1.28rem;
+      font-size: 1.32rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      color: var(--coral-dark);
+      color: var(--rose-light);
+    }
+
+    .chrono-sub {
+      font-size: 0.7rem;
+      color: var(--ink-soft);
     }
 
     .mini-grad {
-      background: linear-gradient(135deg, #f18c8e 0%, #e36b7c 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, #f59ec0 0%, #d99bf4 100%);
+      color: #220b1d;
       border: none;
       border-radius: 12px;
       padding: 9px 13px;
@@ -405,7 +432,7 @@
     }
 
     .mini-ghost {
-      background: #ffffff;
+      background: rgba(24, 15, 32, 0.55);
       color: var(--ink);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -415,9 +442,10 @@
       cursor: pointer;
     }
 
+    /* Historique par jour + clôture + réduire */
     .day-group {
-      margin-bottom: 14px;
-      background: rgba(255, 255, 255, 0.55);
+      margin-bottom: 12px;
+      background: rgba(24, 15, 32, 0.45);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 10px 12px 12px;
@@ -470,29 +498,29 @@
     }
 
     .closed-badge {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      background: rgba(124, 82, 91, 0.14);
-      color: var(--ink-soft);
+      background: rgba(242, 138, 178, 0.16);
+      color: var(--rose-light);
       border-radius: 999px;
       padding: 2px 8px;
     }
 
     .day-summary {
       color: var(--ink-soft);
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-weight: 600;
     }
 
     .collapse-btn {
-      background: #ffffff;
-      color: var(--ink);
+      background: var(--surface-2);
+      color: var(--rose-light);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 6px 10px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       cursor: pointer;
       flex: 0 0 auto;
@@ -510,7 +538,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: #ffffff;
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 10px 12px;
@@ -522,12 +550,12 @@
 
     .row-title {
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--ink);
     }
 
     .row-meta {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--ink-soft);
       margin-top: 2px;
     }
@@ -537,14 +565,14 @@
       margin-left: 6px;
       padding: 2px 7px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      background: rgba(47, 158, 102, 0.14);
+      background: rgba(110, 231, 183, 0.16);
       color: var(--mint);
     }
 
     .gain-chip.down {
-      background: rgba(214, 69, 80, 0.14);
+      background: rgba(251, 113, 133, 0.18);
       color: var(--danger);
     }
 
@@ -556,28 +584,29 @@
     }
 
     .edit-btn {
-      background: var(--surface-2);
-      color: var(--ink);
-      border: 1px solid var(--border);
+      background: rgba(242, 138, 178, 0.18);
+      color: var(--rose-light);
+      border: 1px solid rgba(242, 138, 178, 0.34);
       border-radius: 11px;
       padding: 6px 10px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .del-btn {
-      background: rgba(214, 69, 80, 0.12);
-      color: var(--danger);
-      border: 1px solid rgba(214, 69, 80, 0.28);
+      background: rgba(251, 113, 133, 0.16);
+      color: #fecdd3;
+      border: 1px solid rgba(251, 113, 133, 0.32);
       border-radius: 11px;
-      width: 32px;
-      height: 32px;
+      width: 31px;
+      height: 31px;
       font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
     }
 
+    /* Poids & courbe */
     .weight-form {
       display: flex;
       gap: 8px;
@@ -585,10 +614,10 @@
     }
 
     .weight-form input {
-      width: 126px;
+      width: 122px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 15px;
       color: var(--ink);
       font-size: 1.05rem;
       font-weight: 800;
@@ -597,7 +626,7 @@
     }
 
     .chart-box {
-      background: #ffffff;
+      background: rgba(24, 15, 32, 0.55);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 12px;
@@ -613,7 +642,7 @@
     .chart-legend {
       display: flex;
       justify-content: space-between;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--ink-soft);
       margin-top: 6px;
     }
@@ -621,25 +650,74 @@
     .empty {
       text-align: center;
       color: var(--ink-soft);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       padding: 16px 8px;
+    }
+
+    /* Barre de navigation fixe en bas style application iOS */
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 8px 16px calc(env(safe-area-inset-bottom) + 8px);
+      background: rgba(24, 15, 32, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      z-index: 40;
+    }
+
+    .dock-inner {
+      max-width: 500px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .dock-btn {
+      background: transparent;
+      border: none;
+      border-radius: 16px;
+      padding: 7px 6px;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dock-btn .dock-ico {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .dock-btn.active {
+      background: rgba(242, 138, 178, 0.18);
+      color: var(--rose-light);
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(env(safe-area-inset-bottom) + 18px);
+      bottom: calc(env(safe-area-inset-bottom) + 74px);
       transform: translateX(-50%) translateY(20px);
-      background: var(--ink);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 10px 17px;
+      background: linear-gradient(135deg, #f59ec0 0%, #d99bf4 100%);
+      color: #220b1d;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 9px 16px;
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
       transition: all 0.2s ease;
       z-index: 60;
+      box-shadow: 0 8px 22px rgba(242, 138, 178, 0.3);
     }
 
     .toast.show {
@@ -650,9 +728,9 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(58, 29, 36, 0.55);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(12, 6, 18, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -667,7 +745,7 @@
     .modal-box {
       width: 100%;
       max-width: 390px;
-      background: #fffaf8;
+      background: #241432;
       border: 1px solid var(--border-strong);
       border-radius: 24px;
       padding: 18px;
@@ -710,7 +788,7 @@
     <div class="top">
       <div>
         <div class="brand-name">
-          <span class="heart-badge">♡</span>
+          <span class="heart-badge">♥</span>
           <span>Catalya</span>
         </div>
         <div id="ageText" class="age-line">Calcul de l'âge...</div>
@@ -721,15 +799,12 @@
       </button>
     </div>
 
-    <div class="nav-pages">
-      <button id="pageRepasBtn" class="page-tab active" type="button">Repas & couches</button>
-      <button id="pagePoidsBtn" class="page-tab" type="button">Poids & courbe</button>
-    </div>
-
     <div id="pageRepas">
       <div class="hero">
-        <div class="hero-tag">Dernier événement</div>
-        <div id="lastMealMain" class="hero-main">Rien noté</div>
+        <div class="hero-top">
+          <span class="hero-tag">Dernier événement</span>
+          <span id="lastMealMain" class="hero-main">Rien noté</span>
+        </div>
         <div id="lastMealSub" class="hero-sub">Touchez un bouton ci-dessous pour enregistrer</div>
         <div class="mini-stats">
           <div class="mini-box">
@@ -753,9 +828,9 @@
           <span class="card-hint">1 clic = enregistré</span>
         </div>
         <div class="diaper-grid">
-          <button class="diaper-btn" type="button" data-diaper="Pipi">💧 Pipi</button>
-          <button class="diaper-btn" type="button" data-diaper="Caca">💩 Caca</button>
-          <button class="diaper-btn" type="button" data-diaper="Pipi + Caca">💧💩 Les deux</button>
+          <button class="diaper-btn pipi" type="button" data-diaper="Pipi">💧 Pipi</button>
+          <button class="diaper-btn caca" type="button" data-diaper="Caca">💩 Caca</button>
+          <button class="diaper-btn both" type="button" data-diaper="Pipi + Caca">💧💩 Les deux</button>
         </div>
       </div>
 
@@ -781,9 +856,13 @@
           <button id="sideGauche" class="side-btn active" type="button">Gauche</button>
           <button id="sideDroite" class="side-btn" type="button">Droite</button>
         </div>
-        <div class="chrono-bar">
-          <div id="chronoDisplay" class="chrono-time">00:00</div>
+        <div id="chronoBar" class="chrono-bar">
+          <div class="chrono-info">
+            <div id="chronoDisplay" class="chrono-time">00:00</div>
+            <div id="chronoStatus" class="chrono-sub">Prêt</div>
+          </div>
           <div style="display: flex; gap: 6px;">
+            <button id="chronoReset" class="mini-ghost hidden" type="button">Reset</button>
             <button id="chronoToggle" class="mini-ghost" type="button">Start</button>
             <button id="chronoSave" class="mini-grad" type="button">Enregistrer</button>
           </div>
@@ -803,8 +882,10 @@
 
     <div id="pagePoids" class="hidden">
       <div class="hero">
-        <div class="hero-tag">Suivi du poids</div>
-        <div id="lastWeightMain" class="hero-main">Aucune pesée</div>
+        <div class="hero-top">
+          <span class="hero-tag">Suivi du poids</span>
+          <span id="lastWeightMain" class="hero-main">Aucune pesée</span>
+        </div>
         <div id="lastWeightSub" class="hero-sub">Ajoutez une première pesée ci-dessous</div>
         <div class="mini-stats" style="grid-template-columns: 1fr 1fr;">
           <div class="mini-box">
@@ -849,6 +930,23 @@
       </div>
     </div>
   </div>
+
+  <nav class="bottom-dock" aria-label="Navigation">
+    <div class="dock-inner">
+      <button id="dockJournalBtn" class="dock-btn active" type="button">
+        <span class="dock-ico">🍼</span>
+        <span>Journal</span>
+      </button>
+      <button id="dockPoidsBtn" class="dock-btn" type="button">
+        <span class="dock-ico">📈</span>
+        <span>Poids</span>
+      </button>
+      <button id="dockCodeBtn" class="dock-btn" type="button">
+        <span class="dock-ico">⚙️</span>
+        <span>Code famille</span>
+      </button>
+    </div>
+  </nav>
 
   <div id="toast" class="toast">Enregistré</div>
 
@@ -959,6 +1057,7 @@
     const CACHE_WEIGHTS_PREFIX = "catalya_weights_v1_";
     const PRESETS_KEY = "catalya_ml_presets_v1";
     const COLLAPSED_DAYS_KEY = "catalya_collapsed_days_v1";
+    const TIMER_STATE_KEY = "catalya_tetee_timer_v1";
     const DEFAULT_PRESETS = [60, 90, 120, 150, 180];
 
     const app = initializeApp(firebaseConfig);
@@ -973,14 +1072,14 @@
     let weights = [];
     let unsubMeals = null;
     let unsubWeights = null;
-    let selectedSide = "Gauche";
-    let secs = 0;
-    let intervalId = null;
     let mealsConnected = false;
     let weightsConnected = false;
 
     let editingMealId = null;
     let editingWeightId = null;
+
+    // État persistant du chronomètre (survit aux fermetures/changements de page)
+    let timerState = loadTimerState();
 
     const dot = document.getElementById("dot");
     const ageText = document.getElementById("ageText");
@@ -992,10 +1091,19 @@
     const historyList = document.getElementById("historyList");
     const toast = document.getElementById("toast");
 
-    const pageRepasBtn = document.getElementById("pageRepasBtn");
-    const pagePoidsBtn = document.getElementById("pagePoidsBtn");
+    const dockJournalBtn = document.getElementById("dockJournalBtn");
+    const dockPoidsBtn = document.getElementById("dockPoidsBtn");
+    const dockCodeBtn = document.getElementById("dockCodeBtn");
     const pageRepas = document.getElementById("pageRepas");
     const pagePoids = document.getElementById("pagePoids");
+
+    const sideGauche = document.getElementById("sideGauche");
+    const sideDroite = document.getElementById("sideDroite");
+    const chronoBar = document.getElementById("chronoBar");
+    const chronoDisplay = document.getElementById("chronoDisplay");
+    const chronoStatus = document.getElementById("chronoStatus");
+    const chronoToggle = document.getElementById("chronoToggle");
+    const chronoReset = document.getElementById("chronoReset");
 
     const weightInput = document.getElementById("weightInput");
     const weightList = document.getElementById("weightList");
@@ -1059,6 +1167,67 @@
       } catch {}
     }
 
+    function loadTimerState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(TIMER_STATE_KEY) || "null");
+        if (raw && typeof raw === "object") {
+          return {
+            running: Boolean(raw.running),
+            startedAt: raw.startedAt ? Number(raw.startedAt) : null,
+            accumulatedMs: Number(raw.accumulatedMs || 0),
+            side: raw.side === "Droite" ? "Droite" : "Gauche"
+          };
+        }
+      } catch {}
+      return { running: false, startedAt: null, accumulatedMs: 0, side: "Gauche" };
+    }
+
+    function saveTimerState() {
+      try {
+        localStorage.setItem(TIMER_STATE_KEY, JSON.stringify(timerState));
+      } catch {}
+    }
+
+    function getElapsedTimerSecs() {
+      let totalMs = Number(timerState.accumulatedMs || 0);
+      if (timerState.running && timerState.startedAt) {
+        totalMs += Math.max(0, Date.now() - Number(timerState.startedAt));
+      }
+      return Math.floor(totalMs / 1000);
+    }
+
+    function paintChrono() {
+      const secs = getElapsedTimerSecs();
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      chronoDisplay.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+
+      if (timerState.side === "Droite") {
+        sideDroite.classList.add("active");
+        sideGauche.classList.remove("active");
+      } else {
+        sideGauche.classList.add("active");
+        sideDroite.classList.remove("active");
+      }
+
+      if (timerState.running) {
+        chronoBar.classList.add("running");
+        chronoToggle.textContent = "Pause";
+        chronoStatus.textContent = `En cours (${timerState.side}) • actif en arrière-plan`;
+        chronoReset.classList.remove("hidden");
+      } else if (secs > 0) {
+        chronoBar.classList.remove("running");
+        chronoToggle.textContent = "Reprendre";
+        chronoStatus.textContent = `En pause (${timerState.side})`;
+        chronoReset.classList.remove("hidden");
+      } else {
+        chronoBar.classList.remove("running");
+        chronoToggle.textContent = "Start";
+        chronoStatus.textContent = "Prêt";
+        chronoReset.classList.add("hidden");
+      }
+    }
+
     function getLatestBirthDate(now) {
       const year = now.getFullYear();
       let candidate = new Date(year, 10, 20, 9, 13, 0, 0);
@@ -1080,9 +1249,9 @@
       const remS = totalSecs % 60;
 
       if (totalDays < 1) {
-        return `${remH}h ${remM}m ${remS}s • née le 20 nov. à 9h13`;
+        return `Âge : ${remH}h ${remM}m ${remS}s • née le 20 nov. à 9h13`;
       }
-      return `${totalDays} j ${remH}h ${remM}m ${remS}s • 20 nov. 9h13`;
+      return `Âge : ${totalDays} j ${remH}h ${remM}m ${remS}s • née le 20 nov. à 9h13`;
     }
 
     function showToast(msg) {
@@ -1456,10 +1625,10 @@
             c.gainGrams === null
               ? ""
               : `${c.gainGrams >= 0 ? "+" : ""}${c.gainGrams}g`;
-          const gainColor = c.gainGrams !== null && c.gainGrams < 0 ? "#d64550" : "#2f9e66";
+          const gainColor = c.gainGrams !== null && c.gainGrams < 0 ? "#fb7185" : "#6ee7b7";
           return `
-            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#e36b7c" stroke="#ffffff" stroke-width="2" />
-            <text x="${c.x.toFixed(1)}" y="${Math.max(12, c.y - 12).toFixed(1)}" text-anchor="middle" fill="#3a1d24" font-size="10" font-weight="800">${c.kg.toFixed(2)}</text>
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#f28ab2" stroke="#180f20" stroke-width="2" />
+            <text x="${c.x.toFixed(1)}" y="${Math.max(12, c.y - 12).toFixed(1)}" text-anchor="middle" fill="#fdf6fa" font-size="10" font-weight="800">${c.kg.toFixed(2)}</text>
             ${gainLabel ? `<text x="${c.x.toFixed(1)}" y="${Math.max(22, c.y - 22).toFixed(1)}" text-anchor="middle" fill="${gainColor}" font-size="9.5" font-weight="800">${gainLabel}</text>` : ""}
           `;
         })
@@ -1472,13 +1641,13 @@
         <svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Courbe de poids">
           <defs>
             <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f18c8e" stop-opacity="0.35" />
-              <stop offset="100%" stop-color="#f18c8e" stop-opacity="0.02" />
+              <stop offset="0%" stop-color="#f28ab2" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#d99bf4" stop-opacity="0.0" />
             </linearGradient>
           </defs>
-          <line x1="${leftPad}" y1="${topPad + plotH}" x2="${width - rightPad}" y2="${topPad + plotH}" stroke="rgba(224,138,132,0.3)" stroke-width="1" />
+          <line x1="${leftPad}" y1="${topPad + plotH}" x2="${width - rightPad}" y2="${topPad + plotH}" stroke="rgba(244,182,208,0.22)" stroke-width="1" />
           <path d="${areaPath}" fill="url(#weightAreaGrad)" />
-          <path d="${linePath}" fill="none" stroke="#e36b7c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="${linePath}" fill="none" stroke="#f28ab2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
           ${dotsSvg}
         </svg>
         <div class="chart-legend">
@@ -1597,54 +1766,48 @@
       showToast(`${ml} ml sauvé`);
     });
 
-    const sideGauche = document.getElementById("sideGauche");
-    const sideDroite = document.getElementById("sideDroite");
-
     sideGauche.addEventListener("click", () => {
-      selectedSide = "Gauche";
-      sideGauche.classList.add("active");
-      sideDroite.classList.remove("active");
+      timerState.side = "Gauche";
+      saveTimerState();
+      paintChrono();
     });
 
     sideDroite.addEventListener("click", () => {
-      selectedSide = "Droite";
-      sideDroite.classList.add("active");
-      sideGauche.classList.remove("active");
+      timerState.side = "Droite";
+      saveTimerState();
+      paintChrono();
     });
 
-    const chronoDisplay = document.getElementById("chronoDisplay");
-    const chronoToggle = document.getElementById("chronoToggle");
-
-    function paintChrono() {
-      const m = Math.floor(secs / 60);
-      const s = secs % 60;
-      chronoDisplay.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-
     chronoToggle.addEventListener("click", () => {
-      if (intervalId) {
-        clearInterval(intervalId);
-        intervalId = null;
-        chronoToggle.textContent = "Start";
+      if (timerState.running) {
+        const added = timerState.startedAt ? Math.max(0, Date.now() - timerState.startedAt) : 0;
+        timerState.accumulatedMs = Number(timerState.accumulatedMs || 0) + added;
+        timerState.running = false;
+        timerState.startedAt = null;
       } else {
-        intervalId = setInterval(() => {
-          secs += 1;
-          paintChrono();
-        }, 1000);
-        chronoToggle.textContent = "Pause";
+        timerState.running = true;
+        timerState.startedAt = Date.now();
       }
+      saveTimerState();
+      paintChrono();
+    });
+
+    chronoReset.addEventListener("click", () => {
+      timerState = { running: false, startedAt: null, accumulatedMs: 0, side: timerState.side };
+      saveTimerState();
+      paintChrono();
     });
 
     document.getElementById("chronoSave").addEventListener("click", () => {
+      const secs = getElapsedTimerSecs();
       const minutes = Math.max(1, Math.round(secs / 60) || 1);
-      if (intervalId) {
-        clearInterval(intervalId);
-        intervalId = null;
-        chronoToggle.textContent = "Start";
-      }
-      secs = 0;
+      const side = timerState.side;
+
+      timerState = { running: false, startedAt: null, accumulatedMs: 0, side };
+      saveTimerState();
       paintChrono();
-      saveMeal({ type: "tetee", side: selectedSide, minutes }, `Tétée ${selectedSide} (${minutes} min)`);
+
+      saveMeal({ type: "tetee", side, minutes }, `Tétée ${side} (${minutes} min)`);
     });
 
     historyList.addEventListener("click", async (e) => {
@@ -1833,25 +1996,32 @@
       }
     });
 
-    pageRepasBtn.addEventListener("click", () => {
-      pageRepasBtn.classList.add("active");
-      pagePoidsBtn.classList.remove("active");
-      pageRepas.classList.remove("hidden");
-      pagePoids.classList.add("hidden");
-    });
+    function showPage(name) {
+      if (name === "poids") {
+        dockPoidsBtn.classList.add("active");
+        dockJournalBtn.classList.remove("active");
+        pagePoids.classList.remove("hidden");
+        pageRepas.classList.add("hidden");
+        if (weights.length >= 2) renderChart(enrichWeightsWithGain(weights));
+      } else {
+        dockJournalBtn.classList.add("active");
+        dockPoidsBtn.classList.remove("active");
+        pageRepas.classList.remove("hidden");
+        pagePoids.classList.add("hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-    pagePoidsBtn.addEventListener("click", () => {
-      pagePoidsBtn.classList.add("active");
-      pageRepasBtn.classList.remove("active");
-      pagePoids.classList.remove("hidden");
-      pageRepas.classList.add("hidden");
-      if (weights.length >= 2) renderChart(enrichWeightsWithGain(weights));
-    });
+    dockJournalBtn.addEventListener("click", () => showPage("journal"));
+    dockPoidsBtn.addEventListener("click", () => showPage("poids"));
 
-    document.getElementById("famBtn").addEventListener("click", () => {
+    function openFamModal() {
       famInput.value = familyCode;
       famModal.classList.add("open");
-    });
+    }
+
+    document.getElementById("famBtn").addEventListener("click", openFamModal);
+    dockCodeBtn.addEventListener("click", openFamModal);
 
     document.getElementById("famCancel").addEventListener("click", () => {
       famModal.classList.remove("open");
@@ -1864,9 +2034,20 @@
       connectAll(familyCode);
     });
 
+    // Mise à jour chaque seconde : âge + chronomètre persistant
     setInterval(() => {
       ageText.textContent = formatAge(new Date());
+      paintChrono();
     }, 1000);
+
+    // Recalcul immédiat quand on revient sur Safari après l'avoir quitté
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        ageText.textContent = formatAge(new Date());
+        paintChrono();
+        if (meals.length) renderMeals(meals);
+      }
+    });
 
     setInterval(() => {
       if (meals.length) renderMeals(meals);
@@ -1874,6 +2055,7 @@
     }, 30000);
 
     renderPresets();
+    paintChrono();
     ageText.textContent = formatAge(new Date());
     connectAll(familyCode);
   </script>
