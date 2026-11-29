@@ -47,7 +47,7 @@
 
     body {
       margin: 0;
-      padding: calc(env(safe-area-inset-top) + 12px) 15px calc(env(safe-area-inset-bottom) + 92px);
+      padding: calc(env(safe-area-inset-top) + 12px) 15px calc(env(safe-area-inset-bottom) + 98px);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-base);
       background-image:
@@ -289,88 +289,6 @@
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--ink-soft);
-    }
-
-    /* Barre Heure + Note rapide en rose */
-    .quick-meta-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 11px 13px;
-      margin-bottom: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .offset-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .offset-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--ink-soft);
-      margin-right: 2px;
-    }
-
-    .offset-btn {
-      background: var(--surface-2);
-      color: var(--ink-soft);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 5px 9px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .offset-btn.active {
-      background: color-mix(in srgb, var(--accent) 26%, transparent);
-      border-color: var(--accent);
-      color: var(--ink);
-    }
-
-    .pink-note-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pink-note-input {
-      flex: 1;
-      background: rgba(242, 138, 178, 0.14);
-      border: 1px solid rgba(242, 138, 178, 0.36);
-      border-radius: 13px;
-      color: var(--rose-light);
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 8px 11px;
-      outline: none;
-    }
-
-    .pink-note-input::placeholder {
-      color: rgba(251, 211, 228, 0.58);
-    }
-
-    .pink-note-input:focus {
-      border-color: var(--accent);
-      background: rgba(242, 138, 178, 0.2);
-    }
-
-    .pink-note-badge {
-      display: inline-block;
-      margin-top: 5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(242, 138, 178, 0.18);
-      border: 1px solid rgba(242, 138, 178, 0.36);
-      color: #ff9ec7;
-      font-size: 0.74rem;
-      font-weight: 700;
     }
 
     .diaper-grid {
@@ -943,56 +861,79 @@
       padding: 16px 8px;
     }
 
+    /* Barre flottante pilule recalibrée façon application iOS */
     .bottom-dock {
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 0;
-      padding: 8px 16px calc(env(safe-area-inset-bottom) + 8px);
-      background: color-mix(in srgb, var(--bg-base) 90%, transparent);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid var(--border);
+      bottom: calc(env(safe-area-inset-bottom) + 10px);
+      padding: 0 16px;
+      pointer-events: none;
       z-index: 40;
     }
 
     .dock-inner {
-      max-width: 500px;
+      pointer-events: auto;
+      max-width: 440px;
+      height: 62px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 26px;
+      background: rgba(25, 14, 36, 0.84);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(251, 211, 228, 0.2);
+      box-shadow: 0 14px 32px rgba(5, 2, 10, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .dock-btn {
+      position: relative;
+      height: 100%;
       background: transparent;
       border: none;
-      border-radius: 16px;
-      padding: 7px 4px;
+      border-radius: 21px;
+      padding: 5px 4px;
       color: var(--ink-soft);
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 3px;
-      font-size: 0.71rem;
+      font-size: 0.68rem;
       font-weight: 700;
+      letter-spacing: 0.01em;
       cursor: pointer;
+      transition: transform 0.14s ease, color 0.16s ease, background 0.18s ease;
+    }
+
+    .dock-btn:active {
+      transform: scale(0.93);
     }
 
     .dock-btn .dock-ico {
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       line-height: 1;
+      transition: transform 0.16s ease;
     }
 
     .dock-btn.active {
-      background: color-mix(in srgb, var(--accent) 20%, transparent);
-      color: var(--rose-light);
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent-2) 16%, transparent));
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent);
+    }
+
+    .dock-btn.active .dock-ico {
+      transform: translateY(-1px) scale(1.06);
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(env(safe-area-inset-bottom) + 74px);
+      bottom: calc(env(safe-area-inset-bottom) + 82px);
       transform: translateX(-50%) translateY(20px);
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
       color: var(--accent-ink);
@@ -1102,25 +1043,6 @@
             <strong id="todayDiapers">0</strong>
             <span>Pipi / Caca</span>
           </div>
-        </div>
-      </div>
-
-      <div class="quick-meta-box">
-        <div class="offset-bar">
-          <span class="offset-label">Heure :</span>
-          <button class="offset-btn active" type="button" data-offset="0">Maintenant</button>
-          <button class="offset-btn" type="button" data-offset="-15">-15 min</button>
-          <button class="offset-btn" type="button" data-offset="-30">-30 min</button>
-          <button class="offset-btn" type="button" data-offset="-60">-1h</button>
-        </div>
-        <div class="pink-note-row">
-          <input
-            id="quickNoteInput"
-            class="pink-note-input"
-            type="text"
-            maxlength="80"
-            placeholder="♥ Note rapide en rose (optionnel : ex. bien bu, régurgitation...)"
-          />
         </div>
       </div>
 
@@ -1438,11 +1360,6 @@
       </div>
 
       <div class="field-group">
-        <label for="editNoteInput">Note en rose (optionnel)</label>
-        <input id="editNoteInput" type="text" maxlength="80" placeholder="ex: bien bu, régurgitation..." />
-      </div>
-
-      <div class="field-group">
         <label for="editTimeInput">Heure</label>
         <input id="editTimeInput" type="time" />
       </div>
@@ -1568,7 +1485,6 @@
     let unsubConfig = null;
     let mealsConnected = false;
     let weightsConnected = false;
-    let offsetMinutes = 0;
 
     let editingMealId = null;
     let editingWeightId = null;
@@ -1583,7 +1499,6 @@
     const presetGrid = document.getElementById("presetGrid");
     const customMl = document.getElementById("customMl");
     const repeatLastBottleBtn = document.getElementById("repeatLastBottleBtn");
-    const quickNoteInput = document.getElementById("quickNoteInput");
     const historyList = document.getElementById("historyList");
     const toast = document.getElementById("toast");
 
@@ -1631,7 +1546,6 @@
     const editSideSelect = document.getElementById("editSideSelect");
     const editMinutesInput = document.getElementById("editMinutesInput");
     const editDiaperSelect = document.getElementById("editDiaperSelect");
-    const editNoteInput = document.getElementById("editNoteInput");
     const editTimeInput = document.getElementById("editTimeInput");
 
     const editWeightModal = document.getElementById("editWeightModal");
@@ -1641,14 +1555,6 @@
       try {
         if (navigator.vibrate) navigator.vibrate(ms);
       } catch {}
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     function cleanCode(v) {
@@ -1670,7 +1576,6 @@
       return `${r}, ${g}, ${b}`;
     }
 
-    // Génère l'icône haute définition (512x512) avec la première lettre et des cœurs
     function buildAppIconDataUrl(name, bgHex, accentHex, accent2Hex) {
       const initial = (String(name || "C").trim().charAt(0) || "C").toUpperCase();
       const canvas = document.createElement("canvas");
@@ -1685,14 +1590,12 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 512, 512);
 
-      // Halo doux central
       const radial = ctx.createRadialGradient(256, 245, 24, 256, 256, 230);
       radial.addColorStop(0, "rgba(242, 138, 178, 0.34)");
       radial.addColorStop(1, "rgba(242, 138, 178, 0)");
       ctx.fillStyle = radial;
       ctx.fillRect(0, 0, 512, 512);
 
-      // Anneau fin rose doré
       ctx.strokeStyle = "rgba(251, 211, 228, 0.28)";
       ctx.lineWidth = 6;
       ctx.beginPath();
@@ -1711,14 +1614,12 @@
         ctx.restore();
       }
 
-      // Cœurs décoratifs
       drawHeart(256, 108, 44, accentHex || "#f28ab2", 0.95);
       drawHeart(145, 165, 24, accent2Hex || "#d99bf4", 0.75);
       drawHeart(372, 172, 22, "#fbd3e4", 0.72);
       drawHeart(154, 355, 20, "#fbd3e4", 0.65);
       drawHeart(364, 348, 26, accentHex || "#f28ab2", 0.8);
 
-      // Grande initiale au centre
       const letterGrad = ctx.createLinearGradient(170, 160, 340, 380);
       letterGrad.addColorStop(0, "#fff5fa");
       letterGrad.addColorStop(0.5, "#fbd3e4");
@@ -2172,8 +2073,7 @@
       const first = meals[0];
       const firstMs = Number(first.ms || Date.now());
       lastMain.textContent = formatElapsed(firstMs);
-      const notePreview = first.note ? ` • ♥ ${first.note}` : "";
-      lastSub.textContent = `${formatEntryTitle(first)} • ${formatClock(firstMs)}${notePreview}`;
+      lastSub.textContent = `${formatEntryTitle(first)} • ${formatClock(firstMs)}`;
 
       const sortedGroups = [...groupsMap.values()].sort((a, b) => (a.key < b.key ? 1 : -1));
 
@@ -2188,15 +2088,11 @@
 
           const rowsHtml = grp.entries
             .map((it) => {
-              const noteTag = it.note
-                ? `<div><span class="pink-note-badge">♥ ${escapeHtml(it.note)}</span></div>`
-                : "";
               return `
                 <div class="row-item">
                   <div class="row-main">
                     <div class="row-title">${formatEntryTitle(it)}</div>
                     <div class="row-meta">${formatClock(it.ms)} • ${formatElapsed(it.ms)}</div>
-                    ${noteTag}
                   </div>
                   <div class="row-actions">
                     <button class="edit-btn" type="button" data-edit-meal="${it.id}">Modifier</button>
@@ -2441,7 +2337,6 @@
               side: data.side || "Gauche",
               minutes: Number(data.minutes || 0),
               kind: data.kind || "Pipi",
-              note: String(data.note || ""),
               ms
             };
           });
@@ -2481,20 +2376,16 @@
 
     async function saveMeal(payload, labelToast) {
       haptic(18);
-      const ms = Date.now() + offsetMinutes * 60000;
-      const noteText = String(quickNoteInput.value || "").trim();
-      const entryData = noteText ? { ...payload, note: noteText } : { ...payload, note: "" };
-      quickNoteInput.value = "";
-
+      const ms = Date.now();
       const tempId = "tmp_" + ms;
-      const optimistic = [{ id: tempId, ...entryData, ms }, ...meals];
+      const optimistic = [{ id: tempId, ...payload, ms }, ...meals];
       writeJson(CACHE_MEALS_PREFIX + familyCode, optimistic);
       renderMeals(optimistic);
       showToast(labelToast);
 
       try {
         await addDoc(collection(db, "familles", familyCode, "repas"), {
-          ...entryData,
+          ...payload,
           ms,
           createdAt: serverTimestamp()
         });
@@ -2508,15 +2399,6 @@
     document.getElementById("closeInstallBanner").addEventListener("click", () => {
       localStorage.setItem(INSTALL_BANNER_DISMISSED_KEY, "1");
       document.getElementById("installBanner").classList.add("hidden");
-    });
-
-    document.querySelectorAll("[data-offset]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        haptic(10);
-        offsetMinutes = Number(btn.getAttribute("data-offset")) || 0;
-        document.querySelectorAll("[data-offset]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-      });
     });
 
     document.querySelectorAll("[data-diaper]").forEach((btn) => {
@@ -2627,7 +2509,6 @@
         if (!target) return;
         editingMealId = id;
         editTimeInput.value = formatTimeInputValue(target.ms);
-        editNoteInput.value = target.note || "";
 
         editMlGroup.classList.add("hidden");
         editTeteeGroup.classList.add("hidden");
@@ -2675,10 +2556,7 @@
       if (!target) return;
 
       const updatedMs = applyTimeToMs(target.ms, editTimeInput.value);
-      const patch = {
-        ms: updatedMs,
-        note: String(editNoteInput.value || "").trim()
-      };
+      const patch = { ms: updatedMs };
 
       if (target.type === "tetee") {
         patch.side = editSideSelect.value;
