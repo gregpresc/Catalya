@@ -6,20 +6,22 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Catalya" />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#18101c" />
   <title>Catalya</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #151f32;
-      --card-soft: #1e2b45;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.16);
-      --blue: #38bdf8;
-      --green: #34d399;
-      --amber: #fbbf24;
-      --red: #f87171;
+      --bg: #18101c;
+      --card: #25192c;
+      --card-soft: #31213b;
+      --text: #fdf7fa;
+      --muted: #c9b5c4;
+      --border: rgba(244, 182, 212, 0.18);
+      --rose: #f472b6;
+      --rose-soft: rgba(244, 114, 182, 0.18);
+      --lilac: #c084fc;
+      --mint: #6ee7b7;
+      --amber: #fcd34d;
+      --red: #fb7185;
     }
 
     * {
@@ -29,9 +31,9 @@
 
     body {
       margin: 0;
-      padding: env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 32px);
+      padding: env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 34px);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #2a1833 0%, var(--bg) 62%);
       color: var(--text);
       min-height: 100vh;
     }
@@ -58,13 +60,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
     .age-line {
       font-size: 0.82rem;
-      color: var(--green);
+      color: #f9a8d4;
       font-weight: 600;
       margin-top: 2px;
       padding-left: 17px;
@@ -79,8 +82,8 @@
     }
 
     .dot.ok {
-      background: var(--green);
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+      background: var(--mint);
+      box-shadow: 0 0 8px rgba(110, 231, 183, 0.65);
     }
 
     .dot.err {
@@ -110,7 +113,7 @@
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 11px 12px;
       font-size: 0.92rem;
       font-weight: 700;
@@ -118,8 +121,8 @@
     }
 
     .page-tab.active {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--blue);
+      background: var(--rose-soft);
+      border-color: var(--rose);
       color: var(--text);
     }
 
@@ -128,19 +131,19 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, #172540 0%, #111b2e 100%);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.2) 0%, rgba(192, 132, 252, 0.14) 55%, rgba(37, 25, 44, 0.95) 100%);
+      border: 1px solid rgba(244, 114, 182, 0.32);
+      border-radius: 22px;
       padding: 16px;
       margin-bottom: 14px;
     }
 
     .hero-label {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--blue);
-      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #f9a8d4;
+      font-weight: 800;
     }
 
     .hero-main {
@@ -163,15 +166,16 @@
     }
 
     .mini-box {
-      background: rgba(11, 17, 32, 0.55);
+      background: rgba(24, 16, 28, 0.58);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 10px 12px;
     }
 
     .mini-box strong {
       display: block;
       font-size: 1.1rem;
+      color: var(--text);
     }
 
     .mini-box span {
@@ -182,13 +186,13 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 16px;
       margin-bottom: 14px;
     }
 
     .card-title {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 700;
       margin: 0 0 12px;
       display: flex;
@@ -214,7 +218,7 @@
       background: var(--card-soft);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 11px 14px;
       font-size: 0.95rem;
       font-weight: 800;
@@ -222,8 +226,8 @@
     }
 
     .ml-btn:active {
-      background: var(--blue);
-      color: #062033;
+      background: var(--rose);
+      color: #240919;
       transform: scale(0.96);
     }
 
@@ -250,10 +254,10 @@
     }
 
     .custom-row input {
-      width: 96px;
+      width: 94px;
       background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       color: var(--text);
       font-size: 1rem;
       font-weight: 700;
@@ -263,10 +267,10 @@
 
     .big-btn {
       flex: 1;
-      background: var(--blue);
-      color: #062033;
+      background: linear-gradient(135deg, var(--rose) 0%, var(--lilac) 100%);
+      color: #1c0818;
       border: none;
-      border-radius: 12px;
+      border-radius: 14px;
       font-size: 0.92rem;
       font-weight: 800;
       padding: 12px 12px;
@@ -279,9 +283,9 @@
 
     .save-preset-btn {
       background: var(--card-soft);
-      color: var(--text);
+      color: #f9a8d4;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       font-size: 0.84rem;
       font-weight: 700;
       padding: 12px 11px;
@@ -300,7 +304,7 @@
       background: var(--card-soft);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 13px 10px;
       font-size: 0.95rem;
       font-weight: 700;
@@ -308,9 +312,9 @@
     }
 
     .side-btn.active {
-      background: rgba(52, 211, 153, 0.18);
-      border-color: var(--green);
-      color: var(--green);
+      background: rgba(192, 132, 252, 0.22);
+      border-color: var(--lilac);
+      color: #f3e8ff;
     }
 
     .chrono-bar {
@@ -320,7 +324,7 @@
       gap: 10px;
       background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 10px 12px;
     }
 
@@ -328,14 +332,14 @@
       font-size: 1.25rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      color: var(--green);
+      color: #f9a8d4;
     }
 
     .small-action {
-      background: var(--green);
-      color: #05251a;
+      background: linear-gradient(135deg, var(--rose) 0%, var(--lilac) 100%);
+      color: #1c0818;
       border: none;
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 9px 12px;
       font-size: 0.85rem;
       font-weight: 800;
@@ -346,7 +350,7 @@
       background: transparent;
       color: var(--muted);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 9px 10px;
       font-size: 0.82rem;
       font-weight: 600;
@@ -367,7 +371,7 @@
       justify-content: space-between;
       font-size: 0.82rem;
       font-weight: 800;
-      color: var(--blue);
+      color: #f9a8d4;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       padding: 6px 4px 8px;
@@ -392,10 +396,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 13px;
+      border-radius: 15px;
+      padding: 11px 12px;
+    }
+
+    .row-main {
+      min-width: 0;
     }
 
     .row-title {
@@ -409,17 +418,34 @@
       margin-top: 2px;
     }
 
-    .del-btn {
-      background: rgba(248, 113, 113, 0.14);
-      color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.3);
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .edit-btn {
+      background: rgba(244, 114, 182, 0.16);
+      color: #fbcfe8;
+      border: 1px solid rgba(244, 114, 182, 0.35);
       border-radius: 10px;
-      width: 34px;
-      height: 34px;
-      font-size: 1rem;
+      padding: 6px 9px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      flex: 0 0 auto;
+    }
+
+    .del-btn {
+      background: rgba(251, 113, 133, 0.14);
+      color: #fda4af;
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .weight-form {
@@ -432,7 +458,7 @@
       width: 130px;
       background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       color: var(--text);
       font-size: 1.05rem;
       font-weight: 800;
@@ -474,8 +500,8 @@
       left: 50%;
       bottom: calc(env(safe-area-inset-bottom) + 18px);
       transform: translateX(-50%) translateY(20px);
-      background: var(--green);
-      color: #05251a;
+      background: linear-gradient(135deg, var(--rose) 0%, var(--lilac) 100%);
+      color: #1c0818;
       font-weight: 800;
       font-size: 0.88rem;
       padding: 10px 16px;
@@ -494,7 +520,7 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.8);
+      background: rgba(14, 8, 18, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -508,28 +534,41 @@
 
     .modal-box {
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 18px;
     }
 
-    .modal-box input {
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .modal-box input,
+    .modal-box select {
       width: 100%;
       background: var(--card-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
       color: var(--text);
-      padding: 11px 12px;
-      font-size: 1rem;
-      margin: 10px 0 14px;
+      padding: 10px 12px;
+      font-size: 0.96rem;
     }
 
     .modal-btns {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
+      margin-top: 14px;
     }
   </style>
 </head>
@@ -660,16 +699,70 @@
 
   <div id="toast" class="toast">Enregistré</div>
 
+  <!-- Modal Code Famille -->
   <div id="famModal" class="modal-bg">
     <div class="modal-box">
       <div style="font-weight: 800; font-size: 1.05rem;">Code famille partagé</div>
       <div style="color: var(--muted); font-size: 0.84rem; margin-top: 4px;">
         Mettez le même code sur les deux téléphones.
       </div>
-      <input id="famInput" type="text" autocapitalize="none" autocorrect="off" placeholder="ex: catalya2026" />
+      <div class="field-group" style="margin-top: 10px;">
+        <input id="famInput" type="text" autocapitalize="none" autocorrect="off" placeholder="ex: catalya2026" />
+      </div>
       <div class="modal-btns">
         <button id="famCancel" class="small-ghost" type="button">Annuler</button>
         <button id="famSave" class="small-action" type="button">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Modification Repas -->
+  <div id="editMealModal" class="modal-bg">
+    <div class="modal-box">
+      <div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 12px;">Modifier le repas</div>
+
+      <div id="editMlGroup" class="field-group">
+        <label for="editMlInput">Quantité (ml)</label>
+        <input id="editMlInput" type="number" min="5" max="600" step="5" />
+      </div>
+
+      <div id="editTeteeGroup" class="hidden">
+        <div class="field-group">
+          <label for="editSideSelect">Côté</label>
+          <select id="editSideSelect">
+            <option value="Gauche">Gauche</option>
+            <option value="Droite">Droite</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="editMinutesInput">Durée (minutes)</label>
+          <input id="editMinutesInput" type="number" min="1" max="240" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="editTimeInput">Heure</label>
+        <input id="editTimeInput" type="time" />
+      </div>
+
+      <div class="modal-btns">
+        <button id="editMealCancel" class="small-ghost" type="button">Annuler</button>
+        <button id="editMealSave" class="small-action" type="button">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Modification Poids -->
+  <div id="editWeightModal" class="modal-bg">
+    <div class="modal-box">
+      <div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 12px;">Modifier le poids</div>
+      <div class="field-group">
+        <label for="editWeightInput">Poids (kg)</label>
+        <input id="editWeightInput" type="text" inputmode="decimal" />
+      </div>
+      <div class="modal-btns">
+        <button id="editWeightCancel" class="small-ghost" type="button">Annuler</button>
+        <button id="editWeightSave" class="small-action" type="button">Enregistrer</button>
       </div>
     </div>
   </div>
@@ -680,6 +773,7 @@
       getFirestore,
       collection,
       addDoc,
+      updateDoc,
       deleteDoc,
       doc,
       query,
@@ -722,6 +816,9 @@
     let mealsConnected = false;
     let weightsConnected = false;
 
+    let editingMealId = null;
+    let editingWeightId = null;
+
     const dot = document.getElementById("dot");
     const ageText = document.getElementById("ageText");
     const famLabel = document.getElementById("famLabel");
@@ -741,6 +838,17 @@
     const weightList = document.getElementById("weightList");
     const chartContainer = document.getElementById("chartContainer");
     const chartRangeLabel = document.getElementById("chartRangeLabel");
+
+    const editMealModal = document.getElementById("editMealModal");
+    const editMlGroup = document.getElementById("editMlGroup");
+    const editTeteeGroup = document.getElementById("editTeteeGroup");
+    const editMlInput = document.getElementById("editMlInput");
+    const editSideSelect = document.getElementById("editSideSelect");
+    const editMinutesInput = document.getElementById("editMinutesInput");
+    const editTimeInput = document.getElementById("editTimeInput");
+
+    const editWeightModal = document.getElementById("editWeightModal");
+    const editWeightInput = document.getElementById("editWeightInput");
 
     function cleanCode(v) {
       const c = String(v || "")
@@ -846,6 +954,23 @@
       return d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
     }
 
+    function formatTimeInputValue(ms) {
+      const d = new Date(ms);
+      if (Number.isNaN(d.getTime())) return "00:00";
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function applyTimeToMs(originalMs, hhmmStr) {
+      const parts = String(hhmmStr || "").split(":");
+      if (parts.length !== 2) return originalMs;
+      const h = Number(parts[0]);
+      const m = Number(parts[1]);
+      if (Number.isNaN(h) || Number.isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) return originalMs;
+      const d = new Date(originalMs);
+      d.setHours(h, m, 0, 0);
+      return d.getTime();
+    }
+
     function formatShortDate(ms) {
       const d = new Date(ms);
       if (Number.isNaN(d.getTime())) return "";
@@ -904,8 +1029,16 @@
       });
     }
 
+    function sortMealsDesc(list) {
+      return [...list].sort((a, b) => Number(b.ms || 0) - Number(a.ms || 0));
+    }
+
+    function sortWeightsDesc(list) {
+      return [...list].sort((a, b) => Number(b.ms || 0) - Number(a.ms || 0));
+    }
+
     function renderMeals(list) {
-      meals = list;
+      meals = sortMealsDesc(list);
       const now = new Date();
       ageText.textContent = formatAge(now);
 
@@ -914,7 +1047,7 @@
       let todayCount = 0;
       const groupsMap = new Map();
 
-      for (const it of list) {
+      for (const it of meals) {
         const ms = Number(it.ms || Date.now());
         const dt = new Date(ms);
         const dKey = getDayKey(dt);
@@ -936,7 +1069,7 @@
       document.getElementById("todayMl").textContent = `${todayMl} ml`;
       document.getElementById("todayCount").textContent = `${todayCount} repas`;
 
-      const lastTetee = list.find((it) => it.type === "tetee");
+      const lastTetee = meals.find((it) => it.type === "tetee");
       document.getElementById("lastSideHint").textContent = lastTetee
         ? `Dernière : ${lastTetee.side}`
         : "Côté";
@@ -944,14 +1077,14 @@
       const lastMain = document.getElementById("lastMealMain");
       const lastSub = document.getElementById("lastMealSub");
 
-      if (!list.length) {
+      if (!meals.length) {
         lastMain.textContent = "Aucun repas";
         lastSub.textContent = "Touchez un bouton ci-dessous pour enregistrer";
         historyList.innerHTML = `<div class="empty">Aucun repas enregistré</div>`;
         return;
       }
 
-      const first = list[0];
+      const first = meals[0];
       const firstMs = Number(first.ms || Date.now());
       lastMain.textContent = formatElapsed(firstMs);
       lastSub.textContent =
@@ -973,11 +1106,14 @@
                   : `Tétée ${it.side} • ${it.minutes} min`;
               return `
                 <div class="row-item">
-                  <div>
+                  <div class="row-main">
                     <div class="row-title">${title}</div>
                     <div class="row-meta">${formatClock(it.ms)} • ${formatElapsed(it.ms)}</div>
                   </div>
-                  <button class="del-btn" type="button" data-del-meal="${it.id}" aria-label="Supprimer">×</button>
+                  <div class="row-actions">
+                    <button class="edit-btn" type="button" data-edit-meal="${it.id}">Modifier</button>
+                    <button class="del-btn" type="button" data-del-meal="${it.id}" aria-label="Supprimer">×</button>
+                  </div>
                 </div>
               `;
             })
@@ -997,15 +1133,15 @@
     }
 
     function renderWeights(list) {
-      weights = list;
+      weights = sortWeightsDesc(list);
       const lastMain = document.getElementById("lastWeightMain");
       const lastSub = document.getElementById("lastWeightSub");
       const deltaEl = document.getElementById("weightDelta");
       const countEl = document.getElementById("weightCount");
 
-      countEl.textContent = `${list.length} ${list.length > 1 ? "pesées" : "pesée"}`;
+      countEl.textContent = `${weights.length} ${weights.length > 1 ? "pesées" : "pesée"}`;
 
-      if (!list.length) {
+      if (!weights.length) {
         lastMain.textContent = "Aucune pesée";
         lastSub.textContent = "Ajoutez une première pesée ci-dessous";
         deltaEl.textContent = "—";
@@ -1015,12 +1151,12 @@
         return;
       }
 
-      const newest = list[0];
-      const oldest = list[list.length - 1];
+      const newest = weights[0];
+      const oldest = weights[weights.length - 1];
       lastMain.textContent = `${Number(newest.kg).toFixed(2).replace(".", ",")} kg`;
       lastSub.textContent = `${formatShortDate(newest.ms)} à ${formatClock(newest.ms)} • ${formatElapsed(newest.ms)}`;
 
-      if (list.length >= 2) {
+      if (weights.length >= 2) {
         const diffGrams = Math.round((Number(newest.kg) - Number(oldest.kg)) * 1000);
         const sign = diffGrams > 0 ? "+" : "";
         deltaEl.textContent = `${sign}${diffGrams} g`;
@@ -1028,22 +1164,25 @@
         deltaEl.textContent = "—";
       }
 
-      weightList.innerHTML = list
+      weightList.innerHTML = weights
         .map((w) => {
           const kgTxt = Number(w.kg).toFixed(2).replace(".", ",");
           return `
             <div class="row-item">
-              <div>
+              <div class="row-main">
                 <div class="row-title">${kgTxt} kg</div>
                 <div class="row-meta">${formatShortDate(w.ms)} • ${formatClock(w.ms)}</div>
               </div>
-              <button class="del-btn" type="button" data-del-weight="${w.id}" aria-label="Supprimer">×</button>
+              <div class="row-actions">
+                <button class="edit-btn" type="button" data-edit-weight="${w.id}">Modifier</button>
+                <button class="del-btn" type="button" data-del-weight="${w.id}" aria-label="Supprimer">×</button>
+              </div>
             </div>
           `;
         })
         .join("");
 
-      renderChart(list);
+      renderChart(weights);
     }
 
     function renderChart(descList) {
@@ -1090,8 +1229,8 @@
       const dotsSvg = coords
         .map(
           (c) => `
-          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#38bdf8" stroke="#0b1120" stroke-width="2" />
-          <text x="${c.x.toFixed(1)}" y="${Math.max(12, c.y - 9).toFixed(1)}" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">${c.kg.toFixed(2)}</text>
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#f472b6" stroke="#18101c" stroke-width="2" />
+          <text x="${c.x.toFixed(1)}" y="${Math.max(12, c.y - 9).toFixed(1)}" text-anchor="middle" fill="#fdf7fa" font-size="10" font-weight="700">${c.kg.toFixed(2)}</text>
         `
         )
         .join("");
@@ -1103,13 +1242,13 @@
         <svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Courbe de poids">
           <defs>
             <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0" />
+              <stop offset="0%" stop-color="#f472b6" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#c084fc" stop-opacity="0.0" />
             </linearGradient>
           </defs>
-          <line x1="${leftPad}" y1="${topPad + plotH}" x2="${width - rightPad}" y2="${topPad + plotH}" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+          <line x1="${leftPad}" y1="${topPad + plotH}" x2="${width - rightPad}" y2="${topPad + plotH}" stroke="rgba(244,182,212,0.22)" stroke-width="1" />
           <path d="${areaPath}" fill="url(#weightAreaGrad)" />
-          <path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="${linePath}" fill="none" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
           ${dotsSvg}
         </svg>
         <div class="chart-legend">
@@ -1142,10 +1281,7 @@
         (snap) => {
           const list = snap.docs.map((d) => {
             const data = d.data();
-            const ms =
-              data.createdAt && typeof data.createdAt.toDate === "function"
-                ? data.createdAt.toDate().getTime()
-                : Number(data.ms || Date.now());
+            const ms = Number(data.ms || (data.createdAt && typeof data.createdAt.toDate === "function" ? data.createdAt.toDate().getTime() : Date.now()));
             return {
               id: d.id,
               type: data.type || "biberon",
@@ -1171,10 +1307,7 @@
         (snap) => {
           const list = snap.docs.map((d) => {
             const data = d.data();
-            const ms =
-              data.createdAt && typeof data.createdAt.toDate === "function"
-                ? data.createdAt.toDate().getTime()
-                : Number(data.ms || Date.now());
+            const ms = Number(data.ms || (data.createdAt && typeof data.createdAt.toDate === "function" ? data.createdAt.toDate().getTime() : Date.now()));
             return {
               id: d.id,
               kg: Number(data.kg || 0),
@@ -1277,15 +1410,76 @@
     });
 
     historyList.addEventListener("click", async (e) => {
-      const btn = e.target.closest("[data-del-meal]");
-      if (!btn) return;
-      const id = btn.getAttribute("data-del-meal");
+      const editBtn = e.target.closest("[data-edit-meal]");
+      if (editBtn) {
+        const id = editBtn.getAttribute("data-edit-meal");
+        const target = meals.find((m) => m.id === id);
+        if (!target) return;
+        editingMealId = id;
+        editTimeInput.value = formatTimeInputValue(target.ms);
+        if (target.type === "tetee") {
+          editMlGroup.classList.add("hidden");
+          editTeteeGroup.classList.remove("hidden");
+          editSideSelect.value = target.side || "Gauche";
+          editMinutesInput.value = Number(target.minutes || 1);
+        } else {
+          editTeteeGroup.classList.add("hidden");
+          editMlGroup.classList.remove("hidden");
+          editMlInput.value = Number(target.ml || 0);
+        }
+        editMealModal.classList.add("open");
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-del-meal]");
+      if (!delBtn) return;
+      const id = delBtn.getAttribute("data-del-meal");
       const next = meals.filter((it) => it.id !== id);
       writeJson(CACHE_MEALS_PREFIX + familyCode, next);
       renderMeals(next);
       if (!id.startsWith("tmp_")) {
         try {
           await deleteDoc(doc(db, "familles", familyCode, "repas", id));
+        } catch {
+          dot.className = "dot err";
+        }
+      }
+    });
+
+    document.getElementById("editMealCancel").addEventListener("click", () => {
+      editingMealId = null;
+      editMealModal.classList.remove("open");
+    });
+
+    document.getElementById("editMealSave").addEventListener("click", async () => {
+      if (!editingMealId) return;
+      const target = meals.find((m) => m.id === editingMealId);
+      if (!target) return;
+
+      const updatedMs = applyTimeToMs(target.ms, editTimeInput.value);
+      const patch = { ms: updatedMs };
+
+      if (target.type === "tetee") {
+        patch.side = editSideSelect.value;
+        patch.minutes = Math.max(1, Number(editMinutesInput.value) || 1);
+      } else {
+        const mlVal = Number(editMlInput.value);
+        if (!mlVal || mlVal <= 0) return;
+        patch.ml = mlVal;
+      }
+
+      const next = meals.map((m) => (m.id === editingMealId ? { ...m, ...patch } : m));
+      writeJson(CACHE_MEALS_PREFIX + familyCode, next);
+      renderMeals(next);
+
+      const idToSave = editingMealId;
+      editingMealId = null;
+      editMealModal.classList.remove("open");
+      showToast("Repas modifié");
+
+      if (!idToSave.startsWith("tmp_")) {
+        try {
+          await updateDoc(doc(db, "familles", familyCode, "repas", idToSave), patch);
         } catch {
           dot.className = "dot err";
         }
@@ -1322,15 +1516,58 @@
     });
 
     weightList.addEventListener("click", async (e) => {
-      const btn = e.target.closest("[data-del-weight]");
-      if (!btn) return;
-      const id = btn.getAttribute("data-del-weight");
+      const editBtn = e.target.closest("[data-edit-weight]");
+      if (editBtn) {
+        const id = editBtn.getAttribute("data-edit-weight");
+        const target = weights.find((w) => w.id === id);
+        if (!target) return;
+        editingWeightId = id;
+        editWeightInput.value = Number(target.kg).toFixed(2).replace(".", ",");
+        editWeightModal.classList.add("open");
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-del-weight]");
+      if (!delBtn) return;
+      const id = delBtn.getAttribute("data-del-weight");
       const next = weights.filter((w) => w.id !== id);
       writeJson(CACHE_WEIGHTS_PREFIX + familyCode, next);
       renderWeights(next);
       if (!id.startsWith("tmp_w_")) {
         try {
           await deleteDoc(doc(db, "familles", familyCode, "poids", id));
+        } catch {
+          dot.className = "dot err";
+        }
+      }
+    });
+
+    document.getElementById("editWeightCancel").addEventListener("click", () => {
+      editingWeightId = null;
+      editWeightModal.classList.remove("open");
+    });
+
+    document.getElementById("editWeightSave").addEventListener("click", async () => {
+      if (!editingWeightId) return;
+      const normalized = String(editWeightInput.value || "").replace(",", ".").trim();
+      const kg = Number(normalized);
+      if (!kg || Number.isNaN(kg) || kg <= 0 || kg > 35) {
+        showToast("Poids invalide");
+        return;
+      }
+
+      const next = weights.map((w) => (w.id === editingWeightId ? { ...w, kg } : w));
+      writeJson(CACHE_WEIGHTS_PREFIX + familyCode, next);
+      renderWeights(next);
+
+      const idToSave = editingWeightId;
+      editingWeightId = null;
+      editWeightModal.classList.remove("open");
+      showToast("Poids modifié");
+
+      if (!idToSave.startsWith("tmp_w_")) {
+        try {
+          await updateDoc(doc(db, "familles", familyCode, "poids", idToSave), { kg });
         } catch {
           dot.className = "dot err";
         }
