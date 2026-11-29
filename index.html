@@ -29,7 +29,7 @@
 
     body {
       margin: 0;
-      padding: env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 28px);
+      padding: env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 32px);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -37,7 +37,7 @@
     }
 
     .wrap {
-      max-width: 500px;
+      max-width: 520px;
       margin: 0 auto;
     }
 
@@ -45,15 +45,29 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 12px 2px 10px;
     }
 
-    .brand {
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-line {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 800;
+    }
+
+    .age-line {
+      font-size: 0.82rem;
+      color: var(--green);
+      font-weight: 600;
+      margin-top: 2px;
+      padding-left: 17px;
     }
 
     .dot {
@@ -61,6 +75,7 @@
       height: 9px;
       border-radius: 50%;
       background: var(--amber);
+      flex: 0 0 auto;
     }
 
     .dot.ok {
@@ -77,10 +92,39 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 7px 12px;
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-pages {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .page-tab {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--blue);
+      color: var(--text);
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     .hero {
@@ -92,7 +136,7 @@
     }
 
     .hero-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--blue);
@@ -150,13 +194,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .ml-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
+    }
+
+    .ml-chip-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
     }
 
     .ml-btn {
@@ -164,18 +215,10 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 4px;
+      padding: 11px 14px;
       font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
-      line-height: 1.15;
-    }
-
-    .ml-btn span {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: var(--muted);
     }
 
     .ml-btn:active {
@@ -184,13 +227,30 @@
       transform: scale(0.96);
     }
 
+    .remove-preset {
+      margin-left: -6px;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 20px;
+      height: 20px;
+      font-size: 0.72rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .custom-row {
       display: flex;
       gap: 8px;
+      align-items: center;
     }
 
     .custom-row input {
-      width: 95px;
+      width: 96px;
       background: var(--card-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -198,7 +258,7 @@
       font-size: 1rem;
       font-weight: 700;
       text-align: center;
-      padding: 10px;
+      padding: 11px 8px;
     }
 
     .big-btn {
@@ -207,14 +267,26 @@
       color: #062033;
       border: none;
       border-radius: 12px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
-      padding: 12px 14px;
+      padding: 12px 12px;
       cursor: pointer;
     }
 
     .big-btn:active {
       transform: scale(0.98);
+    }
+
+    .save-preset-btn {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 12px 11px;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .tetee-row {
@@ -281,6 +353,35 @@
       cursor: pointer;
     }
 
+    .day-group {
+      margin-bottom: 16px;
+    }
+
+    .day-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 6px 4px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .day-summary {
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
     .history {
       display: flex;
       flex-direction: column;
@@ -318,6 +419,47 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .weight-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .weight-form input {
+      width: 130px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 12px 10px;
+    }
+
+    .chart-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 190px;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
     }
 
     .empty {
@@ -394,71 +536,124 @@
 <body>
   <div class="wrap">
     <div class="top">
-      <div class="brand">
-        <span id="dot" class="dot"></span>
-        <span>Catalya</span>
+      <div class="brand-block">
+        <div class="brand-line">
+          <span id="dot" class="dot"></span>
+          <span>Catalya</span>
+        </div>
+        <div id="ageText" class="age-line">Calcul de l'âge...</div>
       </div>
       <button id="famBtn" class="pill-btn" type="button">Code : <strong id="famLabel">catalya-famille</strong></button>
     </div>
 
-    <div class="hero">
-      <div class="hero-label">Dernier repas</div>
-      <div id="lastMealMain" class="hero-main">Aucun repas</div>
-      <div id="lastMealSub" class="hero-sub">Touchez un bouton ci-dessous pour enregistrer</div>
-      <div class="mini-stats">
-        <div class="mini-box">
-          <strong id="todayMl">0 ml</strong>
-          <span>Biberons aujourd'hui</span>
+    <div class="nav-pages">
+      <button id="pageRepasBtn" class="page-tab active" type="button">Repas</button>
+      <button id="pagePoidsBtn" class="page-tab" type="button">Poids & courbe</button>
+    </div>
+
+    <div id="pageRepas">
+      <div class="hero">
+        <div class="hero-label">Dernier repas</div>
+        <div id="lastMealMain" class="hero-main">Aucun repas</div>
+        <div id="lastMealSub" class="hero-sub">Touchez un bouton ci-dessous pour enregistrer</div>
+        <div class="mini-stats">
+          <div class="mini-box">
+            <strong id="todayMl">0 ml</strong>
+            <span>Biberons aujourd'hui</span>
+          </div>
+          <div class="mini-box">
+            <strong id="todayCount">0 repas</strong>
+            <span>Total aujourd'hui</span>
+          </div>
         </div>
-        <div class="mini-box">
-          <strong id="todayCount">0 repas</strong>
-          <span>Total aujourd'hui</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Biberon</span>
+          <span style="font-size: 0.78rem; color: var(--muted); font-weight: 500;">1 clic = enregistré</span>
+        </div>
+        <div id="presetGrid" class="ml-grid"></div>
+        <div class="custom-row">
+          <input id="customMl" type="number" min="5" max="600" step="5" value="100" aria-label="Quantité en ml" />
+          <button id="addCustomMl" class="big-btn" type="button">+ Ajouter</button>
+          <button id="savePresetBtn" class="save-preset-btn" type="button" title="Sauver ce bouton">Sauver</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Tétée</span>
+          <span id="lastSideHint" style="font-size: 0.78rem; color: var(--muted); font-weight: 500;">Côté</span>
+        </div>
+        <div class="tetee-row">
+          <button id="sideGauche" class="side-btn active" type="button">Gauche</button>
+          <button id="sideDroite" class="side-btn" type="button">Droite</button>
+        </div>
+        <div class="chrono-bar">
+          <div id="chronoDisplay" class="chrono-time">00:00</div>
+          <div style="display: flex; gap: 6px;">
+            <button id="chronoToggle" class="small-ghost" type="button">Start</button>
+            <button id="chronoSave" class="small-action" type="button">Enregistrer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Journal par jour</span>
+        </div>
+        <div id="historyList">
+          <div class="empty">Chargement...</div>
         </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">
-        <span>Biberon rapide</span>
-        <span style="font-size: 0.78rem; color: var(--muted); font-weight: 500;">1 clic = enregistré</span>
-      </div>
-      <div class="ml-grid">
-        <button class="ml-btn" type="button" data-quick-ml="60">60<span>ml</span></button>
-        <button class="ml-btn" type="button" data-quick-ml="90">90<span>ml</span></button>
-        <button class="ml-btn" type="button" data-quick-ml="120">120<span>ml</span></button>
-        <button class="ml-btn" type="button" data-quick-ml="150">150<span>ml</span></button>
-        <button class="ml-btn" type="button" data-quick-ml="180">180<span>ml</span></button>
-      </div>
-      <div class="custom-row">
-        <input id="customMl" type="number" min="10" max="500" step="5" value="100" aria-label="Quantité en ml" />
-        <button id="addCustomMl" class="big-btn" type="button">+ Ajouter cette quantité</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>Tétée</span>
-        <span style="font-size: 0.78rem; color: var(--muted); font-weight: 500;">Choisir le côté</span>
-      </div>
-      <div class="tetee-row">
-        <button id="sideGauche" class="side-btn active" type="button">Gauche</button>
-        <button id="sideDroite" class="side-btn" type="button">Droite</button>
-      </div>
-      <div class="chrono-bar">
-        <div id="chronoDisplay" class="chrono-time">00:00</div>
-        <div style="display: flex; gap: 6px;">
-          <button id="chronoToggle" class="small-ghost" type="button">Start</button>
-          <button id="chronoSave" class="small-action" type="button">Enregistrer</button>
+    <div id="pagePoids" class="hidden">
+      <div class="hero">
+        <div class="hero-label">Suivi du poids</div>
+        <div id="lastWeightMain" class="hero-main">Aucune pesée</div>
+        <div id="lastWeightSub" class="hero-sub">Ajoutez une première pesée ci-dessous</div>
+        <div class="mini-stats">
+          <div class="mini-box">
+            <strong id="weightDelta">—</strong>
+            <span>Évolution totale</span>
+          </div>
+          <div class="mini-box">
+            <strong id="weightCount">0 pesée</strong>
+            <span>Mesures enregistrées</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="card">
-      <div class="card-title">
-        <span>Historique</span>
+      <div class="card">
+        <div class="card-title">
+          <span>Noter un poids (kg)</span>
+          <span style="font-size: 0.78rem; color: var(--muted); font-weight: 500;">Ex. 3.45</span>
+        </div>
+        <div class="weight-form">
+          <input id="weightInput" type="text" inputmode="decimal" placeholder="3.50" aria-label="Poids en kilogrammes" />
+          <button id="saveWeightBtn" class="big-btn" type="button">Enregistrer le poids</button>
+        </div>
       </div>
-      <div id="historyList" class="history">
-        <div class="empty">Chargement...</div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Courbe de poids</span>
+          <span id="chartRangeLabel" style="font-size: 0.78rem; color: var(--muted); font-weight: 500;">—</span>
+        </div>
+        <div id="chartContainer" class="chart-box">
+          <div class="empty">Ajoutez au moins 2 pesées pour tracer la courbe.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Historique des pesées</span>
+        </div>
+        <div id="weightList" class="history">
+          <div class="empty">Aucune pesée</div>
+        </div>
       </div>
     </div>
   </div>
@@ -505,7 +700,10 @@
     };
 
     const FAM_KEY = "catalya_family_code_v1";
-    const CACHE_PREFIX = "catalya_simple_cache_";
+    const CACHE_MEALS_PREFIX = "catalya_meals_v1_";
+    const CACHE_WEIGHTS_PREFIX = "catalya_weights_v1_";
+    const PRESETS_KEY = "catalya_ml_presets_v1";
+    const DEFAULT_PRESETS = [60, 90, 120, 150, 180];
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -513,18 +711,36 @@
     let familyCode = cleanCode(localStorage.getItem(FAM_KEY) || "catalya-famille");
     localStorage.setItem(FAM_KEY, familyCode);
 
-    let items = [];
-    let unsub = null;
+    let presets = loadPresets();
+    let meals = [];
+    let weights = [];
+    let unsubMeals = null;
+    let unsubWeights = null;
     let selectedSide = "Gauche";
     let secs = 0;
     let intervalId = null;
+    let mealsConnected = false;
+    let weightsConnected = false;
 
     const dot = document.getElementById("dot");
+    const ageText = document.getElementById("ageText");
     const famLabel = document.getElementById("famLabel");
     const famModal = document.getElementById("famModal");
     const famInput = document.getElementById("famInput");
+    const presetGrid = document.getElementById("presetGrid");
+    const customMl = document.getElementById("customMl");
     const historyList = document.getElementById("historyList");
     const toast = document.getElementById("toast");
+
+    const pageRepasBtn = document.getElementById("pageRepasBtn");
+    const pagePoidsBtn = document.getElementById("pagePoidsBtn");
+    const pageRepas = document.getElementById("pageRepas");
+    const pagePoids = document.getElementById("pagePoids");
+
+    const weightInput = document.getElementById("weightInput");
+    const weightList = document.getElementById("weightList");
+    const chartContainer = document.getElementById("chartContainer");
+    const chartRangeLabel = document.getElementById("chartRangeLabel");
 
     function cleanCode(v) {
       const c = String(v || "")
@@ -536,6 +752,57 @@
       return c || "catalya-famille";
     }
 
+    function loadPresets() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PRESETS_KEY) || "null");
+        if (Array.isArray(raw) && raw.length) {
+          return [...new Set(raw.map(Number).filter((n) => n > 0 && n <= 600))].sort((a, b) => a - b);
+        }
+      } catch {}
+      return [...DEFAULT_PRESETS];
+    }
+
+    function savePresetsList(list) {
+      presets = [...new Set(list.map(Number).filter((n) => n > 0 && n <= 600))].sort((a, b) => a - b);
+      if (!presets.length) presets = [90, 120];
+      try {
+        localStorage.setItem(PRESETS_KEY, JSON.stringify(presets));
+      } catch {}
+      renderPresets();
+    }
+
+    function getLatestBirthDate(now) {
+      const year = now.getFullYear();
+      let candidate = new Date(year, 10, 20, 9, 13, 0, 0);
+      if (candidate.getTime() > now.getTime()) {
+        candidate = new Date(year - 1, 10, 20, 9, 13, 0, 0);
+      }
+      return candidate;
+    }
+
+    function formatAge(now) {
+      const birth = getLatestBirthDate(now);
+      const diffMs = Math.max(0, now.getTime() - birth.getTime());
+      const totalMins = Math.floor(diffMs / 60000);
+      const totalHours = Math.floor(diffMs / 3600000);
+      const totalDays = Math.floor(diffMs / 86400000);
+
+      if (totalDays < 1) {
+        const h = Math.floor(totalMins / 60);
+        const m = totalMins % 60;
+        return `Âge : ${h}h ${m}min (née le 20 nov. à 9h13)`;
+      }
+      if (totalDays < 21) {
+        const remH = totalHours % 24;
+        return `Âge : ${totalDays} j ${remH}h (née le 20 nov. à 9h13)`;
+      }
+      const weeks = Math.floor(totalDays / 7);
+      const days = totalDays % 7;
+      return days
+        ? `Âge : ${weeks} sem. ${days} j (${totalDays} j • 20 nov. 9h13)`
+        : `Âge : ${weeks} semaines (${totalDays} j • 20 nov. 9h13)`;
+    }
+
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add("show");
@@ -543,23 +810,24 @@
       showToast._t = setTimeout(() => toast.classList.remove("show"), 1500);
     }
 
-    function setDot(state) {
+    function syncDot() {
       dot.className = "dot";
-      if (state === "ok") dot.classList.add("ok");
-      if (state === "err") dot.classList.add("err");
+      if (mealsConnected || weightsConnected) {
+        dot.classList.add("ok");
+      }
     }
 
-    function readCache(code) {
+    function readJson(key) {
       try {
-        return JSON.parse(localStorage.getItem(CACHE_PREFIX + code) || "[]");
+        return JSON.parse(localStorage.getItem(key) || "[]");
       } catch {
         return [];
       }
     }
 
-    function writeCache(code, list) {
+    function writeJson(key, val) {
       try {
-        localStorage.setItem(CACHE_PREFIX + code, JSON.stringify(list));
+        localStorage.setItem(key, JSON.stringify(val));
       } catch {}
     }
 
@@ -578,26 +846,100 @@
       return d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
     }
 
-    function isSameDay(a, b) {
-      return a.getDate() === b.getDate() && a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear();
+    function formatShortDate(ms) {
+      const d = new Date(ms);
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" });
     }
 
-    function renderAll(list) {
-      items = list;
+    function getDayKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDayTitle(dayKey, now) {
+      const todayKey = getDayKey(now);
+      const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+      const yesterdayKey = getDayKey(yesterday);
+
+      if (dayKey === todayKey) return "Aujourd'hui";
+      if (dayKey === yesterdayKey) return "Hier";
+
+      const [y, m, d] = dayKey.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString("fr-FR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+      });
+    }
+
+    function renderPresets() {
+      presetGrid.innerHTML = presets
+        .map(
+          (ml) => `
+          <div class="ml-chip-wrap">
+            <button class="ml-btn" type="button" data-quick-ml="${ml}">${ml} ml</button>
+            <button class="remove-preset" type="button" data-del-preset="${ml}" aria-label="Retirer ${ml} ml">×</button>
+          </div>
+        `
+        )
+        .join("");
+
+      presetGrid.querySelectorAll("[data-quick-ml]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ml = Number(btn.getAttribute("data-quick-ml"));
+          saveMeal({ type: "biberon", ml }, `Biberon ${ml} ml ajouté`);
+        });
+      });
+
+      presetGrid.querySelectorAll("[data-del-preset]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const ml = Number(btn.getAttribute("data-del-preset"));
+          savePresetsList(presets.filter((x) => x !== ml));
+        });
+      });
+    }
+
+    function renderMeals(list) {
+      meals = list;
       const now = new Date();
+      ageText.textContent = formatAge(now);
+
+      const todayKey = getDayKey(now);
       let todayMl = 0;
       let todayCount = 0;
+      const groupsMap = new Map();
 
       for (const it of list) {
-        const d = new Date(it.ms || Date.now());
-        if (isSameDay(d, now)) {
+        const ms = Number(it.ms || Date.now());
+        const dt = new Date(ms);
+        const dKey = getDayKey(dt);
+
+        if (dKey === todayKey) {
           todayCount += 1;
           if (it.type === "biberon") todayMl += Number(it.ml || 0);
         }
+
+        if (!groupsMap.has(dKey)) {
+          groupsMap.set(dKey, { key: dKey, ml: 0, count: 0, entries: [] });
+        }
+        const grp = groupsMap.get(dKey);
+        grp.count += 1;
+        if (it.type === "biberon") grp.ml += Number(it.ml || 0);
+        grp.entries.push({ ...it, ms });
       }
 
       document.getElementById("todayMl").textContent = `${todayMl} ml`;
       document.getElementById("todayCount").textContent = `${todayCount} repas`;
+
+      const lastTetee = list.find((it) => it.type === "tetee");
+      document.getElementById("lastSideHint").textContent = lastTetee
+        ? `Dernière : ${lastTetee.side}`
+        : "Côté";
 
       const lastMain = document.getElementById("lastMealMain");
       const lastSub = document.getElementById("lastMealSub");
@@ -610,45 +952,193 @@
       }
 
       const first = list[0];
-      const firstMs = first.ms || Date.now();
+      const firstMs = Number(first.ms || Date.now());
       lastMain.textContent = formatElapsed(firstMs);
       lastSub.textContent =
         first.type === "biberon"
           ? `Biberon ${first.ml} ml • ${formatClock(firstMs)}`
           : `Tétée ${first.side} (${first.minutes} min) • ${formatClock(firstMs)}`;
 
-      historyList.innerHTML = list
-        .map((it) => {
-          const ms = it.ms || Date.now();
-          const title =
-            it.type === "biberon"
-              ? `Biberon ${it.ml} ml`
-              : `Tétée ${it.side} • ${it.minutes} min`;
+      const sortedGroups = [...groupsMap.values()].sort((a, b) => (a.key < b.key ? 1 : -1));
+
+      historyList.innerHTML = sortedGroups
+        .map((grp) => {
+          const summaryParts = [`${grp.count} repas`];
+          if (grp.ml > 0) summaryParts.push(`${grp.ml} ml`);
+          const rowsHtml = grp.entries
+            .map((it) => {
+              const title =
+                it.type === "biberon"
+                  ? `Biberon ${it.ml} ml`
+                  : `Tétée ${it.side} • ${it.minutes} min`;
+              return `
+                <div class="row-item">
+                  <div>
+                    <div class="row-title">${title}</div>
+                    <div class="row-meta">${formatClock(it.ms)} • ${formatElapsed(it.ms)}</div>
+                  </div>
+                  <button class="del-btn" type="button" data-del-meal="${it.id}" aria-label="Supprimer">×</button>
+                </div>
+              `;
+            })
+            .join("");
+
           return `
-            <div class="row-item">
-              <div>
-                <div class="row-title">${title}</div>
-                <div class="row-meta">${formatClock(ms)} • ${formatElapsed(ms)}</div>
+            <div class="day-group">
+              <div class="day-header">
+                <span>${getDayTitle(grp.key, now)}</span>
+                <span class="day-summary">${summaryParts.join(" • ")}</span>
               </div>
-              <button class="del-btn" type="button" data-del="${it.id}" aria-label="Supprimer">×</button>
+              <div class="history">${rowsHtml}</div>
             </div>
           `;
         })
         .join("");
     }
 
-    function connectFamily(code) {
-      if (unsub) {
-        unsub();
-        unsub = null;
-      }
-      famLabel.textContent = code;
-      renderAll(readCache(code));
-      setDot("wait");
+    function renderWeights(list) {
+      weights = list;
+      const lastMain = document.getElementById("lastWeightMain");
+      const lastSub = document.getElementById("lastWeightSub");
+      const deltaEl = document.getElementById("weightDelta");
+      const countEl = document.getElementById("weightCount");
 
-      const q = query(collection(db, "familles", code, "repas"), orderBy("createdAt", "desc"), limit(40));
-      unsub = onSnapshot(
-        q,
+      countEl.textContent = `${list.length} ${list.length > 1 ? "pesées" : "pesée"}`;
+
+      if (!list.length) {
+        lastMain.textContent = "Aucune pesée";
+        lastSub.textContent = "Ajoutez une première pesée ci-dessous";
+        deltaEl.textContent = "—";
+        chartRangeLabel.textContent = "—";
+        chartContainer.innerHTML = `<div class="empty">Ajoutez au moins 2 pesées pour tracer la courbe.</div>`;
+        weightList.innerHTML = `<div class="empty">Aucune pesée</div>`;
+        return;
+      }
+
+      const newest = list[0];
+      const oldest = list[list.length - 1];
+      lastMain.textContent = `${Number(newest.kg).toFixed(2).replace(".", ",")} kg`;
+      lastSub.textContent = `${formatShortDate(newest.ms)} à ${formatClock(newest.ms)} • ${formatElapsed(newest.ms)}`;
+
+      if (list.length >= 2) {
+        const diffGrams = Math.round((Number(newest.kg) - Number(oldest.kg)) * 1000);
+        const sign = diffGrams > 0 ? "+" : "";
+        deltaEl.textContent = `${sign}${diffGrams} g`;
+      } else {
+        deltaEl.textContent = "—";
+      }
+
+      weightList.innerHTML = list
+        .map((w) => {
+          const kgTxt = Number(w.kg).toFixed(2).replace(".", ",");
+          return `
+            <div class="row-item">
+              <div>
+                <div class="row-title">${kgTxt} kg</div>
+                <div class="row-meta">${formatShortDate(w.ms)} • ${formatClock(w.ms)}</div>
+              </div>
+              <button class="del-btn" type="button" data-del-weight="${w.id}" aria-label="Supprimer">×</button>
+            </div>
+          `;
+        })
+        .join("");
+
+      renderChart(list);
+    }
+
+    function renderChart(descList) {
+      if (descList.length < 2) {
+        chartRangeLabel.textContent = `${Number(descList[0].kg).toFixed(2)} kg`;
+        chartContainer.innerHTML = `<div class="empty">Ajoutez encore une pesée pour voir la courbe.</div>`;
+        return;
+      }
+
+      const chronoPts = [...descList].reverse();
+      const vals = chronoPts.map((p) => Number(p.kg));
+      let minVal = Math.min(...vals);
+      let maxVal = Math.max(...vals);
+      if (minVal === maxVal) {
+        minVal -= 0.1;
+        maxVal += 0.1;
+      } else {
+        const pad = (maxVal - minVal) * 0.15;
+        minVal -= pad;
+        maxVal += pad;
+      }
+
+      chartRangeLabel.textContent = `${Math.min(...vals).toFixed(2)} → ${Math.max(...vals).toFixed(2)} kg`;
+
+      const width = 440;
+      const height = 165;
+      const leftPad = 14;
+      const rightPad = 14;
+      const topPad = 16;
+      const bottomPad = 24;
+      const plotW = width - leftPad - rightPad;
+      const plotH = height - topPad - bottomPad;
+
+      const coords = chronoPts.map((pt, idx) => {
+        const x = leftPad + (idx / (chronoPts.length - 1)) * plotW;
+        const ratio = (Number(pt.kg) - minVal) / (maxVal - minVal);
+        const y = topPad + (1 - ratio) * plotH;
+        return { x, y, kg: Number(pt.kg), ms: pt.ms };
+      });
+
+      const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(topPad + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(topPad + plotH).toFixed(1)} Z`;
+
+      const dotsSvg = coords
+        .map(
+          (c) => `
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#38bdf8" stroke="#0b1120" stroke-width="2" />
+          <text x="${c.x.toFixed(1)}" y="${Math.max(12, c.y - 9).toFixed(1)}" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">${c.kg.toFixed(2)}</text>
+        `
+        )
+        .join("");
+
+      const firstLbl = formatShortDate(coords[0].ms);
+      const lastLbl = formatShortDate(coords[coords.length - 1].ms);
+
+      chartContainer.innerHTML = `
+        <svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Courbe de poids">
+          <defs>
+            <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <line x1="${leftPad}" y1="${topPad + plotH}" x2="${width - rightPad}" y2="${topPad + plotH}" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+          <path d="${areaPath}" fill="url(#weightAreaGrad)" />
+          <path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          ${dotsSvg}
+        </svg>
+        <div class="chart-legend">
+          <span>${firstLbl}</span>
+          <span>${lastLbl}</span>
+        </div>
+      `;
+    }
+
+    function connectAll(code) {
+      if (unsubMeals) {
+        unsubMeals();
+        unsubMeals = null;
+      }
+      if (unsubWeights) {
+        unsubWeights();
+        unsubWeights = null;
+      }
+      mealsConnected = false;
+      weightsConnected = false;
+      dot.className = "dot";
+      famLabel.textContent = code;
+
+      renderMeals(readJson(CACHE_MEALS_PREFIX + code));
+      renderWeights(readJson(CACHE_WEIGHTS_PREFIX + code));
+
+      const qMeals = query(collection(db, "familles", code, "repas"), orderBy("createdAt", "desc"), limit(120));
+      unsubMeals = onSnapshot(
+        qMeals,
         (snap) => {
           const list = snap.docs.map((d) => {
             const data = d.data();
@@ -665,20 +1155,49 @@
               ms
             };
           });
-          writeCache(code, list);
-          renderAll(list);
-          setDot("ok");
+          writeJson(CACHE_MEALS_PREFIX + code, list);
+          renderMeals(list);
+          mealsConnected = true;
+          syncDot();
         },
-        () => setDot("err")
+        () => {
+          dot.className = "dot err";
+        }
+      );
+
+      const qWeights = query(collection(db, "familles", code, "poids"), orderBy("createdAt", "desc"), limit(100));
+      unsubWeights = onSnapshot(
+        qWeights,
+        (snap) => {
+          const list = snap.docs.map((d) => {
+            const data = d.data();
+            const ms =
+              data.createdAt && typeof data.createdAt.toDate === "function"
+                ? data.createdAt.toDate().getTime()
+                : Number(data.ms || Date.now());
+            return {
+              id: d.id,
+              kg: Number(data.kg || 0),
+              ms
+            };
+          });
+          writeJson(CACHE_WEIGHTS_PREFIX + code, list);
+          renderWeights(list);
+          weightsConnected = true;
+          syncDot();
+        },
+        () => {
+          dot.className = "dot err";
+        }
       );
     }
 
     async function saveMeal(payload, labelToast) {
       const ms = Date.now();
       const tempId = "tmp_" + ms;
-      const optimistic = [{ id: tempId, ...payload, ms }, ...items];
-      writeCache(familyCode, optimistic);
-      renderAll(optimistic);
+      const optimistic = [{ id: tempId, ...payload, ms }, ...meals];
+      writeJson(CACHE_MEALS_PREFIX + familyCode, optimistic);
+      renderMeals(optimistic);
       showToast(labelToast);
 
       try {
@@ -687,23 +1206,24 @@
           ms,
           createdAt: serverTimestamp()
         });
-        setDot("ok");
+        mealsConnected = true;
+        syncDot();
       } catch {
-        setDot("err");
+        dot.className = "dot err";
       }
     }
 
-    document.querySelectorAll("[data-quick-ml]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const ml = Number(btn.getAttribute("data-quick-ml"));
-        saveMeal({ type: "biberon", ml }, `Biberon ${ml} ml ajouté`);
-      });
-    });
-
     document.getElementById("addCustomMl").addEventListener("click", () => {
-      const ml = Number(document.getElementById("customMl").value);
+      const ml = Number(customMl.value);
       if (!ml || ml <= 0) return;
       saveMeal({ type: "biberon", ml }, `Biberon ${ml} ml ajouté`);
+    });
+
+    document.getElementById("savePresetBtn").addEventListener("click", () => {
+      const ml = Number(customMl.value);
+      if (!ml || ml <= 0) return;
+      savePresetsList([...presets, ml]);
+      showToast(`${ml} ml sauvé`);
     });
 
     const sideGauche = document.getElementById("sideGauche");
@@ -757,19 +1277,79 @@
     });
 
     historyList.addEventListener("click", async (e) => {
-      const btn = e.target.closest("[data-del]");
+      const btn = e.target.closest("[data-del-meal]");
       if (!btn) return;
-      const id = btn.getAttribute("data-del");
-      const next = items.filter((it) => it.id !== id);
-      writeCache(familyCode, next);
-      renderAll(next);
+      const id = btn.getAttribute("data-del-meal");
+      const next = meals.filter((it) => it.id !== id);
+      writeJson(CACHE_MEALS_PREFIX + familyCode, next);
+      renderMeals(next);
       if (!id.startsWith("tmp_")) {
         try {
           await deleteDoc(doc(db, "familles", familyCode, "repas", id));
         } catch {
-          setDot("err");
+          dot.className = "dot err";
         }
       }
+    });
+
+    document.getElementById("saveWeightBtn").addEventListener("click", async () => {
+      const normalized = String(weightInput.value || "").replace(",", ".").trim();
+      const kg = Number(normalized);
+      if (!kg || Number.isNaN(kg) || kg <= 0 || kg > 35) {
+        showToast("Entrez un poids valide");
+        return;
+      }
+
+      const ms = Date.now();
+      const tempId = "tmp_w_" + ms;
+      const optimistic = [{ id: tempId, kg, ms }, ...weights];
+      writeJson(CACHE_WEIGHTS_PREFIX + familyCode, optimistic);
+      renderWeights(optimistic);
+      weightInput.value = "";
+      showToast(`Poids ${kg.toFixed(2).replace(".", ",")} kg ajouté`);
+
+      try {
+        await addDoc(collection(db, "familles", familyCode, "poids"), {
+          kg,
+          ms,
+          createdAt: serverTimestamp()
+        });
+        weightsConnected = true;
+        syncDot();
+      } catch {
+        dot.className = "dot err";
+      }
+    });
+
+    weightList.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-del-weight]");
+      if (!btn) return;
+      const id = btn.getAttribute("data-del-weight");
+      const next = weights.filter((w) => w.id !== id);
+      writeJson(CACHE_WEIGHTS_PREFIX + familyCode, next);
+      renderWeights(next);
+      if (!id.startsWith("tmp_w_")) {
+        try {
+          await deleteDoc(doc(db, "familles", familyCode, "poids", id));
+        } catch {
+          dot.className = "dot err";
+        }
+      }
+    });
+
+    pageRepasBtn.addEventListener("click", () => {
+      pageRepasBtn.classList.add("active");
+      pagePoidsBtn.classList.remove("active");
+      pageRepas.classList.remove("hidden");
+      pagePoids.classList.add("hidden");
+    });
+
+    pagePoidsBtn.addEventListener("click", () => {
+      pagePoidsBtn.classList.add("active");
+      pageRepasBtn.classList.remove("active");
+      pagePoids.classList.remove("hidden");
+      pageRepas.classList.add("hidden");
+      if (weights.length >= 2) renderChart(weights);
     });
 
     document.getElementById("famBtn").addEventListener("click", () => {
@@ -785,14 +1365,18 @@
       familyCode = cleanCode(famInput.value);
       localStorage.setItem(FAM_KEY, familyCode);
       famModal.classList.remove("open");
-      connectFamily(familyCode);
+      connectAll(familyCode);
     });
 
     setInterval(() => {
-      if (items.length) renderAll(items);
+      ageText.textContent = formatAge(new Date());
+      if (meals.length) renderMeals(meals);
+      if (weights.length) renderWeights(weights);
     }, 30000);
 
-    connectFamily(familyCode);
+    renderPresets();
+    ageText.textContent = formatAge(new Date());
+    connectAll(familyCode);
   </script>
 </body>
 </html>
