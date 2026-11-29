@@ -1,1299 +1,826 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <!-- Balises PWA pour ouverture plein écran sur iOS / Android -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Suivi Bébé">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#0B0F19">
-    <title>Suivi Bébé</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Police Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        night: {
-                            950: '#0B0F19',
-                            900: '#141B2D',
-                            800: '#1E293B',
-                            700: '#334155',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-            overscroll-behavior-y: contain;
-            padding-top: env(safe-area-inset-top);
-            padding-bottom: env(safe-area-inset-bottom);
-        }
-        ::-webkit-scrollbar {
-            width: 4px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.3);
-            border-radius: 10px;
-        }
-        input[type="time"]::-webkit-calendar-picker-indicator {
-            filter: invert(0.8);
-            cursor: pointer;
-        }
-        html:not(.dark) input[type="time"]::-webkit-calendar-picker-indicator {
-            filter: none;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Catalya" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Suivi Catalya</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --danger: #f87171;
+      --warning: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 28px);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 4px 12px;
+    }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--warning);
+      flex: 0 0 auto;
+    }
+
+    .dot.online {
+      background: var(--accent-2);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+    }
+
+    .dot.error {
+      background: var(--danger);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #062033;
+      border-color: transparent;
+    }
+
+    .btn-success {
+      background: var(--accent-2);
+      color: #05251a;
+      border-color: transparent;
+    }
+
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.14);
+      color: #fecaca;
+      border-color: rgba(248, 113, 113, 0.35);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      text-align: center;
+    }
+
+    .stat .val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat .lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab {
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .timer-display {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 10px 0 14px;
+      color: var(--accent-2);
+    }
+
+    .timer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .item-main {
+      min-width: 0;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .item-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 18px 10px;
+      font-size: 0.9rem;
+    }
+
+    .family-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-night-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
-
-    <!-- En-tête fixe -->
-    <header class="sticky top-0 z-30 bg-white/85 dark:bg-night-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 px-4 py-3">
-        <div class="max-w-lg mx-auto flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500/20 to-rose-500/20 border border-amber-500/30 flex items-center justify-center text-xl">
-                    🍼
-                </div>
-                <div>
-                    <h1 class="font-bold text-base leading-tight tracking-tight">Suivi Bébé</h1>
-                    <div id="sync-status-badge" class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                        <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span id="sync-text">Connexion en cours...</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-2">
-                <!-- Bouton Famille -->
-                <button id="btn-open-share" class="px-3 py-2 rounded-2xl bg-slate-100 dark:bg-night-800 hover:bg-slate-200 dark:hover:bg-night-700 text-slate-700 dark:text-slate-200 transition active:scale-95 flex items-center gap-1.5 text-xs font-semibold" aria-label="Partage Famille">
-                    <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-                    </svg>
-                    <span>Famille</span>
-                </button>
-
-                <!-- Bouton Mode Jour / Nuit -->
-                <button id="btn-theme-toggle" class="p-2.5 rounded-2xl bg-slate-100 dark:bg-night-800 hover:bg-slate-200 dark:hover:bg-night-700 text-slate-700 dark:text-amber-300 transition active:scale-95" aria-label="Changer de thème">
-                    <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-                    </svg>
-                    <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-                    </svg>
-                </button>
-            </div>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="title-wrap">
+        <h1>Suivi Catalya</h1>
+        <div class="status-row">
+          <span id="statusDot" class="dot"></span>
+          <span id="statusText">Initialisation...</span>
         </div>
-    </header>
-
-    <!-- Contenu Principal -->
-    <main class="flex-1 max-w-lg w-full mx-auto px-4 pt-4 pb-24 space-y-5">
-
-        <!-- Tableau de bord : Dernier repas & Résumé du jour -->
-        <section class="bg-white dark:bg-night-900 rounded-3xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800/90 relative overflow-hidden">
-            <div class="absolute -right-10 -top-10 w-36 h-36 bg-amber-500/10 dark:bg-amber-500/5 rounded-full blur-2xl pointer-events-none"></div>
-
-            <!-- Temps écoulé depuis le dernier repas -->
-            <div class="flex items-start justify-between gap-3">
-                <div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Dernier repas</span>
-                    <div id="elapsed-time" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 mt-0.5 tracking-tight">
-                        Aucun repas
-                    </div>
-                    <p id="last-meal-details" class="text-sm text-slate-600 dark:text-slate-300 mt-1.5">
-                        Enregistrez le premier biberon ou tétée
-                    </p>
-                </div>
-                <div id="last-meal-badge" class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-night-800 flex items-center justify-center text-3xl shrink-0 border border-slate-200/60 dark:border-slate-700/60">
-                    👶
-                </div>
-            </div>
-
-            <div class="h-px bg-slate-100 dark:bg-slate-800 my-4"></div>
-
-            <!-- Résumé d'aujourd'hui -->
-            <div>
-                <div class="flex items-center justify-between mb-2.5">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Aujourd'hui</span>
-                    <span id="today-date-label" class="text-xs text-slate-400"></span>
-                </div>
-                <div class="grid grid-cols-3 gap-2.5">
-                    <div class="bg-slate-50 dark:bg-night-800/70 rounded-2xl p-3 text-center border border-slate-100 dark:border-slate-800">
-                        <div id="stat-total-meals" class="text-xl font-bold text-slate-900 dark:text-slate-100">0</div>
-                        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Repas</div>
-                    </div>
-                    <div class="bg-sky-50/70 dark:bg-sky-950/30 rounded-2xl p-3 text-center border border-sky-100 dark:border-sky-900/40">
-                        <div class="text-xl font-bold text-sky-600 dark:text-sky-400"><span id="stat-total-ml">0</span> <span class="text-xs font-semibold">ml</span></div>
-                        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Biberons</div>
-                    </div>
-                    <div class="bg-rose-50/70 dark:bg-rose-950/30 rounded-2xl p-3 text-center border border-rose-100 dark:border-rose-900/40">
-                        <div id="stat-total-tetees" class="text-xl font-bold text-rose-600 dark:text-rose-400">0</div>
-                        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Tétées</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Gros boutons d'ajout rapide -->
-        <section class="grid grid-cols-2 gap-3">
-            <button id="btn-quick-bibi" class="group relative bg-gradient-to-br from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white rounded-3xl p-4 shadow-lg shadow-sky-500/20 dark:shadow-sky-950/50 transition active:scale-[0.97] flex flex-col items-center justify-center gap-1.5 min-h-[108px]">
-                <span class="text-3xl group-hover:scale-110 transition-transform">🍼</span>
-                <span class="font-bold text-base tracking-wide">+ Biberon</span>
-                <span class="text-[11px] text-sky-100 font-medium">30 à 120 ml</span>
-            </button>
-
-            <button id="btn-quick-tetee" class="group relative bg-gradient-to-br from-rose-500 to-pink-600 hover:from-rose-400 hover:to-pink-500 text-white rounded-3xl p-4 shadow-lg shadow-rose-500/20 dark:shadow-rose-950/50 transition active:scale-[0.97] flex flex-col items-center justify-center gap-1.5 min-h-[108px]">
-                <span class="text-3xl group-hover:scale-110 transition-transform">🤱</span>
-                <span class="font-bold text-base tracking-wide">+ Tétée</span>
-                <span class="text-[11px] text-rose-100 font-medium">Gauche / Droit</span>
-            </button>
-        </section>
-
-        <!-- Historique des repas -->
-        <section class="space-y-3">
-            <div class="flex items-center justify-between px-1">
-                <h2 class="font-bold text-base text-slate-800 dark:text-slate-200">Historique des repas</h2>
-                <span id="history-count" class="text-xs text-slate-400"></span>
-            </div>
-
-            <div id="empty-history" class="hidden bg-white dark:bg-night-900 rounded-3xl p-8 text-center border border-slate-200/80 dark:border-slate-800">
-                <div class="text-4xl mb-2">🌙</div>
-                <p class="font-semibold text-slate-700 dark:text-slate-300">Aucun repas enregistré</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Appuyez sur "+ Biberon" ou "+ Tétée" pour commencer le suivi.</p>
-            </div>
-
-            <div id="history-container" class="space-y-4"></div>
-        </section>
-    </main>
-
-    <!-- ===================================================================== -->
-    <!-- MODALE : AJOUTER / MODIFIER UN REPAS                                  -->
-    <!-- ===================================================================== -->
-    <div id="meal-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4">
-        <div class="bg-white dark:bg-night-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 border-t sm:border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[92vh] overflow-y-auto space-y-5">
-            
-            <div class="flex items-center justify-between">
-                <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-slate-100">Nouveau repas</h3>
-                <button id="btn-close-modal" type="button" class="p-2 rounded-full bg-slate-100 dark:bg-night-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-
-            <form id="meal-form" class="space-y-5">
-                <input type="hidden" id="edit-meal-id" value="">
-
-                <!-- Onglets Type (Biberon / Tétée) -->
-                <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 dark:bg-night-800 rounded-2xl">
-                    <button type="button" id="tab-bibi" class="py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition bg-white dark:bg-night-700 text-sky-600 dark:text-sky-400 shadow-sm">
-                        <span>🍼</span> Biberon
-                    </button>
-                    <button type="button" id="tab-tetee" class="py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition text-slate-500 dark:text-slate-400">
-                        <span>🤱</span> Tétée
-                    </button>
-                </div>
-
-                <!-- CHAMPS BIBERON -->
-                <div id="fields-bibi" class="space-y-3">
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        Quantité bue (en ml)
-                    </label>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" data-ml="30" class="ml-preset py-3 rounded-2xl font-bold text-base bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-800 dark:text-slate-200 transition active:scale-95">30 ml</button>
-                        <button type="button" data-ml="45" class="ml-preset py-3 rounded-2xl font-bold text-base bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-800 dark:text-slate-200 transition active:scale-95">45 ml</button>
-                        <button type="button" data-ml="60" class="ml-preset py-3 rounded-2xl font-bold text-base bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-800 dark:text-slate-200 transition active:scale-95">60 ml</button>
-                        <button type="button" data-ml="75" class="ml-preset py-3 rounded-2xl font-bold text-base bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-800 dark:text-slate-200 transition active:scale-95">75 ml</button>
-                        <button type="button" data-ml="90" class="ml-preset py-3 rounded-2xl font-bold text-base bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-800 dark:text-slate-200 transition active:scale-95">90 ml</button>
-                        <button type="button" data-ml="120" class="ml-preset py-3 rounded-2xl font-bold text-base bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-800 dark:text-slate-200 transition active:scale-95">120 ml</button>
-                    </div>
-                    <div class="flex items-center gap-2 pt-1">
-                        <button type="button" id="btn-ml-minus" class="w-14 h-12 rounded-2xl bg-slate-100 dark:bg-night-800 font-bold text-lg text-slate-700 dark:text-slate-200 active:scale-95 flex items-center justify-center">-5</button>
-                        <div class="relative flex-1">
-                            <input type="number" id="input-ml" inputmode="numeric" min="0" max="500" placeholder="Ex: 60" class="w-full h-12 px-4 pr-12 rounded-2xl bg-slate-100 dark:bg-night-800 border border-slate-200 dark:border-slate-700 text-center font-bold text-lg text-slate-900 dark:text-white focus:outline-none focus:border-sky-500">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">ml</span>
-                        </div>
-                        <button type="button" id="btn-ml-plus" class="w-14 h-12 rounded-2xl bg-slate-100 dark:bg-night-800 font-bold text-lg text-slate-700 dark:text-slate-200 active:scale-95 flex items-center justify-center">+5</button>
-                    </div>
-                </div>
-
-                <!-- CHAMPS TÉTÉE -->
-                <div id="fields-tetee" class="hidden space-y-4">
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-                            Côté de la tétée
-                        </label>
-                        <div class="grid grid-cols-3 gap-2">
-                            <button type="button" data-side="Gauche" class="side-btn relative py-3 rounded-2xl font-semibold text-sm bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-800 dark:text-slate-200 transition active:scale-95">
-                                Gauche
-                                <span id="badge-conseille-gauche" class="hidden absolute -top-2.5 right-1 px-1.5 py-0.5 text-[9px] font-bold uppercase bg-rose-500 text-white rounded-full shadow-sm">Conseillé</span>
-                            </button>
-                            <button type="button" data-side="Droit" class="side-btn relative py-3 rounded-2xl font-semibold text-sm bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-800 dark:text-slate-200 transition active:scale-95">
-                                Droit
-                                <span id="badge-conseille-droit" class="hidden absolute -top-2.5 right-1 px-1.5 py-0.5 text-[9px] font-bold uppercase bg-rose-500 text-white rounded-full shadow-sm">Conseillé</span>
-                            </button>
-                            <button type="button" data-side="Les deux" class="side-btn py-3 rounded-2xl font-semibold text-sm bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-800 dark:text-slate-200 transition active:scale-95">Les deux</button>
-                        </div>
-                    </div>
-
-                    <!-- Chronomètre intégré ou durée rapide -->
-                    <div class="space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                Durée ou Chronomètre
-                            </label>
-                            <div class="flex items-center gap-2">
-                                <span id="chrono-display" class="font-mono text-sm font-bold text-rose-500">00:00</span>
-                                <button type="button" id="btn-chrono-toggle" class="px-2.5 py-1 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold active:scale-95">
-                                    ▶ Démarrer
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-4 gap-2">
-                            <button type="button" data-dur="5" class="dur-preset py-2.5 rounded-xl font-semibold text-sm bg-slate-100 dark:bg-night-800 text-slate-700 dark:text-slate-300 active:scale-95">5 min</button>
-                            <button type="button" data-dur="10" class="dur-preset py-2.5 rounded-xl font-semibold text-sm bg-slate-100 dark:bg-night-800 text-slate-700 dark:text-slate-300 active:scale-95">10 min</button>
-                            <button type="button" data-dur="15" class="dur-preset py-2.5 rounded-xl font-semibold text-sm bg-slate-100 dark:bg-night-800 text-slate-700 dark:text-slate-300 active:scale-95">15 min</button>
-                            <button type="button" data-dur="20" class="dur-preset py-2.5 rounded-xl font-semibold text-sm bg-slate-100 dark:bg-night-800 text-slate-700 dark:text-slate-300 active:scale-95">20 min</button>
-                        </div>
-                        <div class="relative">
-                            <input type="number" id="input-duration" inputmode="numeric" min="1" max="120" placeholder="Durée en minutes (optionnel)" class="w-full h-11 px-4 pr-14 rounded-2xl bg-slate-100 dark:bg-night-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-rose-500">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">min</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- HEURE & DATE -->
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label for="input-time" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                Heure
-                            </label>
-                            <button type="button" id="btn-set-now" class="text-[11px] font-bold text-amber-500 hover:underline">Maintenant</button>
-                        </div>
-                        <input type="time" id="input-time" required class="w-full h-12 px-3.5 rounded-2xl bg-slate-100 dark:bg-night-800 border border-slate-200 dark:border-slate-700 font-bold text-base text-slate-900 dark:text-white focus:outline-none focus:border-amber-500">
-                    </div>
-
-                    <div>
-                        <label for="input-date" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
-                            Date
-                        </label>
-                        <input type="date" id="input-date" required class="w-full h-12 px-3 rounded-2xl bg-slate-100 dark:bg-night-800 border border-slate-200 dark:border-slate-700 font-semibold text-sm text-slate-900 dark:text-white focus:outline-none focus:border-amber-500">
-                    </div>
-                </div>
-
-                <!-- PARENT -->
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
-                        Donné par
-                    </label>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <button type="button" data-parent="Maman" class="parent-btn py-3 rounded-2xl font-semibold text-sm bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2 transition active:scale-95">
-                            <span>👩</span> Maman
-                        </button>
-                        <button type="button" data-parent="Papa" class="parent-btn py-3 rounded-2xl font-semibold text-sm bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2 transition active:scale-95">
-                            <span>👨</span> Papa
-                        </button>
-                    </div>
-                </div>
-
-                <!-- NOTE OPTIONNELLE -->
-                <div>
-                    <label for="input-note" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
-                        Note optionnelle
-                    </label>
-                    <input type="text" id="input-note" maxlength="100" placeholder="Ex: Rot, régurgitation, lait maternel/infantile..." class="w-full h-11 px-4 rounded-2xl bg-slate-100 dark:bg-night-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-amber-500">
-                </div>
-
-                <!-- BOUTON VALIDER -->
-                <button type="submit" id="btn-save-meal" class="w-full py-4 rounded-2xl font-bold text-base text-white bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 shadow-lg shadow-emerald-500/20 transition active:scale-[0.98]">
-                    Enregistrer le repas
-                </button>
-            </form>
-        </div>
+      </div>
+      <button id="openFamilyBtn" class="btn" type="button">Famille</button>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODALE : PARTAGE FAMILLE (PAPA & MAMAN)                               -->
-    <!-- ===================================================================== -->
-    <div id="share-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4">
-        <div class="bg-white dark:bg-night-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 border-t sm:border border-slate-200 dark:border-slate-800 shadow-2xl space-y-5">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <span class="text-xl">👨‍👩‍👧</span>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Partage Papa & Maman</h3>
-                </div>
-                <button id="btn-close-share" type="button" class="p-2 rounded-full bg-slate-100 dark:bg-night-800 text-slate-500 dark:text-slate-400">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Partagez ce code ou ce lien avec votre femme pour que vos deux téléphones affichent les mêmes repas en direct.
-            </p>
-
-            <!-- Code Famille actuel -->
-            <div class="bg-slate-100 dark:bg-night-800 rounded-2xl p-4 space-y-2 border border-slate-200 dark:border-slate-700">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Votre Code Famille</span>
-                <div class="flex items-center justify-between gap-2">
-                    <code id="display-family-code" class="text-xl font-mono font-extrabold text-sky-600 dark:text-sky-400 tracking-wider select-all">---</code>
-                    <button id="btn-copy-code" type="button" class="px-3.5 py-1.5 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 font-semibold text-xs hover:bg-sky-500/25 transition active:scale-95">
-                        Copier le code
-                    </button>
-                </div>
-            </div>
-
-            <!-- Bouton Partager directement -->
-            <button id="btn-share-wife" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition active:scale-95">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
-                </svg>
-                Partager à ma femme
-            </button>
-
-            <!-- Rejoindre un Code Famille existant -->
-            <div class="space-y-2 pt-1">
-                <label for="input-join-code" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Entrer le Code Famille de l'autre parent
-                </label>
-                <div class="flex gap-2">
-                    <input type="text" id="input-join-code" maxlength="12" placeholder="Ex: BEBE-482" class="flex-1 h-12 px-4 rounded-2xl bg-slate-100 dark:bg-night-800 border border-slate-200 dark:border-slate-700 font-mono font-bold uppercase text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500">
-                    <button id="btn-join-family" type="button" class="px-5 h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition active:scale-95">
-                        Rejoindre
-                    </button>
-                </div>
-            </div>
-
-            <!-- Rôle par défaut sur cet appareil -->
-            <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Qui utilise ce téléphone ?
-                </span>
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" data-default-role="Maman" class="default-role-btn py-2.5 rounded-xl font-semibold text-sm bg-slate-100 dark:bg-night-800 border-2 border-transparent">👩 Maman</button>
-                    <button type="button" data-default-role="Papa" class="default-role-btn py-2.5 rounded-xl font-semibold text-sm bg-slate-100 dark:bg-night-800 border-2 border-transparent">👨 Papa</button>
-                </div>
-            </div>
-        </div>
+    <div class="family-banner">
+      <div>Code famille : <strong id="familyCodeLabel">catalya-famille</strong></div>
+      <button id="editFamilyInlineBtn" class="btn" style="padding: 6px 10px; font-size: 0.8rem;" type="button">Changer</button>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODALE : CONFIRMATION SUPPRESSION                                     -->
-    <!-- ===================================================================== -->
-    <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-night-900 w-full max-w-sm rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl text-center space-y-4">
-            <div class="w-12 h-12 rounded-full bg-rose-500/15 text-rose-500 flex items-center justify-center mx-auto text-2xl">
-                🗑️
-            </div>
-            <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Supprimer ce repas ?</h3>
-                <p id="delete-meal-summary" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Cette action effacera l'entrée pour Papa et Maman.</p>
-            </div>
-            <div class="grid grid-cols-2 gap-3 pt-2">
-                <button id="btn-cancel-delete" type="button" class="py-3 rounded-2xl font-semibold text-sm bg-slate-100 dark:bg-night-800 text-slate-700 dark:text-slate-300">
-                    Annuler
-                </button>
-                <button id="btn-confirm-delete" type="button" class="py-3 rounded-2xl font-bold text-sm bg-rose-600 hover:bg-rose-500 text-white">
-                    Supprimer
-                </button>
-            </div>
+    <div class="card">
+      <h2>Aujourd'hui</h2>
+      <div class="stats">
+        <div class="stat">
+          <div id="statBiberons" class="val">0 ml</div>
+          <div class="lbl">Biberons</div>
         </div>
+        <div class="stat">
+          <div id="statTetees" class="val">0</div>
+          <div class="lbl">Tétées</div>
+        </div>
+        <div class="stat">
+          <div id="statTotal" class="val">0</div>
+          <div class="lbl">Repas total</div>
+        </div>
+      </div>
     </div>
 
-    <!-- Notification Toast -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
-        <div class="bg-slate-900 dark:bg-slate-800 text-white px-4 py-2.5 rounded-full shadow-xl border border-slate-700 text-sm font-medium flex items-center gap-2">
-            <span id="toast-icon">✅</span>
-            <span id="toast-message">Enregistré</span>
-        </div>
+    <div class="tabs">
+      <button id="tabBiberon" class="tab active" type="button">+ Biberon</button>
+      <button id="tabTetee" class="tab" type="button">+ Tétée</button>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- LOGIQUE APPLICATION & SYNCHRONISATION TEMPS RÉEL FIREBASE             -->
-    <!-- ===================================================================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, collection, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <div id="panelBiberon" class="card">
+      <h2>Ajouter un biberon</h2>
+      <div class="quick-row">
+        <button class="chip" type="button" data-ml="60">60 ml</button>
+        <button class="chip" type="button" data-ml="90">90 ml</button>
+        <button class="chip" type="button" data-ml="120">120 ml</button>
+        <button class="chip" type="button" data-ml="150">150 ml</button>
+        <button class="chip" type="button" data-ml="180">180 ml</button>
+      </div>
+      <div class="field">
+        <label for="mlInput">Quantité (ml)</label>
+        <input id="mlInput" type="number" min="10" max="500" step="5" value="120" />
+      </div>
+      <div class="field">
+        <label for="biberonNote">Note (optionnel)</label>
+        <input id="biberonNote" type="text" placeholder="Ex. bien bu, lait infantile..." />
+      </div>
+      <button id="saveBiberonBtn" class="btn btn-primary" style="width: 100%;" type="button">Enregistrer le biberon</button>
+    </div>
 
-        // ---------------------------------------------------------------------
-        // 1. ÉTAT GLOBAL & INITIALISATION DU CODE FAMILLE
-        // ---------------------------------------------------------------------
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    <div id="panelTetee" class="card hidden">
+      <h2>Ajouter une tétée</h2>
+      <div class="field">
+        <label for="sideSelect">Côté</label>
+        <select id="sideSelect">
+          <option value="Gauche">Gauche</option>
+          <option value="Droite">Droite</option>
+          <option value="Les deux">Les deux</option>
+        </select>
+      </div>
+      <div id="timerDisplay" class="timer-display">00:00</div>
+      <div class="timer-actions">
+        <button id="toggleTimerBtn" class="btn btn-success" type="button">Démarrer</button>
+        <button id="resetTimerBtn" class="btn" type="button">Réinitialiser</button>
+      </div>
+      <div class="field">
+        <label for="teteeMinutesInput">Durée (minutes)</label>
+        <input id="teteeMinutesInput" type="number" min="1" max="180" value="10" />
+      </div>
+      <button id="saveTeteeBtn" class="btn btn-primary" style="width: 100%;" type="button">Enregistrer la tétée</button>
+    </div>
 
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let isCloudReady = false;
-        let unsubscribeMeals = null;
+    <div class="card">
+      <h2>Historique récent</h2>
+      <div id="feedList" class="list">
+        <div class="empty">Chargement des repas...</div>
+      </div>
+    </div>
+  </div>
 
-        // Sauvegarde en mémoire par famille pour secours instantané sans erreur
-        const memoryStore = new Map();
+  <div id="familyModal" class="modal-backdrop">
+    <div class="modal">
+      <h2 style="margin-top: 0;">Synchronisation famille</h2>
+      <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0;">
+        Saisissez exactement le même code famille sur votre iPhone et celui de votre femme pour voir les mêmes repas en temps réel.
+      </p>
+      <div class="field">
+        <label for="familyInput">Code famille</label>
+        <input id="familyInput" type="text" autocapitalize="none" autocorrect="off" placeholder="ex: catalya2026" />
+      </div>
+      <div class="modal-actions">
+        <button id="closeFamilyBtn" class="btn" type="button">Annuler</button>
+        <button id="saveFamilyBtn" class="btn btn-primary" type="button">Enregistrer</button>
+      </div>
+    </div>
+  </div>
 
-        let meals = [];
-        let familyCode = '';
-        let defaultRole = 'Papa';
-        let currentModalType = 'bibi';
-        let selectedSide = '';
-        let selectedParent = 'Papa';
-        let mealToDeleteId = null;
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      query,
+      orderBy,
+      limit,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Chronomètre tétée
-        let chronoInterval = null;
-        let chronoSeconds = 0;
+    const firebaseConfig = {
+      apiKey: "AIzaSyDKKLJTqGBk3j8mT4leeMAtl4isTL6u6VY",
+      authDomain: "catalya-b7a43.firebaseapp.com",
+      projectId: "catalya-b7a43",
+      storageBucket: "catalya-b7a43.firebasestorage.app",
+      messagingSenderId: "932506904240",
+      appId: "1:932506904240:web:3f0c042befad185fae3d75",
+      measurementId: "G-0DQMJF21WP"
+    };
 
-        function normalizeFamilyCode(raw) {
-            return String(raw || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').trim();
+    const STORAGE_FAMILY_KEY = "catalya_family_code_v1";
+    const STORAGE_CACHE_PREFIX = "catalya_cache_v1_";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let familyCode = sanitizeFamilyCode(localStorage.getItem(STORAGE_FAMILY_KEY) || "catalya-famille");
+    localStorage.setItem(STORAGE_FAMILY_KEY, familyCode);
+
+    let unsubscribeFeed = null;
+    let currentEntries = [];
+    let timerSeconds = 0;
+    let timerInterval = null;
+
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    const familyCodeLabel = document.getElementById("familyCodeLabel");
+    const familyInput = document.getElementById("familyInput");
+    const familyModal = document.getElementById("familyModal");
+    const feedList = document.getElementById("feedList");
+
+    function sanitizeFamilyCode(raw) {
+      const cleaned = String(raw || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-|-$/g, "");
+      return cleaned || "catalya-famille";
+    }
+
+    function setStatus(mode, text) {
+      statusDot.className = "dot";
+      if (mode === "online") statusDot.classList.add("online");
+      if (mode === "error") statusDot.classList.add("error");
+      statusText.textContent = text;
+    }
+
+    function getCacheKey(code) {
+      return `${STORAGE_CACHE_PREFIX}${code}`;
+    }
+
+    function readCache(code) {
+      try {
+        const raw = localStorage.getItem(getCacheKey(code));
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function writeCache(code, entries) {
+      try {
+        localStorage.setItem(getCacheKey(code), JSON.stringify(entries));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    function formatTime(dateObj) {
+      if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) return "";
+      return dateObj.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function isToday(dateObj) {
+      if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) return false;
+      const now = new Date();
+      return (
+        dateObj.getDate() === now.getDate() &&
+        dateObj.getMonth() === now.getMonth() &&
+        dateObj.getFullYear() === now.getFullYear()
+      );
+    }
+
+    function renderStats(entries) {
+      let mlToday = 0;
+      let teteesToday = 0;
+      let totalToday = 0;
+
+      for (const item of entries) {
+        const dt = item.createdAtDate;
+        if (!isToday(dt)) continue;
+        totalToday += 1;
+        if (item.type === "biberon") {
+          mlToday += Number(item.ml || 0);
+        } else if (item.type === "tetee") {
+          teteesToday += 1;
         }
+      }
 
-        function initFamilyCode() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const queryCode = normalizeFamilyCode(urlParams.get('famille') || '');
-            const hashCode = normalizeFamilyCode(window.location.hash.replace('#', ''));
+      document.getElementById("statBiberons").textContent = `${mlToday} ml`;
+      document.getElementById("statTetees").textContent = `${teteesToday}`;
+      document.getElementById("statTotal").textContent = `${totalToday}`;
+    }
 
-            if (queryCode.length >= 4) {
-                familyCode = queryCode;
-            } else if (hashCode.length >= 4) {
-                familyCode = hashCode;
-            } else {
-                const num = Math.floor(1000 + Math.random() * 9000);
-                familyCode = `BEBE-${num}`;
-            }
+    function renderEntries(entries) {
+      currentEntries = entries;
+      renderStats(entries);
 
-            try {
-                window.history.replaceState(null, '', `#${familyCode}`);
-            } catch (e) {}
+      if (!entries.length) {
+        feedList.innerHTML = `<div class="empty">Aucun repas enregistré pour le code <strong>${familyCode}</strong>.</div>`;
+        return;
+      }
 
-            document.getElementById('display-family-code').textContent = familyCode;
-            meals = memoryStore.get(familyCode) || [];
-            meals.sort((a, b) => b.timestamp - a.timestamp);
-        }
+      feedList.innerHTML = entries
+        .map((item) => {
+          const timeStr = formatTime(item.createdAtDate);
+          const dayPrefix = isToday(item.createdAtDate)
+            ? `Aujourd'hui ${timeStr}`
+            : item.createdAtDate
+            ? `${item.createdAtDate.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" })} ${timeStr}`
+            : "En cours";
 
-        function setSyncBadge(isOnline) {
-            const dot = document.getElementById('sync-dot');
-            const text = document.getElementById('sync-text');
-            if (isOnline) {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-                text.textContent = `En ligne • ${familyCode}`;
-            } else {
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                text.textContent = `Prêt • ${familyCode}`;
-            }
-        }
+          if (item.type === "biberon") {
+            const notePart = item.note ? ` • ${escapeHtml(item.note)}` : "";
+            return `
+              <div class="item">
+                <div class="item-main">
+                  <div class="item-title">Biberon — ${Number(item.ml || 0)} ml</div>
+                  <div class="item-sub">${dayPrefix}${notePart}</div>
+                </div>
+                <button class="btn btn-danger" type="button" data-delete-id="${item.id}">Suppr.</button>
+              </div>
+            `;
+          }
 
-        // ---------------------------------------------------------------------
-        // 2. CONNEXION FIREBASE EN TEMPS RÉEL
-        // ---------------------------------------------------------------------
-        async function initFirebase() {
-            setSyncBadge(false);
-            try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                    return;
-                }
-                const firebaseConfig = typeof __firebase_config === 'string'
-                    ? JSON.parse(__firebase_config)
-                    : __firebase_config;
+          return `
+            <div class="item">
+              <div class="item-main">
+                <div class="item-title">Tétée (${escapeHtml(item.side || "Gauche")}) — ${Number(item.minutes || 0)} min</div>
+                <div class="item-sub">${dayPrefix}</div>
+              </div>
+              <button class="btn btn-danger" type="button" data-delete-id="${item.id}">Suppr.</button>
+            </div>
+          `;
+        })
+        .join("");
+    }
 
-                if (!firebaseConfig || !firebaseConfig.apiKey) {
-                    return;
-                }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-                const app = initializeApp(firebaseConfig);
-                db = getFirestore(app);
-                auth = getAuth(app);
+    function subscribeToFamily(code) {
+      if (unsubscribeFeed) {
+        unsubscribeFeed();
+        unsubscribeFeed = null;
+      }
 
-                // Authentification obligatoire avant toute requête Firestore
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
+      familyCodeLabel.textContent = code;
+      const cached = readCache(code).map((entry) => ({
+        ...entry,
+        createdAtDate: entry.createdAtMs ? new Date(entry.createdAtMs) : new Date()
+      }));
+      renderEntries(cached);
+      setStatus("connecting", `Connexion à "${code}"...`);
 
-                currentUser = auth.currentUser;
-                if (currentUser) {
-                    isCloudReady = true;
-                    subscribeToFamilyMeals();
-                    await pushPendingMealsToCloud();
-                }
-            } catch (err) {
-                isCloudReady = false;
-                setSyncBadge(false);
-            }
-        }
+      const colRef = collection(db, "familles", code, "repas");
+      const q = query(colRef, orderBy("createdAt", "desc"), limit(50));
 
-        // Chemin public strict : /artifacts/{appId}/public/data/familles_{codeFamille}
-        function getFamilyCollectionRef(code) {
-            const safeCollectionName = `familles_${code.replace(/[^A-Z0-9_]/g, '_')}`;
-            return collection(db, 'artifacts', appId, 'public', 'data', safeCollectionName);
-        }
-
-        function getFamilyDocRef(code, mealId) {
-            const safeCollectionName = `familles_${code.replace(/[^A-Z0-9_]/g, '_')}`;
-            return doc(db, 'artifacts', appId, 'public', 'data', safeCollectionName, mealId);
-        }
-
-        async function pushPendingMealsToCloud() {
-            if (!db || !currentUser || !isCloudReady) return;
-            const pending = meals.filter(m => m.pendingSync);
-            for (const item of pending) {
-                try {
-                    const { pendingSync, ...cleanPayload } = item;
-                    await setDoc(getFamilyDocRef(familyCode, item.id), {
-                        ...cleanPayload,
-                        familyCode,
-                        updatedAt: Date.now()
-                    }, { merge: true });
-                    item.pendingSync = false;
-                } catch (e) {}
-            }
-            memoryStore.set(familyCode, meals);
-        }
-
-        function subscribeToFamilyMeals() {
-            if (!db || !currentUser || !isCloudReady) return;
-            if (unsubscribeMeals) unsubscribeMeals();
-
-            const colRef = getFamilyCollectionRef(familyCode);
-
-            // Requête simple sans orderBy/where composé, tri en mémoire JS
-            unsubscribeMeals = onSnapshot(colRef, (snapshot) => {
-                const cloudMap = new Map();
-                snapshot.forEach((docSnap) => {
-                    cloudMap.set(docSnap.id, {
-                        id: docSnap.id,
-                        ...docSnap.data(),
-                        pendingSync: false
-                    });
-                });
-
-                meals.forEach((localMeal) => {
-                    if (localMeal.pendingSync && !cloudMap.has(localMeal.id)) {
-                        cloudMap.set(localMeal.id, localMeal);
-                    }
-                });
-
-                const merged = Array.from(cloudMap.values());
-                merged.sort((a, b) => b.timestamp - a.timestamp);
-                meals = merged;
-                memoryStore.set(familyCode, meals);
-                setSyncBadge(true);
-                renderAll();
-            }, () => {
-                isCloudReady = false;
-                setSyncBadge(false);
-            });
-        }
-
-        // ---------------------------------------------------------------------
-        // 3. ENREGISTREMENT / MODIFICATION / SUPPRESSION
-        // ---------------------------------------------------------------------
-        function generateMealId() {
-            return 'repas_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
-        }
-
-        async function saveMeal(mealData, editId = null) {
-            const id = editId || generateMealId();
-            const fullMeal = {
-                id,
-                ...mealData,
-                familyCode,
-                pendingSync: true,
-                updatedAt: Date.now()
+      unsubscribeFeed = onSnapshot(
+        q,
+        (snapshot) => {
+          const list = snapshot.docs.map((docSnap) => {
+            const data = docSnap.data();
+            const tsDate = data.createdAt && typeof data.createdAt.toDate === "function"
+              ? data.createdAt.toDate()
+              : new Date(data.createdAtMs || Date.now());
+            return {
+              id: docSnap.id,
+              type: data.type || "biberon",
+              ml: data.ml || 0,
+              note: data.note || "",
+              side: data.side || "Gauche",
+              minutes: data.minutes || 0,
+              createdAtDate: tsDate,
+              createdAtMs: tsDate.getTime()
             };
+          });
 
-            if (editId) {
-                const idx = meals.findIndex(m => m.id === editId);
-                if (idx !== -1) {
-                    meals[idx] = { ...meals[idx], ...fullMeal };
-                } else {
-                    meals.unshift(fullMeal);
-                }
-            } else {
-                meals.unshift(fullMeal);
-            }
-
-            meals.sort((a, b) => b.timestamp - a.timestamp);
-            memoryStore.set(familyCode, meals);
-            renderAll();
-            showToast(editId ? 'Repas modifié' : 'Repas enregistré !', editId ? '✏️' : '🍼');
-
-            if (db && currentUser && isCloudReady) {
-                try {
-                    const { pendingSync, ...cloudPayload } = fullMeal;
-                    await setDoc(getFamilyDocRef(familyCode, id), {
-                        ...cloudPayload,
-                        createdBy: currentUser.uid
-                    }, { merge: true });
-
-                    const idx = meals.findIndex(m => m.id === id);
-                    if (idx !== -1) {
-                        meals[idx].pendingSync = false;
-                        memoryStore.set(familyCode, meals);
-                    }
-                    setSyncBadge(true);
-                } catch (e) {
-                    setSyncBadge(false);
-                }
-            }
+          writeCache(code, list);
+          renderEntries(list);
+          setStatus("online", `En ligne • ${code}`);
+        },
+        (err) => {
+          console.error("Firestore snapshot error:", err);
+          setStatus("error", `Erreur synchro (${err.code || "Firestore"})`);
         }
+      );
+    }
 
-        async function removeMeal(id) {
-            meals = meals.filter(m => m.id !== id);
-            memoryStore.set(familyCode, meals);
-            renderAll();
-            showToast('Repas supprimé', '🗑️');
+    async function addFeeding(payload) {
+      const nowMs = Date.now();
+      const optimisticItem = {
+        id: `local_${nowMs}`,
+        ...payload,
+        createdAtMs: nowMs,
+        createdAtDate: new Date(nowMs)
+      };
+      const updated = [optimisticItem, ...currentEntries];
+      writeCache(familyCode, updated);
+      renderEntries(updated);
 
-            if (db && currentUser && isCloudReady) {
-                try {
-                    await deleteDoc(getFamilyDocRef(familyCode, id));
-                } catch (e) {}
-            }
-        }
-
-        // ---------------------------------------------------------------------
-        // 4. RENDU TABLEAU DE BORD & HISTORIQUE
-        // ---------------------------------------------------------------------
-        function renderAll() {
-            renderDashboard();
-            renderHistory();
-        }
-
-        function renderDashboard() {
-            const now = new Date();
-            const todayStr = formatDateKey(now);
-            document.getElementById('today-date-label').textContent = now.toLocaleDateString('fr-FR', {
-                weekday: 'short',
-                day: 'numeric',
-                month: 'short'
-            });
-
-            const elapsedEl = document.getElementById('elapsed-time');
-            const detailsEl = document.getElementById('last-meal-details');
-            const badgeEl = document.getElementById('last-meal-badge');
-
-            if (meals.length === 0) {
-                elapsedEl.textContent = "Aucun repas";
-                detailsEl.textContent = "Enregistrez le premier biberon ou tétée";
-                badgeEl.textContent = "👶";
-            } else {
-                const last = meals[0];
-                const diffMs = Math.max(0, Date.now() - last.timestamp);
-                const diffMins = Math.floor(diffMs / 60000);
-                const hours = Math.floor(diffMins / 60);
-                const mins = diffMins % 60;
-
-                if (diffMins < 1) {
-                    elapsedEl.textContent = "À l'instant";
-                } else if (hours === 0) {
-                    elapsedEl.textContent = `Il y a ${mins} min`;
-                } else {
-                    elapsedEl.textContent = `Il y a ${hours}h ${mins.toString().padStart(2, '0')}min`;
-                }
-
-                const timeFormatted = formatTime24French(new Date(last.timestamp));
-                const who = last.parent ? ` · par ${last.parent}` : '';
-
-                if (last.type === 'bibi') {
-                    badgeEl.textContent = "🍼";
-                    detailsEl.innerHTML = `<span class="font-semibold text-sky-600 dark:text-sky-400">Biberon • ${last.ml || 0} ml</span> à ${timeFormatted}${who}`;
-                } else {
-                    badgeEl.textContent = "🤱";
-                    const sideTxt = last.side ? ` (${last.side})` : '';
-                    const durTxt = last.duration ? ` · ${last.duration} min` : '';
-                    detailsEl.innerHTML = `<span class="font-semibold text-rose-600 dark:text-rose-400">Tétée${sideTxt}</span> à ${timeFormatted}${durTxt}${who}`;
-                }
-            }
-
-            const todayMeals = meals.filter(m => formatDateKey(new Date(m.timestamp)) === todayStr);
-            let totalMl = 0;
-            let totalTetees = 0;
-
-            todayMeals.forEach(m => {
-                if (m.type === 'bibi') {
-                    totalMl += Number(m.ml) || 0;
-                } else {
-                    totalTetees += 1;
-                }
-            });
-
-            document.getElementById('stat-total-meals').textContent = todayMeals.length;
-            document.getElementById('stat-total-ml').textContent = totalMl;
-            document.getElementById('stat-total-tetees').textContent = totalTetees;
-        }
-
-        function renderHistory() {
-            const container = document.getElementById('history-container');
-            const emptyState = document.getElementById('empty-history');
-            const countLabel = document.getElementById('history-count');
-
-            container.innerHTML = '';
-            countLabel.textContent = meals.length > 0 ? `${meals.length} entrée${meals.length > 1 ? 's' : ''}` : '';
-
-            if (meals.length === 0) {
-                emptyState.classList.remove('hidden');
-                return;
-            }
-            emptyState.classList.add('hidden');
-
-            const groups = {};
-            meals.forEach(meal => {
-                const key = formatDateKey(new Date(meal.timestamp));
-                if (!groups[key]) groups[key] = [];
-                groups[key].push(meal);
-            });
-
-            const todayKey = formatDateKey(new Date());
-            const yesterday = new Date();
-            yesterday.setDate(yesterday.getDate() - 1);
-            const yesterdayKey = formatDateKey(yesterday);
-
-            Object.keys(groups).forEach(dateKey => {
-                const dayMeals = groups[dateKey];
-                let dayTitle = '';
-                if (dateKey === todayKey) {
-                    dayTitle = "Aujourd'hui";
-                } else if (dateKey === yesterdayKey) {
-                    dayTitle = "Hier";
-                } else {
-                    const [y, m, d] = dateKey.split('-');
-                    const dt = new Date(y, m - 1, d);
-                    dayTitle = dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-                    dayTitle = dayTitle.charAt(0).toUpperCase() + dayTitle.slice(1);
-                }
-
-                const dayMl = dayMeals.reduce((acc, item) => item.type === 'bibi' ? acc + (Number(item.ml) || 0) : acc, 0);
-                const dayTetees = dayMeals.filter(item => item.type === 'tetee').length;
-
-                const groupWrapper = document.createElement('div');
-                groupWrapper.className = 'space-y-2';
-
-                const header = document.createElement('div');
-                header.className = 'flex items-center justify-between px-1 pt-1';
-                header.innerHTML = `
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">${dayTitle}</span>
-                    <span class="text-xs font-medium text-slate-400">${dayMl > 0 ? dayMl + ' ml' : ''}${dayMl > 0 && dayTetees > 0 ? ' · ' : ''}${dayTetees > 0 ? dayTetees + ' tétée' + (dayTetees > 1 ? 's' : '') : ''}</span>
-                `;
-                groupWrapper.appendChild(header);
-
-                const list = document.createElement('div');
-                list.className = 'space-y-2';
-
-                dayMeals.forEach(meal => {
-                    const timeStr = formatTime24French(new Date(meal.timestamp));
-                    const isBibi = meal.type === 'bibi';
-
-                    const card = document.createElement('div');
-                    card.className = 'bg-white dark:bg-night-900 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 transition hover:border-slate-300 dark:hover:border-slate-700';
-
-                    const mainLabel = isBibi
-                        ? `<span class="font-bold text-slate-900 dark:text-slate-100">Biberon · <span class="text-sky-600 dark:text-sky-400">${meal.ml || 0} ml</span></span>`
-                        : `<span class="font-bold text-slate-900 dark:text-slate-100">Tétée${meal.side ? ` · <span class="text-rose-600 dark:text-rose-400">${meal.side}</span>` : ''}</span>`;
-
-                    const subDetails = [];
-                    if (!isBibi && meal.duration) subDetails.push(`${meal.duration} min`);
-                    if (meal.parent) subDetails.push(`${meal.parent === 'Maman' ? '👩' : '👨'} ${meal.parent}`);
-                    if (meal.note) subDetails.push(`"${escapeHtml(meal.note)}"`);
-
-                    card.innerHTML = `
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-11 h-11 rounded-2xl ${isBibi ? 'bg-sky-500/10 text-sky-500' : 'bg-rose-500/10 text-rose-500'} flex items-center justify-center text-xl shrink-0">
-                                ${isBibi ? '🍼' : '🤱'}
-                            </div>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-2">
-                                    <span class="font-mono font-bold text-sm text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-lg">${timeStr}</span>
-                                    ${mainLabel}
-                                </div>
-                                ${subDetails.length > 0 ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">${subDetails.join(' · ')}</p>` : ''}
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-1 shrink-0">
-                            <button type="button" class="btn-edit p-2 rounded-xl text-slate-400 hover:text-sky-500 hover:bg-slate-100 dark:hover:bg-night-800 transition" aria-label="Modifier">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
-                                </svg>
-                            </button>
-                            <button type="button" class="btn-delete p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-night-800 transition" aria-label="Supprimer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                                </svg>
-                            </button>
-                        </div>
-                    `;
-
-                    card.querySelector('.btn-edit').addEventListener('click', () => openMealModal(meal.type, meal));
-                    card.querySelector('.btn-delete').addEventListener('click', () => openDeleteModal(meal));
-
-                    list.appendChild(card);
-                });
-
-                groupWrapper.appendChild(list);
-                container.appendChild(groupWrapper);
-            });
-        }
-
-        // ---------------------------------------------------------------------
-        // 5. MODALES & CHRONOMÈTRE TÉTÉE
-        // ---------------------------------------------------------------------
-        const mealModal = document.getElementById('meal-modal');
-        const shareModal = document.getElementById('share-modal');
-        const deleteModal = document.getElementById('delete-modal');
-
-        function resetChrono() {
-            if (chronoInterval) {
-                clearInterval(chronoInterval);
-                chronoInterval = null;
-            }
-            chronoSeconds = 0;
-            document.getElementById('chrono-display').textContent = '00:00';
-            document.getElementById('btn-chrono-toggle').textContent = '▶ Démarrer';
-        }
-
-        document.getElementById('btn-chrono-toggle').addEventListener('click', () => {
-            const btn = document.getElementById('btn-chrono-toggle');
-            const display = document.getElementById('chrono-display');
-            if (chronoInterval) {
-                clearInterval(chronoInterval);
-                chronoInterval = null;
-                btn.textContent = '▶ Reprendre';
-                const mins = Math.max(1, Math.round(chronoSeconds / 60));
-                document.getElementById('input-duration').value = mins;
-            } else {
-                btn.textContent = '⏸ Pause';
-                chronoInterval = setInterval(() => {
-                    chronoSeconds++;
-                    const m = Math.floor(chronoSeconds / 60).toString().padStart(2, '0');
-                    const s = (chronoSeconds % 60).toString().padStart(2, '0');
-                    display.textContent = `${m}:${s}`;
-                    document.getElementById('input-duration').value = Math.max(1, Math.round(chronoSeconds / 60));
-                }, 1000);
-            }
+      try {
+        const colRef = collection(db, "familles", familyCode, "repas");
+        await addDoc(colRef, {
+          ...payload,
+          createdAtMs: nowMs,
+          createdAt: serverTimestamp()
         });
+        setStatus("online", `En ligne • ${familyCode}`);
+      } catch (err) {
+        console.error("Firestore addDoc error:", err);
+        setStatus("error", `Échec envoi (${err.code || "vérifiez règles"})`);
+      }
+    }
 
-        function setModalType(type) {
-            currentModalType = type;
-            const tabBibi = document.getElementById('tab-bibi');
-            const tabTetee = document.getElementById('tab-tetee');
-            const fieldsBibi = document.getElementById('fields-bibi');
-            const fieldsTetee = document.getElementById('fields-tetee');
+    feedList.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-delete-id]");
+      if (!btn) return;
+      const id = btn.getAttribute("data-delete-id");
+      if (!id) return;
 
-            if (type === 'bibi') {
-                tabBibi.className = 'py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition bg-white dark:bg-night-700 text-sky-600 dark:text-sky-400 shadow-sm';
-                tabTetee.className = 'py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition text-slate-500 dark:text-slate-400';
-                fieldsBibi.classList.remove('hidden');
-                fieldsTetee.classList.add('hidden');
-            } else {
-                tabTetee.className = 'py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition bg-white dark:bg-night-700 text-rose-600 dark:text-rose-400 shadow-sm';
-                tabBibi.className = 'py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition text-slate-500 dark:text-slate-400';
-                fieldsTetee.classList.remove('hidden');
-                fieldsBibi.classList.add('hidden');
-            }
+      const filtered = currentEntries.filter((item) => item.id !== id);
+      writeCache(familyCode, filtered);
+      renderEntries(filtered);
+
+      if (!id.startsWith("local_")) {
+        try {
+          await deleteDoc(doc(db, "familles", familyCode, "repas", id));
+        } catch (err) {
+          console.error("Firestore deleteDoc error:", err);
+          setStatus("error", "Erreur suppression en ligne");
         }
+      }
+    });
 
-        function updateParentButtonsUI() {
-            document.querySelectorAll('.parent-btn').forEach(btn => {
-                if (btn.dataset.parent === selectedParent) {
-                    btn.className = 'parent-btn py-3 rounded-2xl font-bold text-sm bg-amber-500/15 border-2 border-amber-500 text-amber-600 dark:text-amber-400 flex items-center justify-center gap-2 transition';
-                } else {
-                    btn.className = 'parent-btn py-3 rounded-2xl font-semibold text-sm bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-700 dark:text-slate-300 flex items-center justify-center gap-2 transition';
-                }
-            });
-        }
+    // Tabs
+    const tabBiberon = document.getElementById("tabBiberon");
+    const tabTetee = document.getElementById("tabTetee");
+    const panelBiberon = document.getElementById("panelBiberon");
+    const panelTetee = document.getElementById("panelTetee");
 
-        function updateSideButtonsUI() {
-            document.querySelectorAll('.side-btn').forEach(btn => {
-                if (btn.dataset.side === selectedSide) {
-                    btn.className = 'side-btn relative py-3 rounded-2xl font-bold text-sm bg-rose-500/15 border-2 border-rose-500 text-rose-600 dark:text-rose-400 transition';
-                } else {
-                    btn.className = 'side-btn relative py-3 rounded-2xl font-semibold text-sm bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-700 dark:text-slate-300 transition';
-                }
-            });
-        }
+    tabBiberon.addEventListener("click", () => {
+      tabBiberon.classList.add("active");
+      tabTetee.classList.remove("active");
+      panelBiberon.classList.remove("hidden");
+      panelTetee.classList.add("hidden");
+    });
 
-        function updateMlPresetHighlight(val) {
-            document.querySelectorAll('.ml-preset').forEach(btn => {
-                if (Number(btn.dataset.ml) === Number(val)) {
-                    btn.className = 'ml-preset py-3 rounded-2xl font-bold text-base bg-sky-500/20 border-2 border-sky-500 text-sky-600 dark:text-sky-400 transition';
-                } else {
-                    btn.className = 'ml-preset py-3 rounded-2xl font-bold text-base bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-800 dark:text-slate-200 transition';
-                }
-            });
-        }
+    tabTetee.addEventListener("click", () => {
+      tabTetee.classList.add("active");
+      tabBiberon.classList.remove("active");
+      panelTetee.classList.remove("hidden");
+      panelBiberon.classList.add("hidden");
+    });
 
-        function setInputsToNow() {
-            const now = new Date();
-            document.getElementById('input-time').value = formatTimeInput(now);
-            document.getElementById('input-date').value = formatDateKey(now);
-        }
+    // Quick ml chips
+    document.querySelectorAll(".chip[data-ml]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.getElementById("mlInput").value = chip.getAttribute("data-ml");
+      });
+    });
 
-        function openMealModal(type = 'bibi', existingMeal = null) {
-            resetChrono();
-            setModalType(type);
-            const editIdInput = document.getElementById('edit-meal-id');
-            const titleEl = document.getElementById('modal-title');
-            const saveBtn = document.getElementById('btn-save-meal');
+    // Save biberon
+    document.getElementById("saveBiberonBtn").addEventListener("click", async () => {
+      const mlInput = document.getElementById("mlInput");
+      const noteInput = document.getElementById("biberonNote");
+      const ml = Number(mlInput.value);
+      if (!ml || ml <= 0) return;
 
-            const badgeGauche = document.getElementById('badge-conseille-gauche');
-            const badgeDroit = document.getElementById('badge-conseille-droit');
-            badgeGauche.classList.add('hidden');
-            badgeDroit.classList.add('hidden');
+      await addFeeding({
+        type: "biberon",
+        ml,
+        note: noteInput.value.trim()
+      });
+      noteInput.value = "";
+    });
 
-            if (existingMeal) {
-                editIdInput.value = existingMeal.id;
-                titleEl.textContent = "Modifier le repas";
-                saveBtn.textContent = "Mettre à jour";
+    // Timer & save tetee
+    const timerDisplay = document.getElementById("timerDisplay");
+    const toggleTimerBtn = document.getElementById("toggleTimerBtn");
+    const teteeMinutesInput = document.getElementById("teteeMinutesInput");
 
-                const dt = new Date(existingMeal.timestamp);
-                document.getElementById('input-time').value = formatTimeInput(dt);
-                document.getElementById('input-date').value = formatDateKey(dt);
-                document.getElementById('input-ml').value = existingMeal.ml || '';
-                updateMlPresetHighlight(existingMeal.ml || 0);
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      timerDisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
 
-                selectedSide = existingMeal.side || '';
-                updateSideButtonsUI();
-                document.getElementById('input-duration').value = existingMeal.duration || '';
+    toggleTimerBtn.addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        toggleTimerBtn.textContent = "Reprendre";
+        const computedMins = Math.max(1, Math.round(timerSeconds / 60));
+        teteeMinutesInput.value = computedMins;
+      } else {
+        toggleTimerBtn.textContent = "Pause";
+        timerInterval = setInterval(() => {
+          timerSeconds += 1;
+          updateTimerDisplay();
+        }, 1000);
+      }
+    });
 
-                selectedParent = existingMeal.parent || defaultRole;
-                updateParentButtonsUI();
-                document.getElementById('input-note').value = existingMeal.note || '';
-            } else {
-                editIdInput.value = '';
-                titleEl.textContent = type === 'bibi' ? "Nouveau biberon" : "Nouvelle tétée";
-                saveBtn.textContent = "Enregistrer le repas";
+    document.getElementById("resetTimerBtn").addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 0;
+      toggleTimerBtn.textContent = "Démarrer";
+      updateTimerDisplay();
+    });
 
-                setInputsToNow();
+    document.getElementById("saveTeteeBtn").addEventListener("click", async () => {
+      const side = document.getElementById("sideSelect").value;
+      const minutes = Math.max(1, Number(teteeMinutesInput.value) || 1);
 
-                const lastBibi = meals.find(m => m.type === 'bibi' && m.ml > 0);
-                const defaultMl = lastBibi ? lastBibi.ml : 60;
-                document.getElementById('input-ml').value = defaultMl;
-                updateMlPresetHighlight(defaultMl);
+      await addFeeding({
+        type: "tetee",
+        side,
+        minutes
+      });
 
-                const lastTetee = meals.find(m => m.type === 'tetee' && m.side);
-                if (lastTetee && lastTetee.side === 'Gauche') {
-                    selectedSide = 'Droit';
-                    badgeDroit.classList.remove('hidden');
-                } else if (lastTetee && lastTetee.side === 'Droit') {
-                    selectedSide = 'Gauche';
-                    badgeGauche.classList.remove('hidden');
-                } else {
-                    selectedSide = 'Gauche';
-                }
-                updateSideButtonsUI();
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 0;
+      toggleTimerBtn.textContent = "Démarrer";
+      updateTimerDisplay();
+    });
 
-                document.getElementById('input-duration').value = '';
-                selectedParent = defaultRole;
-                updateParentButtonsUI();
-                document.getElementById('input-note').value = '';
-            }
+    // Family modal
+    function openFamilyModal() {
+      familyInput.value = familyCode;
+      familyModal.classList.add("open");
+    }
 
-            mealModal.classList.remove('hidden');
-            mealModal.classList.add('flex');
-        }
+    function closeFamilyModal() {
+      familyModal.classList.remove("open");
+    }
 
-        function closeMealModal() {
-            resetChrono();
-            mealModal.classList.add('hidden');
-            mealModal.classList.remove('flex');
-        }
+    document.getElementById("openFamilyBtn").addEventListener("click", openFamilyModal);
+    document.getElementById("editFamilyInlineBtn").addEventListener("click", openFamilyModal);
+    document.getElementById("closeFamilyBtn").addEventListener("click", closeFamilyModal);
 
-        function openDeleteModal(meal) {
-            mealToDeleteId = meal.id;
-            const timeStr = formatTime24French(new Date(meal.timestamp));
-            const desc = meal.type === 'bibi' ? `Biberon de ${meal.ml || 0} ml à ${timeStr}` : `Tétée à ${timeStr}`;
-            document.getElementById('delete-meal-summary').textContent = `${desc} — sera effacé pour Papa et Maman.`;
-            deleteModal.classList.remove('hidden');
-            deleteModal.classList.add('flex');
-        }
+    document.getElementById("saveFamilyBtn").addEventListener("click", () => {
+      const nextCode = sanitizeFamilyCode(familyInput.value);
+      familyCode = nextCode;
+      localStorage.setItem(STORAGE_FAMILY_KEY, nextCode);
+      closeFamilyModal();
+      subscribeToFamily(nextCode);
+    });
 
-        function closeDeleteModal() {
-            mealToDeleteId = null;
-            deleteModal.classList.add('hidden');
-            deleteModal.classList.remove('flex');
-        }
-
-        // ---------------------------------------------------------------------
-        // 6. ÉVÉNEMENTS INTERFACE
-        // ---------------------------------------------------------------------
-        document.getElementById('btn-quick-bibi').addEventListener('click', () => openMealModal('bibi'));
-        document.getElementById('btn-quick-tetee').addEventListener('click', () => openMealModal('tetee'));
-        document.getElementById('btn-close-modal').addEventListener('click', closeMealModal);
-        document.getElementById('btn-set-now').addEventListener('click', () => {
-            setInputsToNow();
-            showToast('Heure réglée sur maintenant', '🕒');
-        });
-
-        mealModal.addEventListener('click', (e) => { if (e.target === mealModal) closeMealModal(); });
-        shareModal.addEventListener('click', (e) => { if (e.target === shareModal) shareModal.classList.add('hidden'); });
-        deleteModal.addEventListener('click', (e) => { if (e.target === deleteModal) closeDeleteModal(); });
-
-        document.getElementById('tab-bibi').addEventListener('click', () => {
-            setModalType('bibi');
-            if (!document.getElementById('edit-meal-id').value) {
-                document.getElementById('modal-title').textContent = "Nouveau biberon";
-            }
-        });
-        document.getElementById('tab-tetee').addEventListener('click', () => {
-            setModalType('tetee');
-            if (!document.getElementById('edit-meal-id').value) {
-                document.getElementById('modal-title').textContent = "Nouvelle tétée";
-            }
-        });
-
-        document.querySelectorAll('.ml-preset').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const val = Number(btn.dataset.ml);
-                document.getElementById('input-ml').value = val;
-                updateMlPresetHighlight(val);
-            });
-        });
-
-        document.getElementById('input-ml').addEventListener('input', (e) => {
-            updateMlPresetHighlight(e.target.value);
-        });
-
-        document.getElementById('btn-ml-minus').addEventListener('click', () => {
-            const input = document.getElementById('input-ml');
-            const next = Math.max(0, (Number(input.value) || 0) - 5);
-            input.value = next;
-            updateMlPresetHighlight(next);
-        });
-
-        document.getElementById('btn-ml-plus').addEventListener('click', () => {
-            const input = document.getElementById('input-ml');
-            const next = Math.min(500, (Number(input.value) || 0) + 5);
-            input.value = next;
-            updateMlPresetHighlight(next);
-        });
-
-        document.querySelectorAll('.side-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                selectedSide = selectedSide === btn.dataset.side ? '' : btn.dataset.side;
-                updateSideButtonsUI();
-            });
-        });
-
-        document.querySelectorAll('.dur-preset').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.getElementById('input-duration').value = btn.dataset.dur;
-            });
-        });
-
-        document.querySelectorAll('.parent-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                selectedParent = btn.dataset.parent;
-                updateParentButtonsUI();
-            });
-        });
-
-        document.getElementById('meal-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const editId = document.getElementById('edit-meal-id').value;
-            const timeVal = document.getElementById('input-time').value;
-            const dateVal = document.getElementById('input-date').value;
-
-            const [hours, minutes] = timeVal.split(':').map(Number);
-            const [year, month, day] = dateVal.split('-').map(Number);
-            const mealDate = new Date(year, month - 1, day, hours, minutes, 0);
-
-            const payload = {
-                type: currentModalType,
-                timestamp: mealDate.getTime(),
-                parent: selectedParent,
-                note: document.getElementById('input-note').value.trim()
-            };
-
-            if (currentModalType === 'bibi') {
-                payload.ml = Math.max(0, Number(document.getElementById('input-ml').value) || 0);
-                payload.side = '';
-                payload.duration = null;
-            } else {
-                payload.ml = 0;
-                payload.side = selectedSide;
-                const dur = Number(document.getElementById('input-duration').value);
-                payload.duration = dur > 0 ? dur : null;
-            }
-
-            closeMealModal();
-            await saveMeal(payload, editId || null);
-        });
-
-        document.getElementById('btn-cancel-delete').addEventListener('click', closeDeleteModal);
-        document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
-            if (mealToDeleteId) {
-                const id = mealToDeleteId;
-                closeDeleteModal();
-                await removeMeal(id);
-            }
-        });
-
-        // Modale Famille & Partage
-        document.getElementById('btn-open-share').addEventListener('click', () => {
-            updateDefaultRoleUI();
-            shareModal.classList.remove('hidden');
-            shareModal.classList.add('flex');
-        });
-
-        document.getElementById('btn-close-share').addEventListener('click', () => {
-            shareModal.classList.add('hidden');
-            shareModal.classList.remove('flex');
-        });
-
-        function copyTextFallback(text) {
-            const tempInput = document.createElement('input');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-        }
-
-        document.getElementById('btn-copy-code').addEventListener('click', () => {
-            copyTextFallback(familyCode);
-            showToast(`Code "${familyCode}" copié !`, '📋');
-        });
-
-        document.getElementById('btn-share-wife').addEventListener('click', async () => {
-            const shareUrl = `${window.location.origin}${window.location.pathname}#${familyCode}`;
-            const shareText = `Rejoins le suivi des repas de notre fille avec le Code Famille : ${familyCode}`;
-
-            if (navigator.share) {
-                try {
-                    await navigator.share({
-                        title: 'Suivi Bébé',
-                        text: shareText,
-                        url: shareUrl
-                    });
-                    return;
-                } catch (err) {}
-            }
-            copyTextFallback(`${shareText}\n${shareUrl}`);
-            showToast('Lien & Code Famille copiés !', '🔗');
-        });
-
-        document.getElementById('btn-join-family').addEventListener('click', async () => {
-            const raw = normalizeFamilyCode(document.getElementById('input-join-code').value);
-            if (raw.length < 3) {
-                showToast('Entrez un code valide (ex: BEBE-4821)', '⚠️');
-                return;
-            }
-            familyCode = raw;
-            try {
-                window.history.replaceState(null, '', `#${familyCode}`);
-            } catch (e) {}
-
-            document.getElementById('display-family-code').textContent = familyCode;
-            document.getElementById('input-join-code').value = '';
-            meals = memoryStore.get(familyCode) || [];
-            setSyncBadge(isCloudReady);
-            renderAll();
-
-            shareModal.classList.add('hidden');
-            shareModal.classList.remove('flex');
-
-            if (isCloudReady) {
-                subscribeToFamilyMeals();
-                await pushPendingMealsToCloud();
-            }
-            showToast(`Connecté à la famille ${familyCode}`, '👨‍👩‍👧');
-        });
-
-        function updateDefaultRoleUI() {
-            document.querySelectorAll('.default-role-btn').forEach(btn => {
-                if (btn.dataset.defaultRole === defaultRole) {
-                    btn.className = 'default-role-btn py-2.5 rounded-xl font-bold text-sm bg-amber-500/15 border-2 border-amber-500 text-amber-600 dark:text-amber-400';
-                } else {
-                    btn.className = 'default-role-btn py-2.5 rounded-xl font-semibold text-sm bg-slate-100 dark:bg-night-800 border-2 border-transparent text-slate-700 dark:text-slate-300';
-                }
-            });
-        }
-
-        document.querySelectorAll('.default-role-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                defaultRole = btn.dataset.defaultRole;
-                updateDefaultRoleUI();
-                showToast(`Téléphone réglé sur : ${defaultRole}`, '👤');
-            });
-        });
-
-        // Bascule Mode Jour / Nuit
-        document.getElementById('btn-theme-toggle').addEventListener('click', () => {
-            const html = document.documentElement;
-            html.classList.toggle('dark');
-            const isDark = html.classList.contains('dark');
-            showToast(isDark ? 'Mode nuit activé' : 'Mode jour activé', isDark ? '🌙' : '☀️');
-        });
-
-        // ---------------------------------------------------------------------
-        // 7. UTILITAIRES & HORLOGE EN DIRECT
-        // ---------------------------------------------------------------------
-        function formatTimeInput(date) {
-            const h = date.getHours().toString().padStart(2, '0');
-            const m = date.getMinutes().toString().padStart(2, '0');
-            return `${h}:${m}`;
-        }
-
-        function formatTime24French(date) {
-            const h = date.getHours().toString().padStart(2, '0');
-            const m = date.getMinutes().toString().padStart(2, '0');
-            return `${h}h${m}`;
-        }
-
-        function formatDateKey(date) {
-            const y = date.getFullYear();
-            const m = (date.getMonth() + 1).toString().padStart(2, '0');
-            const d = date.getDate().toString().padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
-
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
-        }
-
-        let toastTimeout = null;
-        function showToast(message, icon = '✅') {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = message;
-            document.getElementById('toast-icon').textContent = icon;
-
-            toast.classList.remove('opacity-0', 'translate-y-3');
-            toast.classList.add('opacity-100', 'translate-y-0');
-
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-3');
-                toast.classList.remove('opacity-100', 'translate-y-0');
-            }, 2500);
-        }
-
-        setInterval(() => {
-            if (meals.length > 0) renderDashboard();
-        }, 30000);
-
-        // Démarrage
-        initFamilyCode();
-        renderAll();
-        initFirebase();
-    </script>
+    subscribeToFamily(familyCode);
+  </script>
 </body>
 </html>
