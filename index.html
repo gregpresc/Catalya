@@ -4,17 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Catalya" />
   <meta name="theme-color" content="#180f20" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+  <link id="faviconIcon" rel="icon" type="image/png" href="" />
   <title>Catalya</title>
   <style>
     :root {
       --bg-base: #180f20;
       --bg-top: #261634;
-      --surface: rgba(39, 24, 53, 0.88);
-      --surface-2: rgba(56, 35, 76, 0.78);
-      --surface-closed: rgba(29, 17, 40, 0.74);
+      --surface: rgba(39, 24, 53, 0.9);
+      --surface-2: rgba(56, 35, 76, 0.82);
+      --surface-closed: rgba(29, 17, 40, 0.76);
       --border: rgba(244, 182, 208, 0.16);
       --border-strong: rgba(244, 134, 182, 0.45);
       --ink: #fdf6fa;
@@ -34,6 +37,7 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
     }
 
     html {
@@ -60,12 +64,26 @@
       margin: 0 auto;
     }
 
+    #journalBlocks {
+      display: flex;
+      flex-direction: column;
+    }
+
     .top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
       padding: 4px 2px 14px;
+    }
+
+    .birth-stats-line {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--rose-light);
+      letter-spacing: 0.01em;
+      margin-bottom: 3px;
+      font-variant-numeric: tabular-nums;
     }
 
     .brand-name {
@@ -135,6 +153,39 @@
       display: none !important;
     }
 
+    .install-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(242, 138, 178, 0.2) 0%, rgba(217, 155, 244, 0.16) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 11px 13px;
+      margin-bottom: 13px;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      color: var(--rose-light);
+    }
+
+    .install-banner strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .install-close {
+      background: rgba(16, 9, 24, 0.45);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      font-weight: 800;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
     .hero {
       background: linear-gradient(145deg, var(--surface-2) 0%, var(--surface) 100%);
       border: 1px solid var(--border);
@@ -170,40 +221,41 @@
       margin-top: 3px;
     }
 
-    .goal-wrap {
-      margin-top: 12px;
+    .pulse-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 11px;
     }
 
-    .goal-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.73rem;
-      color: var(--ink-soft);
-      margin-bottom: 5px;
-      font-weight: 700;
-    }
-
-    .goal-track {
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(12, 6, 18, 0.45);
-      overflow: hidden;
+    .pulse-pill {
+      background: rgba(16, 9, 24, 0.36);
       border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.74rem;
     }
 
-    .goal-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
-      border-radius: 999px;
-      transition: width 0.25s ease;
+    .pulse-pill span {
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .pulse-pill strong {
+      color: var(--rose-light);
+      font-weight: 800;
+      white-space: nowrap;
     }
 
     .mini-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 13px;
+      margin-top: 10px;
     }
 
     .mini-box {
@@ -252,38 +304,6 @@
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--ink-soft);
-    }
-
-    .offset-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 11px;
-    }
-
-    .offset-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--ink-soft);
-      margin-right: 2px;
-    }
-
-    .offset-btn {
-      background: var(--surface-2);
-      color: var(--ink-soft);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 5px 9px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .offset-btn.active {
-      background: color-mix(in srgb, var(--accent) 26%, transparent);
-      border-color: var(--accent);
-      color: var(--ink);
     }
 
     .diaper-grid {
@@ -511,6 +531,17 @@
       cursor: pointer;
     }
 
+    .mini-danger {
+      background: rgba(251, 113, 133, 0.16);
+      color: #fecdd3;
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .day-group {
       margin-bottom: 12px;
       background: rgba(16, 9, 24, 0.35);
@@ -674,6 +705,33 @@
       cursor: pointer;
     }
 
+    .growth-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(16, 9, 24, 0.48);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 5px;
+      margin-bottom: 13px;
+    }
+
+    .growth-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      border-radius: 13px;
+      padding: 8px 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .growth-tab-btn.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-ink);
+    }
+
     .weight-form {
       display: flex;
       gap: 8px;
@@ -714,7 +772,98 @@
       margin-top: 6px;
     }
 
-    /* Studio / Paramètres */
+    .studio-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(16, 9, 24, 0.48);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 5px;
+      margin-bottom: 13px;
+    }
+
+    .studio-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      border-radius: 13px;
+      padding: 8px 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .studio-tab-btn.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-ink);
+    }
+
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+
+    .order-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .order-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .order-move-btn {
+      background: rgba(16, 9, 24, 0.5);
+      color: var(--rose-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 32px;
+      height: 30px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .order-move-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .icon-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .icon-preview-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      flex: 0 0 auto;
+    }
+
     .preset-themes {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -798,6 +947,7 @@
       height: 20px;
       accent-color: var(--accent);
       cursor: pointer;
+      flex: 0 0 auto;
     }
 
     .field-group {
@@ -809,6 +959,21 @@
       font-size: 0.8rem;
       color: var(--ink-soft);
       margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .birth-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .birth-grid-3 label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
       font-weight: 700;
     }
 
@@ -831,6 +996,21 @@
       font-size: 0.76rem;
     }
 
+    .action-grid-2,
+    .action-grid-3 {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .action-grid-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .action-grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
     .empty {
       text-align: center;
       color: var(--ink-soft);
@@ -842,52 +1022,89 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 0;
-      padding: 8px 16px calc(env(safe-area-inset-bottom) + 8px);
-      background: color-mix(in srgb, var(--bg-base) 88%, transparent);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid var(--border);
+      bottom: calc(env(safe-area-inset-bottom) + 6px);
+      padding: 0 14px;
+      pointer-events: none;
       z-index: 40;
     }
 
     .dock-inner {
-      max-width: 500px;
+      pointer-events: auto;
+      max-width: 450px;
+      height: 60px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px;
+      border-radius: 24px;
+      background: rgba(24, 14, 34, 0.84);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px rgba(4, 2, 8, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .bottom-dock.dock-edge {
+      bottom: 0;
+      padding: 0;
+    }
+
+    .bottom-dock.dock-edge .dock-inner {
+      max-width: none;
+      width: 100%;
+      height: calc(58px + env(safe-area-inset-bottom));
+      padding: 4px 10px calc(env(safe-area-inset-bottom) + 4px);
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
     }
 
     .dock-btn {
+      position: relative;
+      height: 100%;
       background: transparent;
       border: none;
-      border-radius: 16px;
-      padding: 7px 4px;
-      color: var(--ink-soft);
+      border-radius: 19px;
+      padding: 4px 2px;
+      color: rgba(226, 204, 224, 0.72);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      font-size: 0.71rem;
+      justify-content: center;
+      gap: 2px;
+      font-size: 0.67rem;
       font-weight: 700;
+      letter-spacing: 0.01em;
       cursor: pointer;
+      transition: transform 0.14s ease, color 0.16s ease, background 0.18s ease;
+    }
+
+    .dock-btn:active {
+      transform: scale(0.92);
     }
 
     .dock-btn .dock-ico {
-      font-size: 1.12rem;
-      line-height: 1;
+      font-size: 1.16rem;
+      line-height: 1.05;
+      transition: transform 0.16s ease;
     }
 
     .dock-btn.active {
-      background: color-mix(in srgb, var(--accent) 20%, transparent);
+      background: color-mix(in srgb, var(--accent) 22%, rgba(255, 255, 255, 0.06));
       color: var(--rose-light);
+    }
+
+    .dock-btn.active .dock-ico {
+      transform: translateY(-1px) scale(1.06);
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(env(safe-area-inset-bottom) + 74px);
+      bottom: calc(env(safe-area-inset-bottom) + 76px);
       transform: translateX(-50%) translateY(20px);
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
       color: var(--accent-ink);
@@ -945,6 +1162,7 @@
   <div class="wrap">
     <div class="top">
       <div>
+        <div id="birthStatsLine" class="birth-stats-line">Naissance : — kg • — cm • PC — cm</div>
         <div class="brand-name">
           <span class="heart-badge">♥</span>
           <span id="brandTitleText">Catalya</span>
@@ -957,6 +1175,14 @@
       </button>
     </div>
 
+    <div id="installBanner" class="install-banner hidden">
+      <div>
+        <strong>Installer comme vraie application</strong>
+        Touchez <b>Partager</b> en bas de Safari puis <b>Sur l'écran d'accueil</b> pour retirer la barre du site.
+      </div>
+      <button id="closeInstallBanner" class="install-close" type="button" aria-label="Fermer">×</button>
+    </div>
+
     <!-- PAGE JOURNAL -->
     <div id="pageRepas">
       <div class="hero">
@@ -966,13 +1192,14 @@
         </div>
         <div id="lastMealSub" class="hero-sub">Touchez un bouton ci-dessous pour enregistrer</div>
 
-        <div id="goalWrap" class="goal-wrap">
-          <div class="goal-head">
-            <span>Objectif biberons aujourd'hui</span>
-            <span id="goalText">0 / 600 ml</span>
+        <div class="pulse-row">
+          <div class="pulse-pill">
+            <span>Dernier repas</span>
+            <strong id="sinceLastMeal">—</strong>
           </div>
-          <div class="goal-track">
-            <div id="goalFill" class="goal-fill"></div>
+          <div class="pulse-pill">
+            <span>Dernière couche</span>
+            <strong id="sinceLastDiaper">—</strong>
           </div>
         </div>
 
@@ -992,60 +1219,54 @@
         </div>
       </div>
 
-      <div id="offsetCard" class="offset-bar">
-        <span class="offset-label">Heure :</span>
-        <button class="offset-btn active" type="button" data-offset="0">Maintenant</button>
-        <button class="offset-btn" type="button" data-offset="-15">-15 min</button>
-        <button class="offset-btn" type="button" data-offset="-30">-30 min</button>
-        <button class="offset-btn" type="button" data-offset="-60">-1h</button>
-      </div>
-
-      <div id="cardCouches" class="card">
-        <div class="card-title">
-          <span>Couches</span>
-          <span class="card-hint">1 clic = enregistré</span>
-        </div>
-        <div class="diaper-grid">
-          <button class="diaper-btn pipi" type="button" data-diaper="Pipi">💧 Pipi</button>
-          <button class="diaper-btn caca" type="button" data-diaper="Caca">💩 Caca</button>
-          <button class="diaper-btn both" type="button" data-diaper="Pipi + Caca">💧💩 Les deux</button>
-        </div>
-      </div>
-
-      <div id="cardBiberon" class="card">
-        <div class="card-title">
-          <span>Biberon</span>
-          <span class="card-hint">1 clic = enregistré</span>
-        </div>
-        <div id="presetGrid" class="ml-grid"></div>
-        <div class="custom-row">
-          <input id="customMl" type="number" min="5" max="600" step="5" value="100" aria-label="Quantité en ml" />
-          <button id="addCustomMl" class="grad-btn" type="button">+ Ajouter</button>
-          <button id="savePresetBtn" class="ghost-pill" type="button">Sauver</button>
-        </div>
-        <button id="repeatLastBottleBtn" class="repeat-last-btn hidden" type="button">
-          ↻ Refaire le dernier biberon
-        </button>
-      </div>
-
-      <div id="cardTetee" class="card">
-        <div class="card-title">
-          <span>Tétée</span>
-          <span id="lastSideHint" class="card-hint">Côté</span>
-        </div>
-        <div class="tetee-row">
-          <button id="sideGauche" class="side-btn active" type="button">Gauche</button>
-          <button id="sideDroite" class="side-btn" type="button">Droite</button>
-        </div>
-        <div id="chronoBar" class="chrono-bar">
-          <div class="chrono-info">
-            <div id="chronoDisplay" class="chrono-time">00:00</div>
-            <div id="chronoStatus" class="chrono-sub">Prêt</div>
+      <div id="journalBlocks">
+        <div id="cardCouches" class="card">
+          <div class="card-title">
+            <span>Couches</span>
+            <span class="card-hint">1 clic = enregistré</span>
           </div>
-          <div style="display: flex; gap: 6px;">
-            <button id="chronoReset" class="mini-ghost hidden" type="button">Reset</button>
-            <button id="chronoToggle" class="mini-ghost" type="button">Start</button>
-            <button id="chronoSave" class="mini-grad" type="button">Enregistrer</button>
+          <div class="diaper-grid">
+            <button class="diaper-btn pipi" type="button" data-diaper="Pipi">💧 Pipi</button>
+            <button class="diaper-btn caca" type="button" data-diaper="Caca">💩 Caca</button>
+            <button class="diaper-btn both" type="button" data-diaper="Pipi + Caca">💧💩 Les deux</button>
+          </div>
+        </div>
+
+        <div id="cardBiberon" class="card">
+          <div class="card-title">
+            <span>Biberon</span>
+            <span class="card-hint">1 clic = enregistré</span>
+          </div>
+          <div id="presetGrid" class="ml-grid"></div>
+          <div class="custom-row">
+            <input id="customMl" type="number" min="5" max="600" step="5" value="100" aria-label="Quantité en ml" />
+            <button id="addCustomMl" class="grad-btn" type="button">+ Ajouter</button>
+            <button id="savePresetBtn" class="ghost-pill" type="button">Sauver</button>
+          </div>
+          <button id="repeatLastBottleBtn" class="repeat-last-btn hidden" type="button">
+            ↻ Refaire le dernier biberon
+          </button>
+        </div>
+
+        <div id="cardTetee" class="card">
+          <div class="card-title">
+            <span>Tétée</span>
+            <span id="lastSideHint" class="card-hint">Côté</span>
+          </div>
+          <div class="tetee-row">
+            <button id="sideGauche" class="side-btn active" type="button">Gauche</button>
+            <button id="sideDroite" class="side-btn" type="button">Droite</button>
+          </div>
+          <div id="chronoBar" class="chrono-bar">
+            <div class="chrono-info">
+              <div id="chronoDisplay" class="chrono-time">00:00</div>
+              <div id="chronoStatus" class="chrono-sub">Prêt</div>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button id="chronoReset" class="mini-ghost hidden" type="button">Reset</button>
+              <button id="chronoToggle" class="mini-ghost" type="button">Start</button>
+              <button id="chronoSave" class="mini-grad" type="button">Enregistrer</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1061,21 +1282,27 @@
       </div>
     </div>
 
-    <!-- PAGE POIDS -->
+    <!-- PAGE CROISSANCE (POIDS, TAILLE, PÉRIMÈTRE CRÂNIEN) -->
     <div id="pagePoids" class="hidden">
+      <div class="growth-tabs" role="tablist" aria-label="Mesures de croissance">
+        <button id="growthTabWeight" class="growth-tab-btn active" type="button">Poids (kg)</button>
+        <button id="growthTabHeight" class="growth-tab-btn" type="button">Taille (cm)</button>
+        <button id="growthTabHead" class="growth-tab-btn" type="button">P. crânien</button>
+      </div>
+
       <div class="hero">
         <div class="hero-top">
-          <span class="hero-tag">Suivi du poids</span>
-          <span id="lastWeightMain" class="hero-main">Aucune pesée</span>
+          <span id="growthHeroTag" class="hero-tag">Suivi du poids</span>
+          <span id="lastWeightMain" class="hero-main">Aucune mesure</span>
         </div>
-        <div id="lastWeightSub" class="hero-sub">Ajoutez une première pesée ci-dessous</div>
+        <div id="lastWeightSub" class="hero-sub">Ajoutez une première mesure ci-dessous</div>
         <div class="mini-stats" style="grid-template-columns: 1fr 1fr;">
           <div class="mini-box">
             <strong id="weightDelta">—</strong>
-            <span>Évolution totale</span>
+            <span id="growthDeltaLabel">Évolution totale</span>
           </div>
           <div class="mini-box">
-            <strong id="weightCount">0 pesée</strong>
+            <strong id="weightCount">0 mesure</strong>
             <span>Mesures enregistrées</span>
           </div>
         </div>
@@ -1083,150 +1310,281 @@
 
       <div class="card">
         <div class="card-title">
-          <span>Noter un poids (kg)</span>
-          <span class="card-hint">Ex. 3.45</span>
+          <span id="growthFormTitle">Noter un poids (kg)</span>
+          <span id="growthFormHint" class="card-hint">Ex. 3.45</span>
         </div>
         <div class="weight-form">
-          <input id="weightInput" type="text" inputmode="decimal" placeholder="3.50" aria-label="Poids en kilogrammes" />
-          <button id="saveWeightBtn" class="grad-btn" type="button">Enregistrer le poids</button>
+          <input id="weightInput" type="text" inputmode="decimal" placeholder="3.50" aria-label="Valeur de croissance" />
+          <button id="saveWeightBtn" class="grad-btn" type="button">Enregistrer</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>Courbe de poids</span>
+          <span id="growthChartTitle">Courbe de poids</span>
           <span id="chartRangeLabel" class="card-hint">—</span>
         </div>
         <div id="chartContainer" class="chart-box">
-          <div class="empty">Ajoutez au moins 2 pesées pour tracer la courbe.</div>
+          <div class="empty">Ajoutez au moins 2 mesures pour tracer la courbe.</div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>Historique des pesées</span>
+          <span id="growthHistoryTitle">Historique des pesées</span>
         </div>
         <div id="weightList" class="history">
-          <div class="empty">Aucune pesée</div>
+          <div class="empty">Aucune mesure</div>
         </div>
       </div>
     </div>
 
-    <!-- PAGE PARAMÈTRES & STUDIO -->
+    <!-- PAGE CENTRE DE CONTRÔLE / RÉGLAGES -->
     <div id="pageStudio" class="hidden">
-      <div class="card">
-        <div class="card-title">
-          <span>Thèmes rapides</span>
-          <span class="card-hint">1 clic</span>
-        </div>
-        <div class="preset-themes">
-          <button class="theme-card-btn" type="button" data-theme="velours">
-            <span class="theme-swatch" style="background: linear-gradient(135deg, #261634, #f28ab2);"></span>
-            <span>Prune velours</span>
-          </button>
-          <button class="theme-card-btn" type="button" data-theme="rose_doux">
-            <span class="theme-swatch" style="background: linear-gradient(135deg, #3b1929, #fb7185);"></span>
-            <span>Rose framboise</span>
-          </button>
-          <button class="theme-card-btn" type="button" data-theme="lilas_nuit">
-            <span class="theme-swatch" style="background: linear-gradient(135deg, #1b1730, #c4b5fd);"></span>
-            <span>Lilas nuit</span>
-          </button>
-          <button class="theme-card-btn" type="button" data-theme="peche_sombre">
-            <span class="theme-swatch" style="background: linear-gradient(135deg, #2c181d, #fda4af);"></span>
-            <span>Pêche sombre</span>
-          </button>
+      <div class="studio-tabs" role="tablist" aria-label="Sections du centre de contrôle">
+        <button id="studioTabLayout" class="studio-tab-btn active" type="button">Blocs & Journal</button>
+        <button id="studioTabLook" class="studio-tab-btn" type="button">Look & Icône</button>
+        <button id="studioTabSync" class="studio-tab-btn" type="button">Famille & Data</button>
+      </div>
+
+      <!-- SOUS-ONGLET 1 : BLOCS & JOURNAL -->
+      <div id="studioSectionLayout">
+        <div class="card">
+          <div class="card-title">
+            <span>Ordre des cartes du journal</span>
+            <span class="card-hint">Haut → Bas</span>
+          </div>
+          <div id="blockOrderList" class="order-list"></div>
         </div>
 
-        <div class="card-title" style="margin-top: 14px;">
-          <span>Couleurs sur-mesure</span>
-          <span class="card-hint">Sauvé auto</span>
+        <div class="card">
+          <div class="card-title">
+            <span>Visibilité & journal</span>
+          </div>
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <span>Afficher la carte Couches</span>
+              <input id="optShowDiapers" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Afficher la carte Biberon</span>
+              <input id="optShowBottle" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Afficher la carte Tétée & chrono</span>
+              <input id="optShowTetee" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Bouton « Refaire le dernier biberon »</span>
+              <input id="optShowRepeatChk" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Plier les jours passés par défaut</span>
+              <input id="optAutoCollapsePast" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Afficher le badge « Clôturée »</span>
+              <input id="optShowClosedBadge" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Afficher les secondes sur l'âge en direct</span>
+              <input id="optShowAgeSeconds" type="checkbox" />
+            </label>
+          </div>
         </div>
-        <div class="color-grid">
-          <div class="color-item">
-            <span>Fond</span>
-            <input id="cfgBgBase" type="color" />
+
+        <div class="card">
+          <div class="card-title">
+            <span>Préréglages biberon</span>
+            <span class="card-hint">ml</span>
           </div>
-          <div class="color-item">
-            <span>Cartes</span>
-            <input id="cfgSurface" type="color" />
-          </div>
-          <div class="color-item">
-            <span>Accent 1</span>
-            <input id="cfgAccent" type="color" />
-          </div>
-          <div class="color-item">
-            <span>Accent 2</span>
-            <input id="cfgAccent2" type="color" />
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="resetPresetsBtn" class="mini-ghost" type="button">Réinitialiser (60–180 ml)</button>
+            <button id="pushConfigBtn" class="mini-grad" type="button">Envoyer à la famille</button>
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>Infos bébé & objectifs</span>
-          <span class="card-hint">Partagé famille</span>
+      <!-- SOUS-ONGLET 2 : LOOK, ICÔNE & COMPORTEMENTS -->
+      <div id="studioSectionLook" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>Profils d'ambiance rapides</span>
+            <span class="card-hint">1 clic</span>
+          </div>
+          <div class="action-grid-3" style="margin-bottom: 0;">
+            <button class="mini-ghost" type="button" data-profile="jour">☀️ Jour</button>
+            <button class="mini-ghost" type="button" data-profile="nuit">🌙 Nuit douce</button>
+            <button class="mini-ghost" type="button" data-profile="compact">📱 Compact</button>
+          </div>
         </div>
-        <div class="field-group">
-          <label for="cfgName">Prénom affiché</label>
-          <input id="cfgName" class="field-input" type="text" maxlength="30" />
+
+        <div class="card">
+          <div class="card-title">
+            <span>Icône d'écran d'accueil</span>
+            <span class="card-hint">iOS / Safari</span>
+          </div>
+          <div class="icon-preview-box">
+            <img id="iconPreviewImg" class="icon-preview-img" alt="Icône application" />
+            <div style="font-size: 0.8rem; color: var(--ink-soft); line-height: 1.38;">
+              <strong style="color: var(--ink); display: block; margin-bottom: 3px;">Aperçu en direct</strong>
+              Touchez <b>Partager</b> dans Safari puis <b>Sur l'écran d'accueil</b>.
+            </div>
+          </div>
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="cfgIconLetter">Lettre ou caractère sur l'icône</label>
+            <input id="cfgIconLetter" class="field-input" type="text" maxlength="2" placeholder="C" />
+          </div>
         </div>
-        <div class="field-group">
-          <label for="cfgBirth">Date et heure de naissance</label>
-          <input id="cfgBirth" class="field-input" type="datetime-local" />
+
+        <div class="card">
+          <div class="card-title">
+            <span>Thèmes rapides</span>
+            <span class="card-hint">1 clic</span>
+          </div>
+          <div class="preset-themes">
+            <button class="theme-card-btn" type="button" data-theme="velours">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #261634, #f28ab2);"></span>
+              <span>Prune velours</span>
+            </button>
+            <button class="theme-card-btn" type="button" data-theme="rose_doux">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #3b1929, #fb7185);"></span>
+              <span>Rose framboise</span>
+            </button>
+            <button class="theme-card-btn" type="button" data-theme="lilas_nuit">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #1b1730, #c4b5fd);"></span>
+              <span>Lilas nuit</span>
+            </button>
+            <button class="theme-card-btn" type="button" data-theme="peche_sombre">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #2c181d, #fda4af);"></span>
+              <span>Pêche sombre</span>
+            </button>
+          </div>
+
+          <div class="card-title" style="margin-top: 14px;">
+            <span>Couleurs sur-mesure</span>
+            <span class="card-hint">Sauvé auto</span>
+          </div>
+          <div class="color-grid" style="margin-bottom: 0;">
+            <div class="color-item">
+              <span>Fond</span>
+              <input id="cfgBgBase" type="color" />
+            </div>
+            <div class="color-item">
+              <span>Cartes</span>
+              <input id="cfgSurface" type="color" />
+            </div>
+            <div class="color-item">
+              <span>Accent 1</span>
+              <input id="cfgAccent" type="color" />
+            </div>
+            <div class="color-item">
+              <span>Accent 2</span>
+              <input id="cfgAccent2" type="color" />
+            </div>
+          </div>
         </div>
-        <div class="field-group">
-          <label for="cfgGoalMl">Objectif biberons par jour (ml, 0 = masqué)</label>
-          <input id="cfgGoalMl" class="field-input" type="number" min="0" max="2000" step="20" />
+
+        <div class="card">
+          <div class="card-title">
+            <span>Barre du bas & comportements</span>
+          </div>
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <span>Barre collée tout en bas (bord à bord)</span>
+              <input id="optDockEdge" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Cartes compactes</span>
+              <input id="optCompact" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Vibrations tactiles (haptique)</span>
+              <input id="optHaptics" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Confirmer avant de supprimer</span>
+              <input id="optConfirmDelete" type="checkbox" />
+            </label>
+          </div>
+          <div class="field-group" style="margin-top: 12px; margin-bottom: 0;">
+            <label for="cfgToastSec">Durée des notifications (secondes)</label>
+            <select id="cfgToastSec" class="field-input">
+              <option value="1000">1 seconde (rapide)</option>
+              <option value="1500">1,5 seconde (standard)</option>
+              <option value="2500">2,5 secondes (long)</option>
+            </select>
+          </div>
         </div>
-        <button id="saveBabySettingsBtn" class="grad-btn" style="width: 100%;" type="button">
-          Enregistrer ces réglages
-        </button>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>Affichage & options</span>
+      <!-- SOUS-ONGLET 3 : FAMILLE, INFOS & DONNÉES -->
+      <div id="studioSectionSync" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>Infos & naissance bébé</span>
+            <span class="card-hint">Partagé</span>
+          </div>
+          <div class="field-group">
+            <label for="cfgName">Prénom affiché</label>
+            <input id="cfgName" class="field-input" type="text" maxlength="30" />
+          </div>
+          <div class="field-group">
+            <label for="cfgBirth">Date et heure de naissance</label>
+            <input id="cfgBirth" class="field-input" type="datetime-local" />
+          </div>
+          <div class="birth-grid-3">
+            <div>
+              <label for="cfgBirthWeight">Poids (kg)</label>
+              <input id="cfgBirthWeight" class="field-input" type="text" inputmode="decimal" placeholder="3.25" />
+            </div>
+            <div>
+              <label for="cfgBirthHeight">Taille (cm)</label>
+              <input id="cfgBirthHeight" class="field-input" type="text" inputmode="decimal" placeholder="50" />
+            </div>
+            <div>
+              <label for="cfgBirthHead">P. crânien (cm)</label>
+              <input id="cfgBirthHead" class="field-input" type="text" inputmode="decimal" placeholder="34.5" />
+            </div>
+          </div>
+          <div class="action-grid-2" style="margin-bottom: 0;">
+            <button id="openFamFromStudioBtn" class="mini-ghost" type="button">Changer code famille</button>
+            <button id="saveBabySettingsBtn" class="mini-grad" type="button">Enregistrer</button>
+          </div>
         </div>
-        <div class="toggle-list">
-          <label class="toggle-row">
-            <span>Afficher la carte Couches (Pipi / Caca)</span>
-            <input id="optShowDiapers" type="checkbox" />
-          </label>
-          <label class="toggle-row">
-            <span>Afficher la carte Biberon</span>
-            <input id="optShowBottle" type="checkbox" />
-          </label>
-          <label class="toggle-row">
-            <span>Afficher la carte Tétée & chrono</span>
-            <input id="optShowTetee" type="checkbox" />
-          </label>
-          <label class="toggle-row">
-            <span>Bouton « Refaire le dernier biberon »</span>
-            <input id="optShowRepeat" type="button" class="hidden" /><input id="optShowRepeatChk" type="checkbox" />
-          </label>
-          <label class="toggle-row">
-            <span>Cartes plus compactes</span>
-            <input id="optCompact" type="checkbox" />
-          </label>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>Sauvegarde JSON</span>
-          <span class="card-hint">Copier / Restaurer</span>
+        <div class="card">
+          <div class="card-title">
+            <span>Sauvegarde JSON</span>
+            <span class="card-hint">Export / Import</span>
+          </div>
+          <div class="action-grid-2">
+            <button id="exportJsonBtn" class="mini-ghost" type="button">Exporter</button>
+            <button id="copyJsonBtn" class="mini-ghost" type="button">Copier</button>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <button id="importJsonBtn" class="mini-grad" style="width: 100%;" type="button">Importer le JSON</button>
+          </div>
+          <textarea id="jsonBox" class="json-box" placeholder="Les données JSON apparaîtront ici ou collez un export à restaurer..."></textarea>
         </div>
-        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
-          <button id="exportJsonBtn" class="mini-ghost" style="flex: 1;" type="button">Exporter</button>
-          <button id="importJsonBtn" class="mini-grad" style="flex: 1;" type="button">Importer</button>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Maintenance & réinitialisation</span>
+          </div>
+          <div class="action-grid-2">
+            <button id="resetVisualBtn" class="mini-ghost" type="button">Réinitialiser le look</button>
+            <button id="clearCacheBtn" class="mini-ghost" type="button">Vider cache local</button>
+          </div>
+          <button id="wipeRemoteDataBtn" class="mini-danger" style="width: 100%;" type="button">
+            Effacer tout l'historique de la famille
+          </button>
         </div>
-        <textarea id="jsonBox" class="json-box" placeholder="Les données JSON apparaîtront ici ou collez un export à restaurer..."></textarea>
       </div>
     </div>
   </div>
 
-  <nav class="bottom-dock" aria-label="Navigation">
+  <nav id="bottomDock" class="bottom-dock" aria-label="Navigation">
     <div class="dock-inner">
       <button id="dockJournalBtn" class="dock-btn active" type="button">
         <span class="dock-ico">🍼</span>
@@ -1234,7 +1592,7 @@
       </button>
       <button id="dockPoidsBtn" class="dock-btn" type="button">
         <span class="dock-ico">📈</span>
-        <span>Poids</span>
+        <span>Croissance</span>
       </button>
       <button id="dockStudioBtn" class="dock-btn" type="button">
         <span class="dock-ico">🎛️</span>
@@ -1313,9 +1671,9 @@
 
   <div id="editWeightModal" class="modal-bg">
     <div class="modal-box">
-      <div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 12px;">Modifier le poids</div>
+      <div id="editGrowthTitle" style="font-weight: 800; font-size: 1.05rem; margin-bottom: 12px;">Modifier la mesure</div>
       <div class="field-group">
-        <label for="editWeightInput">Poids (kg)</label>
+        <label id="editGrowthLabel" for="editWeightInput">Valeur</label>
         <input id="editWeightInput" type="text" inputmode="decimal" />
       </div>
       <div class="modal-btns">
@@ -1335,6 +1693,7 @@
       deleteDoc,
       doc,
       setDoc,
+      getDocs,
       query,
       orderBy,
       limit,
@@ -1355,11 +1714,54 @@
     const FAM_KEY = "catalya_family_code_v1";
     const CACHE_MEALS_PREFIX = "catalya_meals_v1_";
     const CACHE_WEIGHTS_PREFIX = "catalya_weights_v1_";
+    const CACHE_HEIGHTS_PREFIX = "catalya_heights_v1_";
+    const CACHE_HEADS_PREFIX = "catalya_heads_v1_";
     const PRESETS_KEY = "catalya_ml_presets_v1";
     const COLLAPSED_DAYS_KEY = "catalya_collapsed_days_v1";
     const TIMER_STATE_KEY = "catalya_tetee_timer_v1";
     const STUDIO_KEY = "catalya_studio_v1";
+    const INSTALL_BANNER_DISMISSED_KEY = "catalya_install_dismissed_v1";
     const DEFAULT_PRESETS = [60, 90, 120, 150, 180];
+    const DEFAULT_BLOCK_ORDER = ["couches", "biberon", "tetee"];
+
+    const BLOCK_META = {
+      couches: { id: "cardCouches", label: "Couches (Pipi / Caca)" },
+      biberon: { id: "cardBiberon", label: "Biberon & préréglages" },
+      tetee: { id: "cardTetee", label: "Tétée & chronomètre" }
+    };
+
+    const GROWTH_META = {
+      weight: {
+        tag: "Suivi du poids",
+        formTitle: "Noter un poids (kg)",
+        formHint: "Ex. 3.45",
+        placeholder: "3.50",
+        chartTitle: "Courbe de poids",
+        historyTitle: "Historique des pesées",
+        deltaLabel: "Évolution totale",
+        editLabel: "Poids (kg)"
+      },
+      height: {
+        tag: "Suivi de la taille",
+        formTitle: "Noter une taille (cm)",
+        formHint: "Ex. 52.5",
+        placeholder: "52.0",
+        chartTitle: "Courbe de taille",
+        historyTitle: "Historique des tailles",
+        deltaLabel: "Gain de taille",
+        editLabel: "Taille (cm)"
+      },
+      head: {
+        tag: "Périmètre crânien",
+        formTitle: "Noter un périmètre crânien (cm)",
+        formHint: "Ex. 35.5",
+        placeholder: "35.0",
+        chartTitle: "Courbe du périmètre crânien",
+        historyTitle: "Historique périmètre crânien",
+        deltaLabel: "Évolution PC",
+        editLabel: "Périmètre crânien (cm)"
+      }
+    };
 
     const THEMES = {
       velours: {
@@ -1395,17 +1797,28 @@
     const DEFAULT_STUDIO = {
       babyName: "Catalya",
       birthIso: "2025-11-20T09:13",
-      goalMl: 600,
+      birthWeight: "",
+      birthHeight: "",
+      birthHead: "",
+      iconLetter: "",
       bgBase: "#180f20",
       bgTop: "#261634",
       surfaceHex: "#271835",
       accent: "#f28ab2",
       accent2: "#d99bf4",
+      blockOrder: [...DEFAULT_BLOCK_ORDER],
       showDiapers: true,
       showBottle: true,
       showTetee: true,
       showRepeat: true,
-      compact: false
+      autoCollapsePast: false,
+      showClosedBadge: true,
+      showAgeSeconds: true,
+      dockEdge: false,
+      compact: false,
+      haptics: true,
+      confirmDelete: false,
+      toastMs: 1500
     };
 
     const app = initializeApp(firebaseConfig);
@@ -1419,28 +1832,36 @@
     let collapsedDays = loadCollapsedDays();
     let meals = [];
     let weights = [];
+    let heights = [];
+    let heads = [];
+    let activeGrowthMode = "weight";
+
     let unsubMeals = null;
     let unsubWeights = null;
+    let unsubHeights = null;
+    let unsubHeads = null;
     let unsubConfig = null;
     let mealsConnected = false;
-    let weightsConnected = false;
-    let offsetMinutes = 0;
+    let growthConnected = false;
 
     let editingMealId = null;
     let editingWeightId = null;
     let timerState = loadTimerState();
 
     const dot = document.getElementById("dot");
+    const birthStatsLine = document.getElementById("birthStatsLine");
     const brandTitleText = document.getElementById("brandTitleText");
     const ageText = document.getElementById("ageText");
     const famLabel = document.getElementById("famLabel");
     const famModal = document.getElementById("famModal");
     const famInput = document.getElementById("famInput");
+    const journalBlocks = document.getElementById("journalBlocks");
     const presetGrid = document.getElementById("presetGrid");
     const customMl = document.getElementById("customMl");
     const repeatLastBottleBtn = document.getElementById("repeatLastBottleBtn");
     const historyList = document.getElementById("historyList");
     const toast = document.getElementById("toast");
+    const bottomDock = document.getElementById("bottomDock");
 
     const dockJournalBtn = document.getElementById("dockJournalBtn");
     const dockPoidsBtn = document.getElementById("dockPoidsBtn");
@@ -1449,6 +1870,18 @@
     const pageRepas = document.getElementById("pageRepas");
     const pagePoids = document.getElementById("pagePoids");
     const pageStudio = document.getElementById("pageStudio");
+
+    const growthTabWeight = document.getElementById("growthTabWeight");
+    const growthTabHeight = document.getElementById("growthTabHeight");
+    const growthTabHead = document.getElementById("growthTabHead");
+
+    const studioTabLayout = document.getElementById("studioTabLayout");
+    const studioTabLook = document.getElementById("studioTabLook");
+    const studioTabSync = document.getElementById("studioTabSync");
+    const studioSectionLayout = document.getElementById("studioSectionLayout");
+    const studioSectionLook = document.getElementById("studioSectionLook");
+    const studioSectionSync = document.getElementById("studioSectionSync");
+    const blockOrderList = document.getElementById("blockOrderList");
 
     const sideGauche = document.getElementById("sideGauche");
     const sideDroite = document.getElementById("sideDroite");
@@ -1463,19 +1896,29 @@
     const chartContainer = document.getElementById("chartContainer");
     const chartRangeLabel = document.getElementById("chartRangeLabel");
 
+    const cfgIconLetter = document.getElementById("cfgIconLetter");
     const cfgBgBase = document.getElementById("cfgBgBase");
     const cfgSurface = document.getElementById("cfgSurface");
     const cfgAccent = document.getElementById("cfgAccent");
     const cfgAccent2 = document.getElementById("cfgAccent2");
     const cfgName = document.getElementById("cfgName");
     const cfgBirth = document.getElementById("cfgBirth");
-    const cfgGoalMl = document.getElementById("cfgGoalMl");
+    const cfgBirthWeight = document.getElementById("cfgBirthWeight");
+    const cfgBirthHeight = document.getElementById("cfgBirthHeight");
+    const cfgBirthHead = document.getElementById("cfgBirthHead");
+    const cfgToastSec = document.getElementById("cfgToastSec");
 
     const optShowDiapers = document.getElementById("optShowDiapers");
     const optShowBottle = document.getElementById("optShowBottle");
     const optShowTetee = document.getElementById("optShowTetee");
     const optShowRepeatChk = document.getElementById("optShowRepeatChk");
+    const optAutoCollapsePast = document.getElementById("optAutoCollapsePast");
+    const optShowClosedBadge = document.getElementById("optShowClosedBadge");
+    const optShowAgeSeconds = document.getElementById("optShowAgeSeconds");
+    const optDockEdge = document.getElementById("optDockEdge");
     const optCompact = document.getElementById("optCompact");
+    const optHaptics = document.getElementById("optHaptics");
+    const optConfirmDelete = document.getElementById("optConfirmDelete");
     const jsonBox = document.getElementById("jsonBox");
 
     const editMealModal = document.getElementById("editMealModal");
@@ -1491,6 +1934,13 @@
     const editWeightModal = document.getElementById("editWeightModal");
     const editWeightInput = document.getElementById("editWeightInput");
 
+    function haptic(ms = 14) {
+      if (!studio.haptics) return;
+      try {
+        if (navigator.vibrate) navigator.vibrate(ms);
+      } catch {}
+    }
+
     function cleanCode(v) {
       const c = String(v || "")
         .trim()
@@ -1499,6 +1949,11 @@
         .replace(/-+/g, "-")
         .replace(/^-|-$/g, "");
       return c || "catalya-famille";
+    }
+
+    function parseDecimal(val) {
+      const n = Number(String(val || "").replace(",", ".").trim());
+      return Number.isFinite(n) && n > 0 ? n : null;
     }
 
     function hexToRgb(hex) {
@@ -1510,14 +1965,112 @@
       return `${r}, ${g}, ${b}`;
     }
 
+    function normalizeBlockOrder(order) {
+      const arr = Array.isArray(order) ? order.filter((k) => DEFAULT_BLOCK_ORDER.includes(k)) : [];
+      for (const k of DEFAULT_BLOCK_ORDER) {
+        if (!arr.includes(k)) arr.push(k);
+      }
+      return arr;
+    }
+
+    function buildAppIconDataUrl(name, customLetter, bgHex, accentHex, accent2Hex) {
+      const rawChar = String(customLetter || "").trim() || String(name || "C").trim();
+      const initial = (rawChar.charAt(0) || "C").toUpperCase();
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 512, 512);
+      grad.addColorStop(0, "#2f1940");
+      grad.addColorStop(0.55, bgHex || "#180f20");
+      grad.addColorStop(1, "#120919");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 512);
+
+      const radial = ctx.createRadialGradient(256, 245, 24, 256, 256, 230);
+      radial.addColorStop(0, "rgba(242, 138, 178, 0.34)");
+      radial.addColorStop(1, "rgba(242, 138, 178, 0)");
+      ctx.fillStyle = radial;
+      ctx.fillRect(0, 0, 512, 512);
+
+      ctx.strokeStyle = "rgba(251, 211, 228, 0.28)";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(256, 256, 206, 0, Math.PI * 2);
+      ctx.stroke();
+
+      function drawHeart(cx, cy, size, color, alpha = 1) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + size * 0.32);
+        ctx.bezierCurveTo(cx - size * 0.72, cy - size * 0.34, cx - size * 0.34, cy - size * 0.86, cx, cy - size * 0.36);
+        ctx.bezierCurveTo(cx + size * 0.34, cy - size * 0.86, cx + size * 0.72, cy - size * 0.34, cx, cy + size * 0.32);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      drawHeart(256, 108, 44, accentHex || "#f28ab2", 0.95);
+      drawHeart(145, 165, 24, accent2Hex || "#d99bf4", 0.75);
+      drawHeart(372, 172, 22, "#fbd3e4", 0.72);
+      drawHeart(154, 355, 20, "#fbd3e4", 0.65);
+      drawHeart(364, 348, 26, accentHex || "#f28ab2", 0.8);
+
+      const letterGrad = ctx.createLinearGradient(170, 160, 340, 380);
+      letterGrad.addColorStop(0, "#fff5fa");
+      letterGrad.addColorStop(0.5, "#fbd3e4");
+      letterGrad.addColorStop(1, accentHex || "#f28ab2");
+
+      ctx.fillStyle = letterGrad;
+      ctx.font = '800 245px -apple-system, BlinkMacSystemFont, "SF Pro Rounded", Georgia, serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(initial, 256, 274);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function refreshGeneratedIcon() {
+      const dataUrl = buildAppIconDataUrl(
+        studio.babyName,
+        studio.iconLetter,
+        studio.bgBase,
+        studio.accent,
+        studio.accent2
+      );
+      const appleIcon = document.getElementById("appleTouchIcon");
+      const favIcon = document.getElementById("faviconIcon");
+      const prevImg = document.getElementById("iconPreviewImg");
+      if (appleIcon) appleIcon.href = dataUrl;
+      if (favIcon) favIcon.href = dataUrl;
+      if (prevImg) prevImg.src = dataUrl;
+    }
+
+    function checkStandaloneBanner() {
+      const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+      const dismissed = localStorage.getItem(INSTALL_BANNER_DISMISSED_KEY) === "1";
+      const banner = document.getElementById("installBanner");
+      if (!isStandalone && !dismissed && banner) {
+        banner.classList.remove("hidden");
+      }
+    }
+
     function loadStudio() {
       try {
         const raw = JSON.parse(localStorage.getItem(STUDIO_KEY) || "null");
         if (raw && typeof raw === "object") {
-          return { ...DEFAULT_STUDIO, ...raw };
+          return {
+            ...DEFAULT_STUDIO,
+            ...raw,
+            blockOrder: normalizeBlockOrder(raw.blockOrder)
+          };
         }
       } catch {}
-      return { ...DEFAULT_STUDIO };
+      return { ...DEFAULT_STUDIO, blockOrder: [...DEFAULT_BLOCK_ORDER] };
     }
 
     function saveStudioLocal() {
@@ -1526,20 +2079,66 @@
       } catch {}
     }
 
-    async function syncStudioRemote() {
+    async function syncStudioRemote(notify = false) {
       try {
         await setDoc(
           doc(db, "familles", familyCode, "config", "app"),
           {
             babyName: studio.babyName,
             birthIso: studio.birthIso,
-            goalMl: Number(studio.goalMl || 0),
+            birthWeight: studio.birthWeight || "",
+            birthHeight: studio.birthHeight || "",
+            birthHead: studio.birthHead || "",
+            blockOrder: normalizeBlockOrder(studio.blockOrder),
             presets,
             updatedAt: serverTimestamp()
           },
           { merge: true }
         );
-      } catch {}
+        if (notify) showToast("Synchronisé avec la famille");
+      } catch {
+        if (notify) showToast("Erreur de synchro");
+      }
+    }
+
+    function renderBirthStatsHeader() {
+      const w = parseDecimal(studio.birthWeight);
+      const h = parseDecimal(studio.birthHeight);
+      const pc = parseDecimal(studio.birthHead);
+
+      const parts = [];
+      if (w) parts.push(`${w.toFixed(2).replace(".", ",")} kg`);
+      if (h) parts.push(`${String(h).replace(".", ",")} cm`);
+      if (pc) parts.push(`PC ${String(pc).replace(".", ",")} cm`);
+
+      birthStatsLine.textContent = parts.length
+        ? `Naissance : ${parts.join(" • ")}`
+        : "Naissance : mesures à renseigner dans Réglages";
+    }
+
+    function applyBlockOrder() {
+      const order = normalizeBlockOrder(studio.blockOrder);
+      studio.blockOrder = order;
+      for (const key of order) {
+        const meta = BLOCK_META[key];
+        const el = meta ? document.getElementById(meta.id) : null;
+        if (el) journalBlocks.appendChild(el);
+      }
+
+      blockOrderList.innerHTML = order
+        .map((key, idx) => {
+          const meta = BLOCK_META[key];
+          return `
+            <div class="order-item">
+              <span class="order-label">${idx + 1}. ${meta.label}</span>
+              <div class="order-btns">
+                <button class="order-move-btn" type="button" data-move-block="${key}" data-dir="-1" ${idx === 0 ? "disabled" : ""} aria-label="Monter">↑</button>
+                <button class="order-move-btn" type="button" data-move-block="${key}" data-dir="1" ${idx === order.length - 1 ? "disabled" : ""} aria-label="Descendre">↓</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
     }
 
     function applyStudioVisuals() {
@@ -1547,13 +2146,15 @@
       const rgbSurface = hexToRgb(studio.surfaceHex || "#271835");
       root.style.setProperty("--bg-base", studio.bgBase);
       root.style.setProperty("--bg-top", studio.bgTop || studio.bgBase);
-      root.style.setProperty("--surface", `rgba(${rgbSurface}, 0.88)`);
-      root.style.setProperty("--surface-2", `rgba(${rgbSurface}, 0.65)`);
-      root.style.setProperty("--surface-closed", `rgba(${rgbSurface}, 0.52)`);
+      root.style.setProperty("--surface", `rgba(${rgbSurface}, 0.9)`);
+      root.style.setProperty("--surface-2", `rgba(${rgbSurface}, 0.72)`);
+      root.style.setProperty("--surface-closed", `rgba(${rgbSurface}, 0.54)`);
       root.style.setProperty("--accent", studio.accent);
       root.style.setProperty("--accent-2", studio.accent2);
       root.style.setProperty("--card-pad", studio.compact ? "12px" : "16px");
       root.style.setProperty("--radius-card", studio.compact ? "20px" : "26px");
+
+      bottomDock.classList.toggle("dock-edge", Boolean(studio.dockEdge));
 
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) metaTheme.setAttribute("content", studio.bgBase);
@@ -1561,28 +2162,46 @@
       const safeName = String(studio.babyName || "Catalya").trim() || "Catalya";
       brandTitleText.textContent = safeName;
       document.title = safeName;
+      const appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+      if (appleTitle) appleTitle.setAttribute("content", safeName);
+
+      renderBirthStatsHeader();
 
       document.getElementById("cardCouches").classList.toggle("hidden", !studio.showDiapers);
       document.getElementById("cardBiberon").classList.toggle("hidden", !studio.showBottle);
       document.getElementById("cardTetee").classList.toggle("hidden", !studio.showTetee);
       repeatLastBottleBtn.classList.toggle("hidden", !studio.showRepeat || !meals.some((m) => m.type === "biberon"));
 
+      applyBlockOrder();
+
+      cfgIconLetter.value = studio.iconLetter || "";
       cfgBgBase.value = studio.bgBase;
       cfgSurface.value = studio.surfaceHex;
       cfgAccent.value = studio.accent;
       cfgAccent2.value = studio.accent2;
       cfgName.value = safeName;
       cfgBirth.value = studio.birthIso || "2025-11-20T09:13";
-      cfgGoalMl.value = Number(studio.goalMl ?? 600);
+      cfgBirthWeight.value = studio.birthWeight || "";
+      cfgBirthHeight.value = studio.birthHeight || "";
+      cfgBirthHead.value = studio.birthHead || "";
+      cfgToastSec.value = String(studio.toastMs || 1500);
 
       optShowDiapers.checked = Boolean(studio.showDiapers);
       optShowBottle.checked = Boolean(studio.showBottle);
       optShowTetee.checked = Boolean(studio.showTetee);
       optShowRepeatChk.checked = Boolean(studio.showRepeat);
+      optAutoCollapsePast.checked = Boolean(studio.autoCollapsePast);
+      optShowClosedBadge.checked = Boolean(studio.showClosedBadge);
+      optShowAgeSeconds.checked = Boolean(studio.showAgeSeconds);
+      optDockEdge.checked = Boolean(studio.dockEdge);
       optCompact.checked = Boolean(studio.compact);
+      optHaptics.checked = Boolean(studio.haptics);
+      optConfirmDelete.checked = Boolean(studio.confirmDelete);
 
+      refreshGeneratedIcon();
       ageText.textContent = formatAge(new Date());
       if (meals.length) renderMeals(meals);
+      renderActiveGrowth();
     }
 
     function loadPresets() {
@@ -1602,7 +2221,7 @@
         localStorage.setItem(PRESETS_KEY, JSON.stringify(presets));
       } catch {}
       renderPresets();
-      if (pushRemote) syncStudioRemote();
+      if (pushRemote) syncStudioRemote(false);
     }
 
     function loadCollapsedDays() {
@@ -1618,6 +2237,12 @@
       try {
         localStorage.setItem(COLLAPSED_DAYS_KEY, JSON.stringify(collapsedDays));
       } catch {}
+    }
+
+    function isDayCollapsed(dayKey, todayKey) {
+      if (collapsedDays.includes(dayKey)) return true;
+      if (studio.autoCollapsePast && dayKey < todayKey) return true;
+      return false;
     }
 
     function loadTimerState() {
@@ -1703,22 +2328,27 @@
       const birthLabel = birth.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
       const birthTime = `${birth.getHours()}h${String(birth.getMinutes()).padStart(2, "0")}`;
 
+      const timePart = studio.showAgeSeconds
+        ? `${remH}h ${remM}m ${remS}s`
+        : `${remH}h ${remM}m`;
+
       if (totalDays < 1) {
-        return `Âge : ${remH}h ${remM}m ${remS}s • née le ${birthLabel} à ${birthTime}`;
+        return `Âge : ${timePart} • née le ${birthLabel} à ${birthTime}`;
       }
-      return `Âge : ${totalDays} j ${remH}h ${remM}m ${remS}s • née le ${birthLabel} à ${birthTime}`;
+      return `Âge : ${totalDays} j ${timePart} • née le ${birthLabel} à ${birthTime}`;
     }
 
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toast.classList.remove("show"), 1500);
+      const dur = Number(studio.toastMs || 1500);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), dur);
     }
 
     function syncDot() {
       dot.className = "dot";
-      if (mealsConnected || weightsConnected) {
+      if (mealsConnected || growthConnected) {
         dot.classList.add("ok");
       }
     }
@@ -1835,25 +2465,8 @@
       });
     }
 
-    function sortMealsDesc(list) {
+    function sortItemsDesc(list) {
       return [...list].sort((a, b) => Number(b.ms || 0) - Number(a.ms || 0));
-    }
-
-    function sortWeightsDesc(list) {
-      return [...list].sort((a, b) => Number(b.ms || 0) - Number(a.ms || 0));
-    }
-
-    function updateGoalBar(todayMl) {
-      const goalWrap = document.getElementById("goalWrap");
-      const goalVal = Number(studio.goalMl || 0);
-      if (!goalVal || goalVal <= 0) {
-        goalWrap.classList.add("hidden");
-        return;
-      }
-      goalWrap.classList.remove("hidden");
-      const pct = Math.min(100, Math.round((todayMl / goalVal) * 100));
-      document.getElementById("goalText").textContent = `${todayMl} / ${goalVal} ml (${pct}%)`;
-      document.getElementById("goalFill").style.width = `${pct}%`;
     }
 
     function updateRepeatBottleBtn() {
@@ -1868,7 +2481,7 @@
     }
 
     function renderMeals(list) {
-      meals = sortMealsDesc(list);
+      meals = sortItemsDesc(list);
       const now = new Date();
       const todayKey = getDayKey(now);
       const yesterdayKey = getDayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
@@ -1904,8 +2517,16 @@
       document.getElementById("todayMl").textContent = `${todayMl} ml`;
       document.getElementById("todayCount").textContent = `${todayMealsCount} repas`;
       document.getElementById("todayDiapers").textContent = `${todayDiapersCount}`;
-      updateGoalBar(todayMl);
       updateRepeatBottleBtn();
+
+      const lastMealOnly = meals.find((it) => it.type === "biberon" || it.type === "tetee");
+      const lastDiaperOnly = meals.find((it) => it.type === "couche");
+      document.getElementById("sinceLastMeal").textContent = lastMealOnly
+        ? formatElapsed(Number(lastMealOnly.ms || Date.now())).replace("Il y a ", "")
+        : "—";
+      document.getElementById("sinceLastDiaper").textContent = lastDiaperOnly
+        ? formatElapsed(Number(lastDiaperOnly.ms || Date.now())).replace("Il y a ", "")
+        : "—";
 
       const lastTetee = meals.find((it) => it.type === "tetee");
       document.getElementById("lastSideHint").textContent = lastTetee
@@ -1932,7 +2553,7 @@
       historyList.innerHTML = sortedGroups
         .map((grp) => {
           const isClosed = grp.key < todayKey;
-          const isCollapsed = collapsedDays.includes(grp.key);
+          const isCollapsed = isDayCollapsed(grp.key, todayKey);
           const summaryParts = [];
           if (grp.mealsCount > 0) summaryParts.push(`${grp.mealsCount} repas`);
           if (grp.ml > 0) summaryParts.push(`${grp.ml} ml`);
@@ -1955,13 +2576,17 @@
             })
             .join("");
 
+          const badgeHtml = isClosed && studio.showClosedBadge
+            ? `<span class="closed-badge">Clôturée</span>`
+            : "";
+
           return `
             <div class="day-group ${isClosed ? "closed-day" : ""} ${isCollapsed ? "collapsed" : ""}">
               <div class="day-header">
                 <div class="day-left">
                   <div class="day-title-row">
                     <span class="day-title">${getDayTitle(grp.key, todayKey, yesterdayKey)}</span>
-                    ${isClosed ? `<span class="closed-badge">Clôturée</span>` : ""}
+                    ${badgeHtml}
                   </div>
                   <span class="day-summary">${summaryParts.join(" • ") || "Aucune donnée"}</span>
                 </div>
@@ -1976,106 +2601,163 @@
         .join("");
     }
 
-    function enrichWeightsWithGain(descList) {
-      const chrono = [...descList].reverse();
-      const gainById = new Map();
-      for (let i = 0; i < chrono.length; i++) {
-        if (i === 0) {
-          gainById.set(chrono[i].id, null);
-        } else {
-          const diffGrams = Math.round((Number(chrono[i].kg) - Number(chrono[i - 1].kg)) * 1000);
-          gainById.set(chrono[i].id, diffGrams);
-        }
-      }
-      return descList.map((w) => ({ ...w, gainGrams: gainById.get(w.id) }));
+    function getGrowthListByMode(mode = activeGrowthMode) {
+      if (mode === "height") return heights;
+      if (mode === "head") return heads;
+      return weights;
     }
 
-    function renderWeights(list) {
-      weights = sortWeightsDesc(list);
-      const enriched = enrichWeightsWithGain(weights);
+    function setGrowthListByMode(mode, nextList) {
+      if (mode === "height") heights = sortItemsDesc(nextList);
+      else if (mode === "head") heads = sortItemsDesc(nextList);
+      else weights = sortItemsDesc(nextList);
+    }
+
+    function getGrowthCacheKey(mode, code = familyCode) {
+      if (mode === "height") return CACHE_HEIGHTS_PREFIX + code;
+      if (mode === "head") return CACHE_HEADS_PREFIX + code;
+      return CACHE_WEIGHTS_PREFIX + code;
+    }
+
+    function getGrowthCollectionName(mode) {
+      if (mode === "height") return "tailles";
+      if (mode === "head") return "perimetres";
+      return "poids";
+    }
+
+    function formatGrowthVal(val, mode = activeGrowthMode) {
+      const n = Number(val || 0);
+      if (mode === "weight") return `${n.toFixed(2).replace(".", ",")} kg`;
+      return `${n.toFixed(1).replace(".", ",")} cm`;
+    }
+
+    function formatGrowthDiff(diffNum, mode = activeGrowthMode) {
+      if (diffNum === null || diffNum === undefined) return "";
+      const sign = diffNum > 0 ? "+" : "";
+      if (mode === "weight") {
+        const grams = Math.round(diffNum * 1000);
+        return `${sign}${grams} g`;
+      }
+      return `${sign}${diffNum.toFixed(1).replace(".", ",")} cm`;
+    }
+
+    function enrichGrowthWithDelta(descList) {
+      const chrono = [...descList].reverse();
+      const deltaById = new Map();
+      for (let i = 0; i < chrono.length; i++) {
+        if (i === 0) {
+          deltaById.set(chrono[i].id, null);
+        } else {
+          deltaById.set(chrono[i].id, Number(chrono[i].val) - Number(chrono[i - 1].val));
+        }
+      }
+      return descList.map((w) => ({ ...w, deltaVal: deltaById.get(w.id) }));
+    }
+
+    function renderGrowth(mode = activeGrowthMode) {
+      const meta = GROWTH_META[mode] || GROWTH_META.weight;
+      document.getElementById("growthHeroTag").textContent = meta.tag;
+      document.getElementById("growthFormTitle").textContent = meta.formTitle;
+      document.getElementById("growthFormHint").textContent = meta.formHint;
+      weightInput.placeholder = meta.placeholder;
+      document.getElementById("growthChartTitle").textContent = meta.chartTitle;
+      document.getElementById("growthHistoryTitle").textContent = meta.historyTitle;
+      document.getElementById("growthDeltaLabel").textContent = meta.deltaLabel;
+
+      const sorted = sortItemsDesc(getGrowthListByMode(mode));
+      const enriched = enrichGrowthWithDelta(sorted);
 
       const lastMain = document.getElementById("lastWeightMain");
       const lastSub = document.getElementById("lastWeightSub");
       const deltaEl = document.getElementById("weightDelta");
       const countEl = document.getElementById("weightCount");
 
-      countEl.textContent = `${weights.length} ${weights.length > 1 ? "pesées" : "pesée"}`;
+      countEl.textContent = `${sorted.length} ${sorted.length > 1 ? "mesures" : "mesure"}`;
 
-      if (!weights.length) {
-        lastMain.textContent = "Aucune pesée";
-        lastSub.textContent = "Ajoutez une première pesée ci-dessous";
+      if (!sorted.length) {
+        lastMain.textContent = "Aucune mesure";
+        lastSub.textContent = "Ajoutez une première mesure ci-dessous";
         deltaEl.textContent = "—";
         chartRangeLabel.textContent = "—";
-        chartContainer.innerHTML = `<div class="empty">Ajoutez au moins 2 pesées pour tracer la courbe.</div>`;
-        weightList.innerHTML = `<div class="empty">Aucune pesée</div>`;
+        chartContainer.innerHTML = `<div class="empty">Ajoutez au moins 2 mesures pour tracer la courbe.</div>`;
+        weightList.innerHTML = `<div class="empty">Aucune mesure</div>`;
         return;
       }
 
       const newest = enriched[0];
       const oldest = enriched[enriched.length - 1];
-      lastMain.textContent = `${Number(newest.kg).toFixed(2).replace(".", ",")} kg`;
+      lastMain.textContent = formatGrowthVal(newest.val, mode);
+
       const lastGainTxt =
-        newest.gainGrams === null || newest.gainGrams === undefined
+        newest.deltaVal === null || newest.deltaVal === undefined
           ? ""
-          : ` • ${newest.gainGrams >= 0 ? "+" : ""}${newest.gainGrams} g à la dernière pesée`;
+          : ` • ${formatGrowthDiff(newest.deltaVal, mode)} à la dernière mesure`;
       lastSub.textContent = `${formatShortDate(newest.ms)} à ${formatClock(newest.ms)}${lastGainTxt}`;
 
-      if (weights.length >= 2) {
-        const diffGrams = Math.round((Number(newest.kg) - Number(oldest.kg)) * 1000);
-        const sign = diffGrams > 0 ? "+" : "";
-        deltaEl.textContent = `${sign}${diffGrams} g`;
+      if (sorted.length >= 2) {
+        const totalDiff = Number(newest.val) - Number(oldest.val);
+        deltaEl.textContent = formatGrowthDiff(totalDiff, mode);
       } else {
         deltaEl.textContent = "—";
       }
 
       weightList.innerHTML = enriched
         .map((w) => {
-          const kgTxt = Number(w.kg).toFixed(2).replace(".", ",");
+          const valTxt = formatGrowthVal(w.val, mode);
           let gainHtml = "";
-          if (w.gainGrams !== null && w.gainGrams !== undefined) {
-            const sign = w.gainGrams > 0 ? "+" : "";
-            const cls = w.gainGrams < 0 ? "gain-chip down" : "gain-chip";
-            gainHtml = `<span class="${cls}">${sign}${w.gainGrams} g</span>`;
+          if (w.deltaVal !== null && w.deltaVal !== undefined) {
+            const cls = w.deltaVal < 0 ? "gain-chip down" : "gain-chip";
+            gainHtml = `<span class="${cls}">${formatGrowthDiff(w.deltaVal, mode)}</span>`;
           }
           return `
             <div class="row-item">
               <div class="row-main">
-                <div class="row-title">${kgTxt} kg${gainHtml}</div>
+                <div class="row-title">${valTxt}${gainHtml}</div>
                 <div class="row-meta">${formatShortDate(w.ms)} • ${formatClock(w.ms)}</div>
               </div>
               <div class="row-actions">
-                <button class="edit-btn" type="button" data-edit-weight="${w.id}">Modifier</button>
-                <button class="del-btn" type="button" data-del-weight="${w.id}" aria-label="Supprimer">×</button>
+                <button class="edit-btn" type="button" data-edit-growth="${w.id}">Modifier</button>
+                <button class="del-btn" type="button" data-del-growth="${w.id}" aria-label="Supprimer">×</button>
               </div>
             </div>
           `;
         })
         .join("");
 
-      renderChart(enriched);
+      renderChart(enriched, mode);
     }
 
-    function renderChart(descList) {
+    function renderActiveGrowth() {
+      growthTabWeight.classList.toggle("active", activeGrowthMode === "weight");
+      growthTabHeight.classList.toggle("active", activeGrowthMode === "height");
+      growthTabHead.classList.toggle("active", activeGrowthMode === "head");
+      renderGrowth(activeGrowthMode);
+    }
+
+    function renderChart(descList, mode = activeGrowthMode) {
       if (descList.length < 2) {
-        chartRangeLabel.textContent = `${Number(descList[0].kg).toFixed(2)} kg`;
-        chartContainer.innerHTML = `<div class="empty">Ajoutez encore une pesée pour voir la courbe.</div>`;
+        chartRangeLabel.textContent = formatGrowthVal(descList[0].val, mode);
+        chartContainer.innerHTML = `<div class="empty">Ajoutez encore une mesure pour voir la courbe.</div>`;
         return;
       }
 
       const chronoPts = [...descList].reverse();
-      const vals = chronoPts.map((p) => Number(p.kg));
+      const vals = chronoPts.map((p) => Number(p.val));
+      const unit = mode === "weight" ? "kg" : "cm";
+      const dec = mode === "weight" ? 2 : 1;
+
       let minVal = Math.min(...vals);
       let maxVal = Math.max(...vals);
       if (minVal === maxVal) {
-        minVal -= 0.1;
-        maxVal += 0.1;
+        minVal -= mode === "weight" ? 0.1 : 1;
+        maxVal += mode === "weight" ? 0.1 : 1;
       } else {
         const pad = (maxVal - minVal) * 0.18;
         minVal -= pad;
         maxVal += pad;
       }
 
-      chartRangeLabel.textContent = `${Math.min(...vals).toFixed(2)} → ${Math.max(...vals).toFixed(2)} kg`;
+      chartRangeLabel.textContent = `${Math.min(...vals).toFixed(dec)} → ${Math.max(...vals).toFixed(dec)} ${unit}`;
 
       const width = 440;
       const height = 175;
@@ -2088,13 +2770,10 @@
 
       const coords = chronoPts.map((pt, idx) => {
         const x = leftPad + (idx / (chronoPts.length - 1)) * plotW;
-        const ratio = (Number(pt.kg) - minVal) / (maxVal - minVal);
+        const ratio = (Number(pt.val) - minVal) / (maxVal - minVal);
         const y = topPad + (1 - ratio) * plotH;
-        const gainGrams =
-          idx === 0
-            ? null
-            : Math.round((Number(pt.kg) - Number(chronoPts[idx - 1].kg)) * 1000);
-        return { x, y, kg: Number(pt.kg), ms: pt.ms, gainGrams };
+        const deltaVal = idx === 0 ? null : Number(pt.val) - Number(chronoPts[idx - 1].val);
+        return { x, y, val: Number(pt.val), ms: pt.ms, deltaVal };
       });
 
       const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
@@ -2102,14 +2781,11 @@
 
       const dotsSvg = coords
         .map((c) => {
-          const gainLabel =
-            c.gainGrams === null
-              ? ""
-              : `${c.gainGrams >= 0 ? "+" : ""}${c.gainGrams}g`;
-          const gainColor = c.gainGrams !== null && c.gainGrams < 0 ? "#fb7185" : "#6ee7b7";
+          const gainLabel = c.deltaVal === null ? "" : formatGrowthDiff(c.deltaVal, mode);
+          const gainColor = c.deltaVal !== null && c.deltaVal < 0 ? "#fb7185" : "#6ee7b7";
           return `
             <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="${studio.accent}" stroke="${studio.bgBase}" stroke-width="2" />
-            <text x="${c.x.toFixed(1)}" y="${Math.max(12, c.y - 12).toFixed(1)}" text-anchor="middle" fill="#fdf6fa" font-size="10" font-weight="800">${c.kg.toFixed(2)}</text>
+            <text x="${c.x.toFixed(1)}" y="${Math.max(12, c.y - 12).toFixed(1)}" text-anchor="middle" fill="#fdf6fa" font-size="10" font-weight="800">${c.val.toFixed(dec)}</text>
             ${gainLabel ? `<text x="${c.x.toFixed(1)}" y="${Math.max(22, c.y - 22).toFixed(1)}" text-anchor="middle" fill="${gainColor}" font-size="9.5" font-weight="800">${gainLabel}</text>` : ""}
           `;
         })
@@ -2119,7 +2795,7 @@
       const lastLbl = formatShortDate(coords[coords.length - 1].ms);
 
       chartContainer.innerHTML = `
-        <svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Courbe de poids">
+        <svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Courbe de croissance">
           <defs>
             <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="${studio.accent}" stop-opacity="0.38" />
@@ -2138,6 +2814,42 @@
       `;
     }
 
+    function attachGrowthListener(mode, code) {
+      const colName = getGrowthCollectionName(mode);
+      const cacheKey = getGrowthCacheKey(mode, code);
+      const q = query(collection(db, "familles", code, colName), orderBy("createdAt", "desc"), limit(100));
+      return onSnapshot(
+        q,
+        (snap) => {
+          const list = snap.docs.map((d) => {
+            const data = d.data();
+            const ms = Number(
+              data.ms ||
+                (data.createdAt && typeof data.createdAt.toDate === "function"
+                  ? data.createdAt.toDate().getTime()
+                  : Date.now())
+            );
+            const rawVal = mode === "weight" ? data.kg : data.cm;
+            return {
+              id: d.id,
+              val: Number(rawVal || 0),
+              ms
+            };
+          });
+          writeJson(cacheKey, list);
+          setGrowthListByMode(mode, list);
+          if (activeGrowthMode === mode) {
+            renderGrowth(mode);
+          }
+          growthConnected = true;
+          syncDot();
+        },
+        () => {
+          dot.className = "dot err";
+        }
+      );
+    }
+
     function connectAll(code) {
       if (unsubMeals) {
         unsubMeals();
@@ -2147,17 +2859,28 @@
         unsubWeights();
         unsubWeights = null;
       }
+      if (unsubHeights) {
+        unsubHeights();
+        unsubHeights = null;
+      }
+      if (unsubHeads) {
+        unsubHeads();
+        unsubHeads = null;
+      }
       if (unsubConfig) {
         unsubConfig();
         unsubConfig = null;
       }
       mealsConnected = false;
-      weightsConnected = false;
+      growthConnected = false;
       dot.className = "dot";
       famLabel.textContent = code;
 
       renderMeals(readJson(CACHE_MEALS_PREFIX + code));
-      renderWeights(readJson(CACHE_WEIGHTS_PREFIX + code));
+      weights = sortItemsDesc(readJson(getGrowthCacheKey("weight", code)));
+      heights = sortItemsDesc(readJson(getGrowthCacheKey("height", code)));
+      heads = sortItemsDesc(readJson(getGrowthCacheKey("head", code)));
+      renderActiveGrowth();
 
       unsubConfig = onSnapshot(doc(db, "familles", code, "config", "app"), (snap) => {
         if (!snap.exists()) return;
@@ -2166,7 +2889,10 @@
           ...studio,
           babyName: d.babyName || studio.babyName,
           birthIso: d.birthIso || studio.birthIso,
-          goalMl: d.goalMl !== undefined ? Number(d.goalMl) : studio.goalMl
+          birthWeight: d.birthWeight !== undefined ? String(d.birthWeight) : studio.birthWeight,
+          birthHeight: d.birthHeight !== undefined ? String(d.birthHeight) : studio.birthHeight,
+          birthHead: d.birthHead !== undefined ? String(d.birthHead) : studio.birthHead,
+          blockOrder: Array.isArray(d.blockOrder) ? normalizeBlockOrder(d.blockOrder) : studio.blockOrder
         };
         saveStudioLocal();
         if (Array.isArray(d.presets) && d.presets.length) {
@@ -2181,7 +2907,12 @@
         (snap) => {
           const list = snap.docs.map((d) => {
             const data = d.data();
-            const ms = Number(data.ms || (data.createdAt && typeof data.createdAt.toDate === "function" ? data.createdAt.toDate().getTime() : Date.now()));
+            const ms = Number(
+              data.ms ||
+                (data.createdAt && typeof data.createdAt.toDate === "function"
+                  ? data.createdAt.toDate().getTime()
+                  : Date.now())
+            );
             return {
               id: d.id,
               type: data.type || "biberon",
@@ -2202,32 +2933,14 @@
         }
       );
 
-      const qWeights = query(collection(db, "familles", code, "poids"), orderBy("createdAt", "desc"), limit(100));
-      unsubWeights = onSnapshot(
-        qWeights,
-        (snap) => {
-          const list = snap.docs.map((d) => {
-            const data = d.data();
-            const ms = Number(data.ms || (data.createdAt && typeof data.createdAt.toDate === "function" ? data.createdAt.toDate().getTime() : Date.now()));
-            return {
-              id: d.id,
-              kg: Number(data.kg || 0),
-              ms
-            };
-          });
-          writeJson(CACHE_WEIGHTS_PREFIX + code, list);
-          renderWeights(list);
-          weightsConnected = true;
-          syncDot();
-        },
-        () => {
-          dot.className = "dot err";
-        }
-      );
+      unsubWeights = attachGrowthListener("weight", code);
+      unsubHeights = attachGrowthListener("height", code);
+      unsubHeads = attachGrowthListener("head", code);
     }
 
     async function saveMeal(payload, labelToast) {
-      const ms = Date.now() + offsetMinutes * 60000;
+      haptic(18);
+      const ms = Date.now();
       const tempId = "tmp_" + ms;
       const optimistic = [{ id: tempId, ...payload, ms }, ...meals];
       writeJson(CACHE_MEALS_PREFIX + familyCode, optimistic);
@@ -2247,12 +2960,103 @@
       }
     }
 
-    document.querySelectorAll("[data-offset]").forEach((btn) => {
+    growthTabWeight.addEventListener("click", () => {
+      haptic(10);
+      activeGrowthMode = "weight";
+      renderActiveGrowth();
+    });
+
+    growthTabHeight.addEventListener("click", () => {
+      haptic(10);
+      activeGrowthMode = "height";
+      renderActiveGrowth();
+    });
+
+    growthTabHead.addEventListener("click", () => {
+      haptic(10);
+      activeGrowthMode = "head";
+      renderActiveGrowth();
+    });
+
+    function setStudioSection(sectionName) {
+      haptic(10);
+      studioTabLayout.classList.toggle("active", sectionName === "layout");
+      studioTabLook.classList.toggle("active", sectionName === "look");
+      studioTabSync.classList.toggle("active", sectionName === "sync");
+
+      studioSectionLayout.classList.toggle("hidden", sectionName !== "layout");
+      studioSectionLook.classList.toggle("hidden", sectionName !== "look");
+      studioSectionSync.classList.toggle("hidden", sectionName !== "sync");
+    }
+
+    studioTabLayout.addEventListener("click", () => setStudioSection("layout"));
+    studioTabLook.addEventListener("click", () => setStudioSection("look"));
+    studioTabSync.addEventListener("click", () => setStudioSection("sync"));
+
+    document.querySelectorAll("[data-profile]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        offsetMinutes = Number(btn.getAttribute("data-offset")) || 0;
-        document.querySelectorAll("[data-offset]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        haptic(12);
+        const p = btn.getAttribute("data-profile");
+        if (p === "jour") {
+          studio = {
+            ...studio,
+            ...THEMES.velours,
+            compact: false,
+            dockEdge: false,
+            showAgeSeconds: true
+          };
+        } else if (p === "nuit") {
+          studio = {
+            ...studio,
+            ...THEMES.lilas_nuit,
+            compact: true,
+            dockEdge: true,
+            showAgeSeconds: false
+          };
+        } else if (p === "compact") {
+          studio = {
+            ...studio,
+            compact: true,
+            autoCollapsePast: true
+          };
+        }
+        saveStudioLocal();
+        applyStudioVisuals();
+        showToast("Profil appliqué");
       });
+    });
+
+    blockOrderList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-move-block]");
+      if (!btn || btn.disabled) return;
+      haptic(12);
+      const key = btn.getAttribute("data-move-block");
+      const dir = Number(btn.getAttribute("data-dir"));
+      const order = normalizeBlockOrder(studio.blockOrder);
+      const idx = order.indexOf(key);
+      const nextIdx = idx + dir;
+      if (idx < 0 || nextIdx < 0 || nextIdx >= order.length) return;
+      const tmp = order[idx];
+      order[idx] = order[nextIdx];
+      order[nextIdx] = tmp;
+      studio.blockOrder = order;
+      saveStudioLocal();
+      applyBlockOrder();
+      syncStudioRemote(false);
+    });
+
+    document.getElementById("resetPresetsBtn").addEventListener("click", () => {
+      savePresetsList(DEFAULT_PRESETS, true);
+      showToast("Préréglages réinitialisés");
+    });
+
+    document.getElementById("pushConfigBtn").addEventListener("click", () => {
+      syncStudioRemote(true);
+    });
+
+    document.getElementById("closeInstallBanner").addEventListener("click", () => {
+      localStorage.setItem(INSTALL_BANNER_DISMISSED_KEY, "1");
+      document.getElementById("installBanner").classList.add("hidden");
     });
 
     document.querySelectorAll("[data-diaper]").forEach((btn) => {
@@ -2282,18 +3086,21 @@
     });
 
     sideGauche.addEventListener("click", () => {
+      haptic(10);
       timerState.side = "Gauche";
       saveTimerState();
       paintChrono();
     });
 
     sideDroite.addEventListener("click", () => {
+      haptic(10);
       timerState.side = "Droite";
       saveTimerState();
       paintChrono();
     });
 
     chronoToggle.addEventListener("click", () => {
+      haptic(16);
       if (timerState.running) {
         const added = timerState.startedAt ? Math.max(0, Date.now() - timerState.startedAt) : 0;
         timerState.accumulatedMs = Number(timerState.accumulatedMs || 0) + added;
@@ -2308,6 +3115,7 @@
     });
 
     chronoReset.addEventListener("click", () => {
+      haptic(12);
       timerState = { running: false, startedAt: null, accumulatedMs: 0, side: timerState.side };
       saveTimerState();
       paintChrono();
@@ -2328,9 +3136,12 @@
     document.getElementById("collapseAllPastBtn").addEventListener("click", () => {
       const todayKey = getDayKey(new Date());
       const pastKeys = [...new Set(meals.map((m) => getDayKey(new Date(Number(m.ms || Date.now())))).filter((k) => k < todayKey))];
-      const allCollapsed = pastKeys.length > 0 && pastKeys.every((k) => collapsedDays.includes(k));
+      const allCollapsed = pastKeys.length > 0 && pastKeys.every((k) => isDayCollapsed(k, todayKey));
       if (allCollapsed) {
+        studio.autoCollapsePast = false;
+        saveStudioLocal();
         collapsedDays = collapsedDays.filter((k) => !pastKeys.includes(k));
+        optAutoCollapsePast.checked = false;
       } else {
         collapsedDays = [...new Set([...collapsedDays, ...pastKeys])];
       }
@@ -2342,7 +3153,13 @@
       const toggleDayBtn = e.target.closest("[data-toggle-day]");
       if (toggleDayBtn) {
         const dKey = toggleDayBtn.getAttribute("data-toggle-day");
-        if (collapsedDays.includes(dKey)) {
+        const todayKey = getDayKey(new Date());
+        if (isDayCollapsed(dKey, todayKey)) {
+          if (studio.autoCollapsePast && dKey < todayKey) {
+            studio.autoCollapsePast = false;
+            saveStudioLocal();
+            optAutoCollapsePast.checked = false;
+          }
           collapsedDays = collapsedDays.filter((x) => x !== dKey);
         } else {
           collapsedDays = [...collapsedDays, dKey];
@@ -2381,6 +3198,8 @@
 
       const delBtn = e.target.closest("[data-del-meal]");
       if (!delBtn) return;
+      if (studio.confirmDelete && !window.confirm("Supprimer cette entrée ?")) return;
+      haptic(20);
       const id = delBtn.getAttribute("data-del-meal");
       const next = meals.filter((it) => it.id !== id);
       writeJson(CACHE_MEALS_PREFIX + familyCode, next);
@@ -2437,28 +3256,32 @@
     });
 
     document.getElementById("saveWeightBtn").addEventListener("click", async () => {
-      const normalized = String(weightInput.value || "").replace(",", ".").trim();
-      const kg = Number(normalized);
-      if (!kg || Number.isNaN(kg) || kg <= 0 || kg > 35) {
-        showToast("Entrez un poids valide");
+      const val = parseDecimal(weightInput.value);
+      const maxAllow = activeGrowthMode === "weight" ? 35 : 140;
+      if (!val || val > maxAllow) {
+        showToast("Entrez une mesure valide");
         return;
       }
 
+      haptic(18);
       const ms = Date.now();
-      const tempId = "tmp_w_" + ms;
-      const optimistic = [{ id: tempId, kg, ms }, ...weights];
-      writeJson(CACHE_WEIGHTS_PREFIX + familyCode, optimistic);
-      renderWeights(optimistic);
+      const tempId = "tmp_g_" + ms;
+      const currentList = getGrowthListByMode(activeGrowthMode);
+      const optimistic = [{ id: tempId, val, ms }, ...currentList];
+      writeJson(getGrowthCacheKey(activeGrowthMode), optimistic);
+      setGrowthListByMode(activeGrowthMode, optimistic);
+      renderGrowth(activeGrowthMode);
       weightInput.value = "";
-      showToast(`Poids ${kg.toFixed(2).replace(".", ",")} kg ajouté`);
+      showToast(`${formatGrowthVal(val, activeGrowthMode)} ajouté`);
 
+      const fieldName = activeGrowthMode === "weight" ? "kg" : "cm";
       try {
-        await addDoc(collection(db, "familles", familyCode, "poids"), {
-          kg,
+        await addDoc(collection(db, "familles", familyCode, getGrowthCollectionName(activeGrowthMode)), {
+          [fieldName]: val,
           ms,
           createdAt: serverTimestamp()
         });
-        weightsConnected = true;
+        growthConnected = true;
         syncDot();
       } catch {
         dot.className = "dot err";
@@ -2466,26 +3289,33 @@
     });
 
     weightList.addEventListener("click", async (e) => {
-      const editBtn = e.target.closest("[data-edit-weight]");
+      const editBtn = e.target.closest("[data-edit-growth]");
       if (editBtn) {
-        const id = editBtn.getAttribute("data-edit-weight");
-        const target = weights.find((w) => w.id === id);
+        const id = editBtn.getAttribute("data-edit-growth");
+        const list = getGrowthListByMode(activeGrowthMode);
+        const target = list.find((w) => w.id === id);
         if (!target) return;
         editingWeightId = id;
-        editWeightInput.value = Number(target.kg).toFixed(2).replace(".", ",");
+        const dec = activeGrowthMode === "weight" ? 2 : 1;
+        document.getElementById("editGrowthLabel").textContent = (GROWTH_META[activeGrowthMode] || GROWTH_META.weight).editLabel;
+        editWeightInput.value = Number(target.val).toFixed(dec).replace(".", ",");
         editWeightModal.classList.add("open");
         return;
       }
 
-      const delBtn = e.target.closest("[data-del-weight]");
+      const delBtn = e.target.closest("[data-del-growth]");
       if (!delBtn) return;
-      const id = delBtn.getAttribute("data-del-weight");
-      const next = weights.filter((w) => w.id !== id);
-      writeJson(CACHE_WEIGHTS_PREFIX + familyCode, next);
-      renderWeights(next);
-      if (!id.startsWith("tmp_w_")) {
+      if (studio.confirmDelete && !window.confirm("Supprimer cette mesure ?")) return;
+      haptic(20);
+      const id = delBtn.getAttribute("data-del-growth");
+      const currentList = getGrowthListByMode(activeGrowthMode);
+      const next = currentList.filter((w) => w.id !== id);
+      writeJson(getGrowthCacheKey(activeGrowthMode), next);
+      setGrowthListByMode(activeGrowthMode, next);
+      renderGrowth(activeGrowthMode);
+      if (!id.startsWith("tmp_g_")) {
         try {
-          await deleteDoc(doc(db, "familles", familyCode, "poids", id));
+          await deleteDoc(doc(db, "familles", familyCode, getGrowthCollectionName(activeGrowthMode), id));
         } catch {
           dot.className = "dot err";
         }
@@ -2499,33 +3329,45 @@
 
     document.getElementById("editWeightSave").addEventListener("click", async () => {
       if (!editingWeightId) return;
-      const normalized = String(editWeightInput.value || "").replace(",", ".").trim();
-      const kg = Number(normalized);
-      if (!kg || Number.isNaN(kg) || kg <= 0 || kg > 35) {
-        showToast("Poids invalide");
+      const val = parseDecimal(editWeightInput.value);
+      const maxAllow = activeGrowthMode === "weight" ? 35 : 140;
+      if (!val || val > maxAllow) {
+        showToast("Mesure invalide");
         return;
       }
 
-      const next = weights.map((w) => (w.id === editingWeightId ? { ...w, kg } : w));
-      writeJson(CACHE_WEIGHTS_PREFIX + familyCode, next);
-      renderWeights(next);
+      const currentList = getGrowthListByMode(activeGrowthMode);
+      const next = currentList.map((w) => (w.id === editingWeightId ? { ...w, val } : w));
+      writeJson(getGrowthCacheKey(activeGrowthMode), next);
+      setGrowthListByMode(activeGrowthMode, next);
+      renderGrowth(activeGrowthMode);
 
       const idToSave = editingWeightId;
       editingWeightId = null;
       editWeightModal.classList.remove("open");
-      showToast("Poids modifié");
+      showToast("Mesure modifiée");
 
-      if (!idToSave.startsWith("tmp_w_")) {
+      const fieldName = activeGrowthMode === "weight" ? "kg" : "cm";
+      if (!idToSave.startsWith("tmp_g_")) {
         try {
-          await updateDoc(doc(db, "familles", familyCode, "poids", idToSave), { kg });
+          await updateDoc(doc(db, "familles", familyCode, getGrowthCollectionName(activeGrowthMode), idToSave), {
+            [fieldName]: val
+          });
         } catch {
           dot.className = "dot err";
         }
       }
     });
 
+    cfgIconLetter.addEventListener("input", () => {
+      studio.iconLetter = cfgIconLetter.value.trim().slice(0, 2);
+      saveStudioLocal();
+      refreshGeneratedIcon();
+    });
+
     document.querySelectorAll("[data-theme]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        haptic(12);
         const t = THEMES[btn.getAttribute("data-theme")];
         if (!t) return;
         studio = { ...studio, ...t };
@@ -2547,14 +3389,23 @@
       });
     });
 
+    cfgToastSec.addEventListener("change", () => {
+      studio.toastMs = Number(cfgToastSec.value) || 1500;
+      saveStudioLocal();
+      showToast("Durée mise à jour");
+    });
+
+    document.getElementById("openFamFromStudioBtn").addEventListener("click", openFamModal);
+
     document.getElementById("saveBabySettingsBtn").addEventListener("click", () => {
       studio.babyName = String(cfgName.value || "Catalya").trim() || "Catalya";
       studio.birthIso = cfgBirth.value || "2025-11-20T09:13";
-      studio.goalMl = Math.max(0, Number(cfgGoalMl.value) || 0);
+      studio.birthWeight = String(cfgBirthWeight.value || "").trim();
+      studio.birthHeight = String(cfgBirthHeight.value || "").trim();
+      studio.birthHead = String(cfgBirthHead.value || "").trim();
       saveStudioLocal();
       applyStudioVisuals();
-      syncStudioRemote();
-      showToast("Réglages enregistrés");
+      syncStudioRemote(true);
     });
 
     [
@@ -2562,7 +3413,13 @@
       [optShowBottle, "showBottle"],
       [optShowTetee, "showTetee"],
       [optShowRepeatChk, "showRepeat"],
-      [optCompact, "compact"]
+      [optAutoCollapsePast, "autoCollapsePast"],
+      [optShowClosedBadge, "showClosedBadge"],
+      [optShowAgeSeconds, "showAgeSeconds"],
+      [optDockEdge, "dockEdge"],
+      [optCompact, "compact"],
+      [optHaptics, "haptics"],
+      [optConfirmDelete, "confirmDelete"]
     ].forEach(([chk, key]) => {
       chk.addEventListener("change", () => {
         studio[key] = chk.checked;
@@ -2572,15 +3429,33 @@
     });
 
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      jsonBox.value = JSON.stringify({ studio, presets, meals, weights }, null, 2);
+      jsonBox.value = JSON.stringify({ familyCode, studio, presets, meals, weights, heights, heads }, null, 2);
       showToast("Export prêt");
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+      if (!jsonBox.value.trim()) {
+        jsonBox.value = JSON.stringify({ familyCode, studio, presets, meals, weights, heights, heads }, null, 2);
+      }
+      try {
+        await navigator.clipboard.writeText(jsonBox.value);
+        showToast("JSON copié");
+      } catch {
+        jsonBox.select();
+        document.execCommand("copy");
+        showToast("JSON copié");
+      }
     });
 
     document.getElementById("importJsonBtn").addEventListener("click", () => {
       try {
         const parsed = JSON.parse(jsonBox.value || "{}");
         if (parsed.studio) {
-          studio = { ...DEFAULT_STUDIO, ...parsed.studio };
+          studio = {
+            ...DEFAULT_STUDIO,
+            ...parsed.studio,
+            blockOrder: normalizeBlockOrder(parsed.studio.blockOrder)
+          };
           saveStudioLocal();
           applyStudioVisuals();
         }
@@ -2592,16 +3467,81 @@
           renderMeals(parsed.meals);
         }
         if (Array.isArray(parsed.weights)) {
-          writeJson(CACHE_WEIGHTS_PREFIX + familyCode, parsed.weights);
-          renderWeights(parsed.weights);
+          writeJson(getGrowthCacheKey("weight"), parsed.weights);
+          weights = sortItemsDesc(parsed.weights);
         }
+        if (Array.isArray(parsed.heights)) {
+          writeJson(getGrowthCacheKey("height"), parsed.heights);
+          heights = sortItemsDesc(parsed.heights);
+        }
+        if (Array.isArray(parsed.heads)) {
+          writeJson(getGrowthCacheKey("head"), parsed.heads);
+          heads = sortItemsDesc(parsed.heads);
+        }
+        renderActiveGrowth();
         showToast("Données importées");
       } catch {
         showToast("JSON invalide");
       }
     });
 
+    document.getElementById("resetVisualBtn").addEventListener("click", () => {
+      studio = {
+        ...studio,
+        bgBase: DEFAULT_STUDIO.bgBase,
+        bgTop: DEFAULT_STUDIO.bgTop,
+        surfaceHex: DEFAULT_STUDIO.surfaceHex,
+        accent: DEFAULT_STUDIO.accent,
+        accent2: DEFAULT_STUDIO.accent2,
+        iconLetter: DEFAULT_STUDIO.iconLetter,
+        blockOrder: [...DEFAULT_BLOCK_ORDER],
+        dockEdge: DEFAULT_STUDIO.dockEdge,
+        compact: DEFAULT_STUDIO.compact,
+        showClosedBadge: DEFAULT_STUDIO.showClosedBadge,
+        showAgeSeconds: DEFAULT_STUDIO.showAgeSeconds
+      };
+      saveStudioLocal();
+      applyStudioVisuals();
+      showToast("Look réinitialisé");
+    });
+
+    document.getElementById("clearCacheBtn").addEventListener("click", () => {
+      localStorage.removeItem(CACHE_MEALS_PREFIX + familyCode);
+      localStorage.removeItem(getGrowthCacheKey("weight", familyCode));
+      localStorage.removeItem(getGrowthCacheKey("height", familyCode));
+      localStorage.removeItem(getGrowthCacheKey("head", familyCode));
+      localStorage.removeItem(COLLAPSED_DAYS_KEY);
+      collapsedDays = [];
+      connectAll(familyCode);
+      showToast("Cache local vidé");
+    });
+
+    document.getElementById("wipeRemoteDataBtn").addEventListener("click", async () => {
+      const ok = window.confirm(`Effacer définitivement tout l'historique de la famille "${familyCode}" ?`);
+      if (!ok) return;
+      try {
+        for (const colName of ["repas", "poids", "tailles", "perimetres"]) {
+          const snaps = await getDocs(collection(db, "familles", familyCode, colName));
+          await Promise.all(snaps.docs.map((d) => deleteDoc(d.ref)));
+        }
+
+        writeJson(CACHE_MEALS_PREFIX + familyCode, []);
+        writeJson(getGrowthCacheKey("weight"), []);
+        writeJson(getGrowthCacheKey("height"), []);
+        writeJson(getGrowthCacheKey("head"), []);
+        weights = [];
+        heights = [];
+        heads = [];
+        renderMeals([]);
+        renderActiveGrowth();
+        showToast("Historique effacé");
+      } catch {
+        showToast("Erreur lors de l'effacement");
+      }
+    });
+
     function showPage(name) {
+      haptic(10);
       dockJournalBtn.classList.toggle("active", name === "journal");
       dockPoidsBtn.classList.toggle("active", name === "poids");
       dockStudioBtn.classList.toggle("active", name === "studio");
@@ -2610,8 +3550,8 @@
       pagePoids.classList.toggle("hidden", name !== "poids");
       pageStudio.classList.toggle("hidden", name !== "studio");
 
-      if (name === "poids" && weights.length >= 2) {
-        renderChart(enrichWeightsWithGain(weights));
+      if (name === "poids") {
+        renderActiveGrowth();
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2654,9 +3594,10 @@
 
     setInterval(() => {
       if (meals.length) renderMeals(meals);
-      if (weights.length) renderWeights(weights);
+      if (getGrowthListByMode(activeGrowthMode).length) renderGrowth(activeGrowthMode);
     }, 30000);
 
+    checkStandaloneBanner();
     renderPresets();
     paintChrono();
     applyStudioVisuals();
