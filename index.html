@@ -70,66 +70,33 @@
     }
 
     .top {
+      position: relative;
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 4px 2px 14px;
-    }
-
-    .birth-stats-line {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--rose-light);
-      letter-spacing: 0.01em;
-      margin-bottom: 3px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .brand-name {
-      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 9px;
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .heart-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--rose-light) 0%, var(--accent) 100%);
-      color: var(--accent-ink);
-      font-size: 0.95rem;
-      box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent);
-    }
-
-    .age-line {
-      margin-top: 5px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--ink-soft);
-      font-variant-numeric: tabular-nums;
+      text-align: center;
+      padding: 6px 2px 16px;
     }
 
     .status-pill {
+      position: absolute;
+      top: 4px;
+      right: 0;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--ink-soft);
       border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 0.76rem;
+      padding: 6px 10px;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      max-width: 112px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .dot {
@@ -147,6 +114,58 @@
 
     .dot.err {
       background: var(--danger);
+    }
+
+    .brand-name {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 26px;
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .heart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-light) 0%, var(--accent) 100%);
+      color: var(--accent-ink);
+      font-size: 1rem;
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+
+    .baby-details-box {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .age-line {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .birth-stats-line {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--rose-light);
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      background: rgba(16, 9, 24, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
     }
 
     .hidden {
@@ -1157,22 +1176,24 @@
       margin-top: 14px;
     }
   </style>
-  </head>
+</head>
 <body>
   <div class="wrap">
     <div class="top">
-      <div>
-        <div id="birthStatsLine" class="birth-stats-line">Naissance : — kg • — cm • PC — cm</div>
-        <div class="brand-name">
-          <span class="heart-badge">♥</span>
-          <span id="brandTitleText">Catalya</span>
-        </div>
-        <div id="ageText" class="age-line">Calcul de l'âge...</div>
-      </div>
       <button id="famBtn" class="status-pill" type="button">
         <span id="dot" class="dot"></span>
         <span id="famLabel">catalya-famille</span>
       </button>
+
+      <div class="brand-name">
+        <span class="heart-badge">♥</span>
+        <span id="brandTitleText">Catalya</span>
+      </div>
+
+      <div class="baby-details-box">
+        <div id="ageText" class="age-line">Calcul de l'âge...</div>
+        <div id="birthStatsLine" class="birth-stats-line">Naissance : — kg • — cm • PC — cm</div>
+      </div>
     </div>
 
     <div id="installBanner" class="install-banner hidden">
@@ -2113,7 +2134,7 @@
 
       birthStatsLine.textContent = parts.length
         ? `Naissance : ${parts.join(" • ")}`
-        : "Naissance : mesures à renseigner dans Réglages";
+        : "Naissance : mesures dans Réglages";
     }
 
     function applyBlockOrder() {
@@ -3605,4 +3626,3 @@
   </script>
 </body>
 </html>
-
