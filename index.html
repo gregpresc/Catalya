@@ -47,7 +47,7 @@
 
     body {
       margin: 0;
-      padding: calc(env(safe-area-inset-top) + 12px) 15px calc(env(safe-area-inset-bottom) + 92px);
+      padding: calc(env(safe-area-inset-top) + 12px) 15px calc(env(safe-area-inset-bottom) + 94px);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-base);
       background-image:
@@ -62,6 +62,11 @@
     .wrap {
       max-width: 500px;
       margin: 0 auto;
+    }
+
+    #journalBlocks {
+      display: flex;
+      flex-direction: column;
     }
 
     .top {
@@ -205,35 +210,6 @@
       font-size: 0.82rem;
       color: var(--rose-light);
       margin-top: 3px;
-    }
-
-    .goal-wrap {
-      margin-top: 12px;
-    }
-
-    .goal-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.73rem;
-      color: var(--ink-soft);
-      margin-bottom: 5px;
-      font-weight: 700;
-    }
-
-    .goal-track {
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(12, 6, 18, 0.45);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .goal-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
-      border-radius: 999px;
-      transition: width 0.25s ease;
     }
 
     .mini-stats {
@@ -516,6 +492,17 @@
       cursor: pointer;
     }
 
+    .mini-danger {
+      background: rgba(251, 113, 133, 0.16);
+      color: #fecdd3;
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .day-group {
       margin-bottom: 12px;
       background: rgba(16, 9, 24, 0.35);
@@ -719,6 +706,80 @@
       margin-top: 6px;
     }
 
+    /* Centre de contrôle dans Réglages */
+    .studio-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(16, 9, 24, 0.48);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 5px;
+      margin-bottom: 13px;
+    }
+
+    .studio-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      border-radius: 13px;
+      padding: 8px 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .studio-tab-btn.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-ink);
+    }
+
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+
+    .order-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .order-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .order-move-btn {
+      background: rgba(16, 9, 24, 0.5);
+      color: var(--rose-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 32px;
+      height: 30px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .order-move-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
     .icon-preview-box {
       display: flex;
       align-items: center;
@@ -821,6 +882,7 @@
       height: 20px;
       accent-color: var(--accent);
       cursor: pointer;
+      flex: 0 0 auto;
     }
 
     .field-group {
@@ -854,6 +916,13 @@
       font-size: 0.76rem;
     }
 
+    .action-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .empty {
       text-align: center;
       color: var(--ink-soft);
@@ -883,11 +952,27 @@
       gap: 4px;
       padding: 4px 6px;
       border-radius: 24px;
-      background: rgba(24, 14, 34, 0.82);
+      background: rgba(24, 14, 34, 0.84);
       backdrop-filter: blur(26px) saturate(180%);
       -webkit-backdrop-filter: blur(26px) saturate(180%);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 12px 28px rgba(4, 2, 8, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .bottom-dock.dock-edge {
+      bottom: 0;
+      padding: 0;
+    }
+
+    .bottom-dock.dock-edge .dock-inner {
+      max-width: none;
+      width: 100%;
+      height: calc(58px + env(safe-area-inset-bottom));
+      padding: 4px 10px calc(env(safe-area-inset-bottom) + 4px);
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
     }
 
     .dock-btn {
@@ -1019,16 +1104,6 @@
         </div>
         <div id="lastMealSub" class="hero-sub">Touchez un bouton ci-dessous pour enregistrer</div>
 
-        <div id="goalWrap" class="goal-wrap">
-          <div class="goal-head">
-            <span>Objectif biberons aujourd'hui</span>
-            <span id="goalText">0 / 600 ml</span>
-          </div>
-          <div class="goal-track">
-            <div id="goalFill" class="goal-fill"></div>
-          </div>
-        </div>
-
         <div class="mini-stats">
           <div class="mini-box">
             <strong id="todayMl">0 ml</strong>
@@ -1045,52 +1120,54 @@
         </div>
       </div>
 
-      <div id="cardCouches" class="card">
-        <div class="card-title">
-          <span>Couches</span>
-          <span class="card-hint">1 clic = enregistré</span>
-        </div>
-        <div class="diaper-grid">
-          <button class="diaper-btn pipi" type="button" data-diaper="Pipi">💧 Pipi</button>
-          <button class="diaper-btn caca" type="button" data-diaper="Caca">💩 Caca</button>
-          <button class="diaper-btn both" type="button" data-diaper="Pipi + Caca">💧💩 Les deux</button>
-        </div>
-      </div>
-
-      <div id="cardBiberon" class="card">
-        <div class="card-title">
-          <span>Biberon</span>
-          <span class="card-hint">1 clic = enregistré</span>
-        </div>
-        <div id="presetGrid" class="ml-grid"></div>
-        <div class="custom-row">
-          <input id="customMl" type="number" min="5" max="600" step="5" value="100" aria-label="Quantité en ml" />
-          <button id="addCustomMl" class="grad-btn" type="button">+ Ajouter</button>
-          <button id="savePresetBtn" class="ghost-pill" type="button">Sauver</button>
-        </div>
-        <button id="repeatLastBottleBtn" class="repeat-last-btn hidden" type="button">
-          ↻ Refaire le dernier biberon
-        </button>
-      </div>
-
-      <div id="cardTetee" class="card">
-        <div class="card-title">
-          <span>Tétée</span>
-          <span id="lastSideHint" class="card-hint">Côté</span>
-        </div>
-        <div class="tetee-row">
-          <button id="sideGauche" class="side-btn active" type="button">Gauche</button>
-          <button id="sideDroite" class="side-btn" type="button">Droite</button>
-        </div>
-        <div id="chronoBar" class="chrono-bar">
-          <div class="chrono-info">
-            <div id="chronoDisplay" class="chrono-time">00:00</div>
-            <div id="chronoStatus" class="chrono-sub">Prêt</div>
+      <div id="journalBlocks">
+        <div id="cardCouches" class="card">
+          <div class="card-title">
+            <span>Couches</span>
+            <span class="card-hint">1 clic = enregistré</span>
           </div>
-          <div style="display: flex; gap: 6px;">
-            <button id="chronoReset" class="mini-ghost hidden" type="button">Reset</button>
-            <button id="chronoToggle" class="mini-ghost" type="button">Start</button>
-            <button id="chronoSave" class="mini-grad" type="button">Enregistrer</button>
+          <div class="diaper-grid">
+            <button class="diaper-btn pipi" type="button" data-diaper="Pipi">💧 Pipi</button>
+            <button class="diaper-btn caca" type="button" data-diaper="Caca">💩 Caca</button>
+            <button class="diaper-btn both" type="button" data-diaper="Pipi + Caca">💧💩 Les deux</button>
+          </div>
+        </div>
+
+        <div id="cardBiberon" class="card">
+          <div class="card-title">
+            <span>Biberon</span>
+            <span class="card-hint">1 clic = enregistré</span>
+          </div>
+          <div id="presetGrid" class="ml-grid"></div>
+          <div class="custom-row">
+            <input id="customMl" type="number" min="5" max="600" step="5" value="100" aria-label="Quantité en ml" />
+            <button id="addCustomMl" class="grad-btn" type="button">+ Ajouter</button>
+            <button id="savePresetBtn" class="ghost-pill" type="button">Sauver</button>
+          </div>
+          <button id="repeatLastBottleBtn" class="repeat-last-btn hidden" type="button">
+            ↻ Refaire le dernier biberon
+          </button>
+        </div>
+
+        <div id="cardTetee" class="card">
+          <div class="card-title">
+            <span>Tétée</span>
+            <span id="lastSideHint" class="card-hint">Côté</span>
+          </div>
+          <div class="tetee-row">
+            <button id="sideGauche" class="side-btn active" type="button">Gauche</button>
+            <button id="sideDroite" class="side-btn" type="button">Droite</button>
+          </div>
+          <div id="chronoBar" class="chrono-bar">
+            <div class="chrono-info">
+              <div id="chronoDisplay" class="chrono-time">00:00</div>
+              <div id="chronoStatus" class="chrono-sub">Prêt</div>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button id="chronoReset" class="mini-ghost hidden" type="button">Reset</button>
+              <button id="chronoToggle" class="mini-ghost" type="button">Start</button>
+              <button id="chronoSave" class="mini-grad" type="button">Enregistrer</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1157,135 +1234,222 @@
       </div>
     </div>
 
-    <!-- PAGE PARAMÈTRES & STUDIO -->
+    <!-- PAGE CENTRE DE CONTRÔLE / RÉGLAGES -->
     <div id="pageStudio" class="hidden">
-      <div class="card">
-        <div class="card-title">
-          <span>Icône de l'application</span>
-          <span class="card-hint">Écran d'accueil</span>
+      <div class="studio-tabs" role="tablist" aria-label="Sections du centre de contrôle">
+        <button id="studioTabLayout" class="studio-tab-btn active" type="button">Blocs & Journal</button>
+        <button id="studioTabLook" class="studio-tab-btn" type="button">Look & Icône</button>
+        <button id="studioTabSync" class="studio-tab-btn" type="button">Famille & Data</button>
+      </div>
+
+      <!-- SOUS-ONGLET 1 : BLOCS & JOURNAL -->
+      <div id="studioSectionLayout">
+        <div class="card">
+          <div class="card-title">
+            <span>Ordre des cartes du journal</span>
+            <span class="card-hint">Haut → Bas</span>
+          </div>
+          <div id="blockOrderList" class="order-list"></div>
         </div>
-        <div class="icon-preview-box">
-          <img id="iconPreviewImg" class="icon-preview-img" alt="Icône Catalya" />
-          <div style="font-size: 0.8rem; color: var(--ink-soft); line-height: 1.38;">
-            <strong style="color: var(--ink); display: block; margin-bottom: 3px;">Icône personnalisée prête</strong>
-            Dans Safari : touchez <b>Partager</b> puis <b>Sur l'écran d'accueil</b> pour installer l'application sans barre d'adresse.
+
+        <div class="card">
+          <div class="card-title">
+            <span>Visibilité & journal</span>
+          </div>
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <span>Afficher la carte Couches</span>
+              <input id="optShowDiapers" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Afficher la carte Biberon</span>
+              <input id="optShowBottle" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Afficher la carte Tétée & chrono</span>
+              <input id="optShowTetee" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Bouton « Refaire le dernier biberon »</span>
+              <input id="optShowRepeatChk" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Plier les jours passés par défaut</span>
+              <input id="optAutoCollapsePast" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Afficher le badge « Clôturée »</span>
+              <input id="optShowClosedBadge" type="checkbox" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Préréglages biberon</span>
+            <span class="card-hint">ml</span>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="resetPresetsBtn" class="mini-ghost" type="button">Réinitialiser (60–180 ml)</button>
+            <button id="pushConfigBtn" class="mini-grad" type="button">Envoyer à la famille</button>
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>Thèmes rapides</span>
-          <span class="card-hint">1 clic</span>
-        </div>
-        <div class="preset-themes">
-          <button class="theme-card-btn" type="button" data-theme="velours">
-            <span class="theme-swatch" style="background: linear-gradient(135deg, #261634, #f28ab2);"></span>
-            <span>Prune velours</span>
-          </button>
-          <button class="theme-card-btn" type="button" data-theme="rose_doux">
-            <span class="theme-swatch" style="background: linear-gradient(135deg, #3b1929, #fb7185);"></span>
-            <span>Rose framboise</span>
-          </button>
-          <button class="theme-card-btn" type="button" data-theme="lilas_nuit">
-            <span class="theme-swatch" style="background: linear-gradient(135deg, #1b1730, #c4b5fd);"></span>
-            <span>Lilas nuit</span>
-          </button>
-          <button class="theme-card-btn" type="button" data-theme="peche_sombre">
-            <span class="theme-swatch" style="background: linear-gradient(135deg, #2c181d, #fda4af);"></span>
-            <span>Pêche sombre</span>
-          </button>
+      <!-- SOUS-ONGLET 2 : LOOK, ICÔNE & COMPORTEMENTS -->
+      <div id="studioSectionLook" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>Icône d'écran d'accueil</span>
+            <span class="card-hint">iOS / Safari</span>
+          </div>
+          <div class="icon-preview-box">
+            <img id="iconPreviewImg" class="icon-preview-img" alt="Icône application" />
+            <div style="font-size: 0.8rem; color: var(--ink-soft); line-height: 1.38;">
+              <strong style="color: var(--ink); display: block; margin-bottom: 3px;">Aperçu en direct</strong>
+              Touchez <b>Partager</b> dans Safari puis <b>Sur l'écran d'accueil</b>.
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="cfgIconLetter">Lettre ou caractère sur l'icône</label>
+            <input id="cfgIconLetter" class="field-input" type="text" maxlength="2" placeholder="C" />
+          </div>
         </div>
 
-        <div class="card-title" style="margin-top: 14px;">
-          <span>Couleurs sur-mesure</span>
-          <span class="card-hint">Sauvé auto</span>
+        <div class="card">
+          <div class="card-title">
+            <span>Thèmes rapides</span>
+            <span class="card-hint">1 clic</span>
+          </div>
+          <div class="preset-themes">
+            <button class="theme-card-btn" type="button" data-theme="velours">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #261634, #f28ab2);"></span>
+              <span>Prune velours</span>
+            </button>
+            <button class="theme-card-btn" type="button" data-theme="rose_doux">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #3b1929, #fb7185);"></span>
+              <span>Rose framboise</span>
+            </button>
+            <button class="theme-card-btn" type="button" data-theme="lilas_nuit">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #1b1730, #c4b5fd);"></span>
+              <span>Lilas nuit</span>
+            </button>
+            <button class="theme-card-btn" type="button" data-theme="peche_sombre">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #2c181d, #fda4af);"></span>
+              <span>Pêche sombre</span>
+            </button>
+          </div>
+
+          <div class="card-title" style="margin-top: 14px;">
+            <span>Couleurs sur-mesure</span>
+            <span class="card-hint">Sauvé auto</span>
+          </div>
+          <div class="color-grid">
+            <div class="color-item">
+              <span>Fond</span>
+              <input id="cfgBgBase" type="color" />
+            </div>
+            <div class="color-item">
+              <span>Cartes</span>
+              <input id="cfgSurface" type="color" />
+            </div>
+            <div class="color-item">
+              <span>Accent 1</span>
+              <input id="cfgAccent" type="color" />
+            </div>
+            <div class="color-item">
+              <span>Accent 2</span>
+              <input id="cfgAccent2" type="color" />
+            </div>
+          </div>
         </div>
-        <div class="color-grid">
-          <div class="color-item">
-            <span>Fond</span>
-            <input id="cfgBgBase" type="color" />
+
+        <div class="card">
+          <div class="card-title">
+            <span>Barre du bas & comportements</span>
           </div>
-          <div class="color-item">
-            <span>Cartes</span>
-            <input id="cfgSurface" type="color" />
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <span>Barre collée tout en bas (bord à bord)</span>
+              <input id="optDockEdge" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Cartes compactes</span>
+              <input id="optCompact" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Vibrations tactiles (haptique)</span>
+              <input id="optHaptics" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Confirmer avant de supprimer</span>
+              <input id="optConfirmDelete" type="checkbox" />
+            </label>
           </div>
-          <div class="color-item">
-            <span>Accent 1</span>
-            <input id="cfgAccent" type="color" />
-          </div>
-          <div class="color-item">
-            <span>Accent 2</span>
-            <input id="cfgAccent2" type="color" />
+          <div class="field-group" style="margin-top: 12px; margin-bottom: 0;">
+            <label for="cfgToastSec">Durée des notifications (secondes)</label>
+            <select id="cfgToastSec" class="field-input">
+              <option value="1000">1 seconde (rapide)</option>
+              <option value="1500">1,5 seconde (standard)</option>
+              <option value="2500">2,5 secondes (long)</option>
+            </select>
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>Infos bébé & objectifs</span>
-          <span class="card-hint">Partagé famille</span>
+      <!-- SOUS-ONGLET 3 : FAMILLE, INFOS & DONNÉES -->
+      <div id="studioSectionSync" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>Infos bébé & famille</span>
+            <span class="card-hint">Partagé</span>
+          </div>
+          <div class="field-group">
+            <label for="cfgName">Prénom affiché</label>
+            <input id="cfgName" class="field-input" type="text" maxlength="30" />
+          </div>
+          <div class="field-group">
+            <label for="cfgBirth">Date et heure de naissance</label>
+            <input id="cfgBirth" class="field-input" type="datetime-local" />
+          </div>
+          <div class="action-grid-2" style="margin-bottom: 0;">
+            <button id="openFamFromStudioBtn" class="mini-ghost" type="button">Changer code famille</button>
+            <button id="saveBabySettingsBtn" class="mini-grad" type="button">Enregistrer</button>
+          </div>
         </div>
-        <div class="field-group">
-          <label for="cfgName">Prénom affiché</label>
-          <input id="cfgName" class="field-input" type="text" maxlength="30" />
-        </div>
-        <div class="field-group">
-          <label for="cfgBirth">Date et heure de naissance</label>
-          <input id="cfgBirth" class="field-input" type="datetime-local" />
-        </div>
-        <div class="field-group">
-          <label for="cfgGoalMl">Objectif biberons par jour (ml, 0 = masqué)</label>
-          <input id="cfgGoalMl" class="field-input" type="number" min="0" max="2000" step="20" />
-        </div>
-        <button id="saveBabySettingsBtn" class="grad-btn" style="width: 100%;" type="button">
-          Enregistrer ces réglages
-        </button>
-      </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>Affichage & options</span>
+        <div class="card">
+          <div class="card-title">
+            <span>Sauvegarde JSON</span>
+            <span class="card-hint">Export / Import</span>
+          </div>
+          <div class="action-grid-2">
+            <button id="exportJsonBtn" class="mini-ghost" type="button">Exporter</button>
+            <button id="copyJsonBtn" class="mini-ghost" type="button">Copier</button>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <button id="importJsonBtn" class="mini-grad" style="width: 100%;" type="button">Importer le JSON</button>
+          </div>
+          <textarea id="jsonBox" class="json-box" placeholder="Les données JSON apparaîtront ici ou collez un export à restaurer..."></textarea>
         </div>
-        <div class="toggle-list">
-          <label class="toggle-row">
-            <span>Afficher la carte Couches (Pipi / Caca)</span>
-            <input id="optShowDiapers" type="checkbox" />
-          </label>
-          <label class="toggle-row">
-            <span>Afficher la carte Biberon</span>
-            <input id="optShowBottle" type="checkbox" />
-          </label>
-          <label class="toggle-row">
-            <span>Afficher la carte Tétée & chrono</span>
-            <input id="optShowTetee" type="checkbox" />
-          </label>
-          <label class="toggle-row">
-            <span>Bouton « Refaire le dernier biberon »</span>
-            <input id="optShowRepeatChk" type="checkbox" />
-          </label>
-          <label class="toggle-row">
-            <span>Cartes plus compactes</span>
-            <input id="optCompact" type="checkbox" />
-          </label>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>Sauvegarde JSON</span>
-          <span class="card-hint">Copier / Restaurer</span>
+        <div class="card">
+          <div class="card-title">
+            <span>Maintenance & réinitialisation</span>
+          </div>
+          <div class="action-grid-2">
+            <button id="resetVisualBtn" class="mini-ghost" type="button">Réinitialiser le look</button>
+            <button id="clearCacheBtn" class="mini-ghost" type="button">Vider cache local</button>
+          </div>
+          <button id="wipeRemoteDataBtn" class="mini-danger" style="width: 100%;" type="button">
+            Effacer tout l'historique de la famille
+          </button>
         </div>
-        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
-          <button id="exportJsonBtn" class="mini-ghost" style="flex: 1;" type="button">Exporter</button>
-          <button id="importJsonBtn" class="mini-grad" style="flex: 1;" type="button">Importer</button>
-        </div>
-        <textarea id="jsonBox" class="json-box" placeholder="Les données JSON apparaîtront ici ou collez un export à restaurer..."></textarea>
       </div>
     </div>
   </div>
 
-  <nav class="bottom-dock" aria-label="Navigation">
+  <nav id="bottomDock" class="bottom-dock" aria-label="Navigation">
     <div class="dock-inner">
       <button id="dockJournalBtn" class="dock-btn active" type="button">
         <span class="dock-ico">🍼</span>
@@ -1394,6 +1558,7 @@
       deleteDoc,
       doc,
       setDoc,
+      getDocs,
       query,
       orderBy,
       limit,
@@ -1420,6 +1585,13 @@
     const STUDIO_KEY = "catalya_studio_v1";
     const INSTALL_BANNER_DISMISSED_KEY = "catalya_install_dismissed_v1";
     const DEFAULT_PRESETS = [60, 90, 120, 150, 180];
+    const DEFAULT_BLOCK_ORDER = ["couches", "biberon", "tetee"];
+
+    const BLOCK_META = {
+      couches: { id: "cardCouches", label: "Couches (Pipi / Caca)" },
+      biberon: { id: "cardBiberon", label: "Biberon & préréglages" },
+      tetee: { id: "cardTetee", label: "Tétée & chronomètre" }
+    };
 
     const THEMES = {
       velours: {
@@ -1455,17 +1627,24 @@
     const DEFAULT_STUDIO = {
       babyName: "Catalya",
       birthIso: "2025-11-20T09:13",
-      goalMl: 600,
+      iconLetter: "",
       bgBase: "#180f20",
       bgTop: "#261634",
       surfaceHex: "#271835",
       accent: "#f28ab2",
       accent2: "#d99bf4",
+      blockOrder: [...DEFAULT_BLOCK_ORDER],
       showDiapers: true,
       showBottle: true,
       showTetee: true,
       showRepeat: true,
-      compact: false
+      autoCollapsePast: false,
+      showClosedBadge: true,
+      dockEdge: false,
+      compact: false,
+      haptics: true,
+      confirmDelete: false,
+      toastMs: 1500
     };
 
     const app = initializeApp(firebaseConfig);
@@ -1495,11 +1674,13 @@
     const famLabel = document.getElementById("famLabel");
     const famModal = document.getElementById("famModal");
     const famInput = document.getElementById("famInput");
+    const journalBlocks = document.getElementById("journalBlocks");
     const presetGrid = document.getElementById("presetGrid");
     const customMl = document.getElementById("customMl");
     const repeatLastBottleBtn = document.getElementById("repeatLastBottleBtn");
     const historyList = document.getElementById("historyList");
     const toast = document.getElementById("toast");
+    const bottomDock = document.getElementById("bottomDock");
 
     const dockJournalBtn = document.getElementById("dockJournalBtn");
     const dockPoidsBtn = document.getElementById("dockPoidsBtn");
@@ -1508,6 +1689,14 @@
     const pageRepas = document.getElementById("pageRepas");
     const pagePoids = document.getElementById("pagePoids");
     const pageStudio = document.getElementById("pageStudio");
+
+    const studioTabLayout = document.getElementById("studioTabLayout");
+    const studioTabLook = document.getElementById("studioTabLook");
+    const studioTabSync = document.getElementById("studioTabSync");
+    const studioSectionLayout = document.getElementById("studioSectionLayout");
+    const studioSectionLook = document.getElementById("studioSectionLook");
+    const studioSectionSync = document.getElementById("studioSectionSync");
+    const blockOrderList = document.getElementById("blockOrderList");
 
     const sideGauche = document.getElementById("sideGauche");
     const sideDroite = document.getElementById("sideDroite");
@@ -1522,19 +1711,25 @@
     const chartContainer = document.getElementById("chartContainer");
     const chartRangeLabel = document.getElementById("chartRangeLabel");
 
+    const cfgIconLetter = document.getElementById("cfgIconLetter");
     const cfgBgBase = document.getElementById("cfgBgBase");
     const cfgSurface = document.getElementById("cfgSurface");
     const cfgAccent = document.getElementById("cfgAccent");
     const cfgAccent2 = document.getElementById("cfgAccent2");
     const cfgName = document.getElementById("cfgName");
     const cfgBirth = document.getElementById("cfgBirth");
-    const cfgGoalMl = document.getElementById("cfgGoalMl");
+    const cfgToastSec = document.getElementById("cfgToastSec");
 
     const optShowDiapers = document.getElementById("optShowDiapers");
     const optShowBottle = document.getElementById("optShowBottle");
     const optShowTetee = document.getElementById("optShowTetee");
     const optShowRepeatChk = document.getElementById("optShowRepeatChk");
+    const optAutoCollapsePast = document.getElementById("optAutoCollapsePast");
+    const optShowClosedBadge = document.getElementById("optShowClosedBadge");
+    const optDockEdge = document.getElementById("optDockEdge");
     const optCompact = document.getElementById("optCompact");
+    const optHaptics = document.getElementById("optHaptics");
+    const optConfirmDelete = document.getElementById("optConfirmDelete");
     const jsonBox = document.getElementById("jsonBox");
 
     const editMealModal = document.getElementById("editMealModal");
@@ -1551,6 +1746,7 @@
     const editWeightInput = document.getElementById("editWeightInput");
 
     function haptic(ms = 14) {
+      if (!studio.haptics) return;
       try {
         if (navigator.vibrate) navigator.vibrate(ms);
       } catch {}
@@ -1575,8 +1771,17 @@
       return `${r}, ${g}, ${b}`;
     }
 
-    function buildAppIconDataUrl(name, bgHex, accentHex, accent2Hex) {
-      const initial = (String(name || "C").trim().charAt(0) || "C").toUpperCase();
+    function normalizeBlockOrder(order) {
+      const arr = Array.isArray(order) ? order.filter((k) => DEFAULT_BLOCK_ORDER.includes(k)) : [];
+      for (const k of DEFAULT_BLOCK_ORDER) {
+        if (!arr.includes(k)) arr.push(k);
+      }
+      return arr;
+    }
+
+    function buildAppIconDataUrl(name, customLetter, bgHex, accentHex, accent2Hex) {
+      const rawChar = String(customLetter || "").trim() || String(name || "C").trim();
+      const initial = (rawChar.charAt(0) || "C").toUpperCase();
       const canvas = document.createElement("canvas");
       canvas.width = 512;
       canvas.height = 512;
@@ -1634,7 +1839,13 @@
     }
 
     function refreshGeneratedIcon() {
-      const dataUrl = buildAppIconDataUrl(studio.babyName, studio.bgBase, studio.accent, studio.accent2);
+      const dataUrl = buildAppIconDataUrl(
+        studio.babyName,
+        studio.iconLetter,
+        studio.bgBase,
+        studio.accent,
+        studio.accent2
+      );
       const appleIcon = document.getElementById("appleTouchIcon");
       const favIcon = document.getElementById("faviconIcon");
       const prevImg = document.getElementById("iconPreviewImg");
@@ -1658,10 +1869,14 @@
       try {
         const raw = JSON.parse(localStorage.getItem(STUDIO_KEY) || "null");
         if (raw && typeof raw === "object") {
-          return { ...DEFAULT_STUDIO, ...raw };
+          return {
+            ...DEFAULT_STUDIO,
+            ...raw,
+            blockOrder: normalizeBlockOrder(raw.blockOrder)
+          };
         }
       } catch {}
-      return { ...DEFAULT_STUDIO };
+      return { ...DEFAULT_STUDIO, blockOrder: [...DEFAULT_BLOCK_ORDER] };
     }
 
     function saveStudioLocal() {
@@ -1670,20 +1885,48 @@
       } catch {}
     }
 
-    async function syncStudioRemote() {
+    async function syncStudioRemote(notify = false) {
       try {
         await setDoc(
           doc(db, "familles", familyCode, "config", "app"),
           {
             babyName: studio.babyName,
             birthIso: studio.birthIso,
-            goalMl: Number(studio.goalMl || 0),
+            blockOrder: normalizeBlockOrder(studio.blockOrder),
             presets,
             updatedAt: serverTimestamp()
           },
           { merge: true }
         );
-      } catch {}
+        if (notify) showToast("Synchronisé avec la famille");
+      } catch {
+        if (notify) showToast("Erreur de synchro");
+      }
+    }
+
+    function applyBlockOrder() {
+      const order = normalizeBlockOrder(studio.blockOrder);
+      studio.blockOrder = order;
+      for (const key of order) {
+        const meta = BLOCK_META[key];
+        const el = meta ? document.getElementById(meta.id) : null;
+        if (el) journalBlocks.appendChild(el);
+      }
+
+      blockOrderList.innerHTML = order
+        .map((key, idx) => {
+          const meta = BLOCK_META[key];
+          return `
+            <div class="order-item">
+              <span class="order-label">${idx + 1}. ${meta.label}</span>
+              <div class="order-btns">
+                <button class="order-move-btn" type="button" data-move-block="${key}" data-dir="-1" ${idx === 0 ? "disabled" : ""} aria-label="Monter">↑</button>
+                <button class="order-move-btn" type="button" data-move-block="${key}" data-dir="1" ${idx === order.length - 1 ? "disabled" : ""} aria-label="Descendre">↓</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
     }
 
     function applyStudioVisuals() {
@@ -1699,6 +1942,8 @@
       root.style.setProperty("--card-pad", studio.compact ? "12px" : "16px");
       root.style.setProperty("--radius-card", studio.compact ? "20px" : "26px");
 
+      bottomDock.classList.toggle("dock-edge", Boolean(studio.dockEdge));
+
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) metaTheme.setAttribute("content", studio.bgBase);
 
@@ -1713,19 +1958,27 @@
       document.getElementById("cardTetee").classList.toggle("hidden", !studio.showTetee);
       repeatLastBottleBtn.classList.toggle("hidden", !studio.showRepeat || !meals.some((m) => m.type === "biberon"));
 
+      applyBlockOrder();
+
+      cfgIconLetter.value = studio.iconLetter || "";
       cfgBgBase.value = studio.bgBase;
       cfgSurface.value = studio.surfaceHex;
       cfgAccent.value = studio.accent;
       cfgAccent2.value = studio.accent2;
       cfgName.value = safeName;
       cfgBirth.value = studio.birthIso || "2025-11-20T09:13";
-      cfgGoalMl.value = Number(studio.goalMl ?? 600);
+      cfgToastSec.value = String(studio.toastMs || 1500);
 
       optShowDiapers.checked = Boolean(studio.showDiapers);
       optShowBottle.checked = Boolean(studio.showBottle);
       optShowTetee.checked = Boolean(studio.showTetee);
       optShowRepeatChk.checked = Boolean(studio.showRepeat);
+      optAutoCollapsePast.checked = Boolean(studio.autoCollapsePast);
+      optShowClosedBadge.checked = Boolean(studio.showClosedBadge);
+      optDockEdge.checked = Boolean(studio.dockEdge);
       optCompact.checked = Boolean(studio.compact);
+      optHaptics.checked = Boolean(studio.haptics);
+      optConfirmDelete.checked = Boolean(studio.confirmDelete);
 
       refreshGeneratedIcon();
       ageText.textContent = formatAge(new Date());
@@ -1749,7 +2002,7 @@
         localStorage.setItem(PRESETS_KEY, JSON.stringify(presets));
       } catch {}
       renderPresets();
-      if (pushRemote) syncStudioRemote();
+      if (pushRemote) syncStudioRemote(false);
     }
 
     function loadCollapsedDays() {
@@ -1765,6 +2018,12 @@
       try {
         localStorage.setItem(COLLAPSED_DAYS_KEY, JSON.stringify(collapsedDays));
       } catch {}
+    }
+
+    function isDayCollapsed(dayKey, todayKey) {
+      if (collapsedDays.includes(dayKey)) return true;
+      if (studio.autoCollapsePast && dayKey < todayKey) return true;
+      return false;
     }
 
     function loadTimerState() {
@@ -1860,7 +2119,8 @@
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toast.classList.remove("show"), 1500);
+      const dur = Number(studio.toastMs || 1500);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), dur);
     }
 
     function syncDot() {
@@ -1990,19 +2250,6 @@
       return [...list].sort((a, b) => Number(b.ms || 0) - Number(a.ms || 0));
     }
 
-    function updateGoalBar(todayMl) {
-      const goalWrap = document.getElementById("goalWrap");
-      const goalVal = Number(studio.goalMl || 0);
-      if (!goalVal || goalVal <= 0) {
-        goalWrap.classList.add("hidden");
-        return;
-      }
-      goalWrap.classList.remove("hidden");
-      const pct = Math.min(100, Math.round((todayMl / goalVal) * 100));
-      document.getElementById("goalText").textContent = `${todayMl} / ${goalVal} ml (${pct}%)`;
-      document.getElementById("goalFill").style.width = `${pct}%`;
-    }
-
     function updateRepeatBottleBtn() {
       const lastBottle = meals.find((m) => m.type === "biberon");
       if (!studio.showRepeat || !lastBottle) {
@@ -2051,7 +2298,6 @@
       document.getElementById("todayMl").textContent = `${todayMl} ml`;
       document.getElementById("todayCount").textContent = `${todayMealsCount} repas`;
       document.getElementById("todayDiapers").textContent = `${todayDiapersCount}`;
-      updateGoalBar(todayMl);
       updateRepeatBottleBtn();
 
       const lastTetee = meals.find((it) => it.type === "tetee");
@@ -2079,7 +2325,7 @@
       historyList.innerHTML = sortedGroups
         .map((grp) => {
           const isClosed = grp.key < todayKey;
-          const isCollapsed = collapsedDays.includes(grp.key);
+          const isCollapsed = isDayCollapsed(grp.key, todayKey);
           const summaryParts = [];
           if (grp.mealsCount > 0) summaryParts.push(`${grp.mealsCount} repas`);
           if (grp.ml > 0) summaryParts.push(`${grp.ml} ml`);
@@ -2102,13 +2348,17 @@
             })
             .join("");
 
+          const badgeHtml = isClosed && studio.showClosedBadge
+            ? `<span class="closed-badge">Clôturée</span>`
+            : "";
+
           return `
             <div class="day-group ${isClosed ? "closed-day" : ""} ${isCollapsed ? "collapsed" : ""}">
               <div class="day-header">
                 <div class="day-left">
                   <div class="day-title-row">
                     <span class="day-title">${getDayTitle(grp.key, todayKey, yesterdayKey)}</span>
-                    ${isClosed ? `<span class="closed-badge">Clôturée</span>` : ""}
+                    ${badgeHtml}
                   </div>
                   <span class="day-summary">${summaryParts.join(" • ") || "Aucune donnée"}</span>
                 </div>
@@ -2313,7 +2563,7 @@
           ...studio,
           babyName: d.babyName || studio.babyName,
           birthIso: d.birthIso || studio.birthIso,
-          goalMl: d.goalMl !== undefined ? Number(d.goalMl) : studio.goalMl
+          blockOrder: Array.isArray(d.blockOrder) ? normalizeBlockOrder(d.blockOrder) : studio.blockOrder
         };
         saveStudioLocal();
         if (Array.isArray(d.presets) && d.presets.length) {
@@ -2394,6 +2644,49 @@
         dot.className = "dot err";
       }
     }
+
+    function setStudioSection(sectionName) {
+      haptic(10);
+      studioTabLayout.classList.toggle("active", sectionName === "layout");
+      studioTabLook.classList.toggle("active", sectionName === "look");
+      studioTabSync.classList.toggle("active", sectionName === "sync");
+
+      studioSectionLayout.classList.toggle("hidden", sectionName !== "layout");
+      studioSectionLook.classList.toggle("hidden", sectionName !== "look");
+      studioSectionSync.classList.toggle("hidden", sectionName !== "sync");
+    }
+
+    studioTabLayout.addEventListener("click", () => setStudioSection("layout"));
+    studioTabLook.addEventListener("click", () => setStudioSection("look"));
+    studioTabSync.addEventListener("click", () => setStudioSection("sync"));
+
+    blockOrderList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-move-block]");
+      if (!btn || btn.disabled) return;
+      haptic(12);
+      const key = btn.getAttribute("data-move-block");
+      const dir = Number(btn.getAttribute("data-dir"));
+      const order = normalizeBlockOrder(studio.blockOrder);
+      const idx = order.indexOf(key);
+      const nextIdx = idx + dir;
+      if (idx < 0 || nextIdx < 0 || nextIdx >= order.length) return;
+      const tmp = order[idx];
+      order[idx] = order[nextIdx];
+      order[nextIdx] = tmp;
+      studio.blockOrder = order;
+      saveStudioLocal();
+      applyBlockOrder();
+      syncStudioRemote(false);
+    });
+
+    document.getElementById("resetPresetsBtn").addEventListener("click", () => {
+      savePresetsList(DEFAULT_PRESETS, true);
+      showToast("Préréglages réinitialisés");
+    });
+
+    document.getElementById("pushConfigBtn").addEventListener("click", () => {
+      syncStudioRemote(true);
+    });
 
     document.getElementById("closeInstallBanner").addEventListener("click", () => {
       localStorage.setItem(INSTALL_BANNER_DISMISSED_KEY, "1");
@@ -2477,9 +2770,12 @@
     document.getElementById("collapseAllPastBtn").addEventListener("click", () => {
       const todayKey = getDayKey(new Date());
       const pastKeys = [...new Set(meals.map((m) => getDayKey(new Date(Number(m.ms || Date.now())))).filter((k) => k < todayKey))];
-      const allCollapsed = pastKeys.length > 0 && pastKeys.every((k) => collapsedDays.includes(k));
+      const allCollapsed = pastKeys.length > 0 && pastKeys.every((k) => isDayCollapsed(k, todayKey));
       if (allCollapsed) {
+        studio.autoCollapsePast = false;
+        saveStudioLocal();
         collapsedDays = collapsedDays.filter((k) => !pastKeys.includes(k));
+        optAutoCollapsePast.checked = false;
       } else {
         collapsedDays = [...new Set([...collapsedDays, ...pastKeys])];
       }
@@ -2491,7 +2787,13 @@
       const toggleDayBtn = e.target.closest("[data-toggle-day]");
       if (toggleDayBtn) {
         const dKey = toggleDayBtn.getAttribute("data-toggle-day");
-        if (collapsedDays.includes(dKey)) {
+        const todayKey = getDayKey(new Date());
+        if (isDayCollapsed(dKey, todayKey)) {
+          if (studio.autoCollapsePast && dKey < todayKey) {
+            studio.autoCollapsePast = false;
+            saveStudioLocal();
+            optAutoCollapsePast.checked = false;
+          }
           collapsedDays = collapsedDays.filter((x) => x !== dKey);
         } else {
           collapsedDays = [...collapsedDays, dKey];
@@ -2530,6 +2832,7 @@
 
       const delBtn = e.target.closest("[data-del-meal]");
       if (!delBtn) return;
+      if (studio.confirmDelete && !window.confirm("Supprimer cette entrée ?")) return;
       haptic(20);
       const id = delBtn.getAttribute("data-del-meal");
       const next = meals.filter((it) => it.id !== id);
@@ -2630,6 +2933,7 @@
 
       const delBtn = e.target.closest("[data-del-weight]");
       if (!delBtn) return;
+      if (studio.confirmDelete && !window.confirm("Supprimer cette pesée ?")) return;
       haptic(20);
       const id = delBtn.getAttribute("data-del-weight");
       const next = weights.filter((w) => w.id !== id);
@@ -2676,6 +2980,12 @@
       }
     });
 
+    cfgIconLetter.addEventListener("input", () => {
+      studio.iconLetter = cfgIconLetter.value.trim().slice(0, 2);
+      saveStudioLocal();
+      refreshGeneratedIcon();
+    });
+
     document.querySelectorAll("[data-theme]").forEach((btn) => {
       btn.addEventListener("click", () => {
         haptic(12);
@@ -2700,14 +3010,20 @@
       });
     });
 
+    cfgToastSec.addEventListener("change", () => {
+      studio.toastMs = Number(cfgToastSec.value) || 1500;
+      saveStudioLocal();
+      showToast("Durée mise à jour");
+    });
+
+    document.getElementById("openFamFromStudioBtn").addEventListener("click", openFamModal);
+
     document.getElementById("saveBabySettingsBtn").addEventListener("click", () => {
       studio.babyName = String(cfgName.value || "Catalya").trim() || "Catalya";
       studio.birthIso = cfgBirth.value || "2025-11-20T09:13";
-      studio.goalMl = Math.max(0, Number(cfgGoalMl.value) || 0);
       saveStudioLocal();
       applyStudioVisuals();
-      syncStudioRemote();
-      showToast("Réglages enregistrés");
+      syncStudioRemote(true);
     });
 
     [
@@ -2715,7 +3031,12 @@
       [optShowBottle, "showBottle"],
       [optShowTetee, "showTetee"],
       [optShowRepeatChk, "showRepeat"],
-      [optCompact, "compact"]
+      [optAutoCollapsePast, "autoCollapsePast"],
+      [optShowClosedBadge, "showClosedBadge"],
+      [optDockEdge, "dockEdge"],
+      [optCompact, "compact"],
+      [optHaptics, "haptics"],
+      [optConfirmDelete, "confirmDelete"]
     ].forEach(([chk, key]) => {
       chk.addEventListener("change", () => {
         studio[key] = chk.checked;
@@ -2725,15 +3046,33 @@
     });
 
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      jsonBox.value = JSON.stringify({ studio, presets, meals, weights }, null, 2);
+      jsonBox.value = JSON.stringify({ familyCode, studio, presets, meals, weights }, null, 2);
       showToast("Export prêt");
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+      if (!jsonBox.value.trim()) {
+        jsonBox.value = JSON.stringify({ familyCode, studio, presets, meals, weights }, null, 2);
+      }
+      try {
+        await navigator.clipboard.writeText(jsonBox.value);
+        showToast("JSON copié");
+      } catch {
+        jsonBox.select();
+        document.execCommand("copy");
+        showToast("JSON copié");
+      }
     });
 
     document.getElementById("importJsonBtn").addEventListener("click", () => {
       try {
         const parsed = JSON.parse(jsonBox.value || "{}");
         if (parsed.studio) {
-          studio = { ...DEFAULT_STUDIO, ...parsed.studio };
+          studio = {
+            ...DEFAULT_STUDIO,
+            ...parsed.studio,
+            blockOrder: normalizeBlockOrder(parsed.studio.blockOrder)
+          };
           saveStudioLocal();
           applyStudioVisuals();
         }
@@ -2751,6 +3090,54 @@
         showToast("Données importées");
       } catch {
         showToast("JSON invalide");
+      }
+    });
+
+    document.getElementById("resetVisualBtn").addEventListener("click", () => {
+      studio = {
+        ...studio,
+        bgBase: DEFAULT_STUDIO.bgBase,
+        bgTop: DEFAULT_STUDIO.bgTop,
+        surfaceHex: DEFAULT_STUDIO.surfaceHex,
+        accent: DEFAULT_STUDIO.accent,
+        accent2: DEFAULT_STUDIO.accent2,
+        iconLetter: DEFAULT_STUDIO.iconLetter,
+        blockOrder: [...DEFAULT_BLOCK_ORDER],
+        dockEdge: DEFAULT_STUDIO.dockEdge,
+        compact: DEFAULT_STUDIO.compact,
+        showClosedBadge: DEFAULT_STUDIO.showClosedBadge
+      };
+      saveStudioLocal();
+      applyStudioVisuals();
+      showToast("Look réinitialisé");
+    });
+
+    document.getElementById("clearCacheBtn").addEventListener("click", () => {
+      localStorage.removeItem(CACHE_MEALS_PREFIX + familyCode);
+      localStorage.removeItem(CACHE_WEIGHTS_PREFIX + familyCode);
+      localStorage.removeItem(COLLAPSED_DAYS_KEY);
+      collapsedDays = [];
+      connectAll(familyCode);
+      showToast("Cache local vidé");
+    });
+
+    document.getElementById("wipeRemoteDataBtn").addEventListener("click", async () => {
+      const ok = window.confirm(`Effacer définitivement tout l'historique de la famille "${familyCode}" ?`);
+      if (!ok) return;
+      try {
+        const mealSnaps = await getDocs(collection(db, "familles", familyCode, "repas"));
+        await Promise.all(mealSnaps.docs.map((d) => deleteDoc(d.ref)));
+
+        const weightSnaps = await getDocs(collection(db, "familles", familyCode, "poids"));
+        await Promise.all(weightSnaps.docs.map((d) => deleteDoc(d.ref)));
+
+        writeJson(CACHE_MEALS_PREFIX + familyCode, []);
+        writeJson(CACHE_WEIGHTS_PREFIX + familyCode, []);
+        renderMeals([]);
+        renderWeights([]);
+        showToast("Historique effacé");
+      } catch {
+        showToast("Erreur lors de l'effacement");
       }
     });
 
